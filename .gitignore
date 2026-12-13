@@ -1,0 +1,8 @@
+# Seuls le HTML et le PDF du plan sont publiés (GitHub Pages).
+/*
+!/.gitignore
+!/index.html
+!/output/
+/output/*
+!/output/plan-olne-theux-olne.html
+!/output/plan-olne-theux-olne.pdf
