@@ -6,6 +6,8 @@
 --body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--radius:6px;
 --shadow-card:0 1px 11px 0 rgba(172,172,172,.5)}
 *{box-sizing:border-box}
+/* barre de défilement toujours réservée : même largeur de contenu sur chaque écran */
+html{overflow-y:scroll;scrollbar-gutter:stable}
 body{margin:0;font-family:var(--body);font-size:14px;line-height:1.5;color:var(--text);background:var(--surface-soft);font-variant-numeric:tabular-nums}
 h1,h2,h3{font-family:var(--display);color:var(--ink);font-weight:700;margin:0}
 .bar{background:var(--surface);min-height:64px;padding:10px 0;border-bottom:4px solid var(--primary);display:flex;align-items:center}
