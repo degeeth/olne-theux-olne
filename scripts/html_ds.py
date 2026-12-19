@@ -56,12 +56,7 @@ def fiche(d, t, ti, de):
     if t == "course" and "à fond" in txt: inten = "À fond"
     if inten: kv.append(("gauge", "Intensité", inten))
     a = P.A_SEUIL if "au seuil" in txt else P.A_OBJ if "à allure objectif" in txt and t == "qual" else P.A_EF if t in ("ef", "long") else None
-    fc = None
-    if a:
-        al, fc = _court(a); kv.append(("timer", "Allure (plat)", al))
-    m = re.search(r"FC (sous \d+|≈ \d+ à \d+)", txt)
-    if m and t not in ("qual", "long"): fc = m.group(1)
-    if fc and not (t == "course" and "Résultat" in txt): kv.append(("heart-pulse", "FC", fc))
+    if a: kv.append(("timer", "Allure (plat)", _court(a)[0]))
     st = []
     if t == "qual" and " + " in txt:
         parts = [x.strip().rstrip(".") for x in txt.split(" + ")]
