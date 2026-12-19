@@ -242,7 +242,10 @@ dialog#seance::backdrop{background:rgba(15,23,42,.5)}
  body{background:#fff;font-size:12px;-webkit-print-color-adjust:exact;print-color-adjust:exact}
  .bar{min-height:0;padding:0 0 8px;border-bottom:4px solid var(--primary)}.bar .in{padding:0}.bar h1{font-size:22px}
  .layout{display:block}.wrap{padding:16px 0 0}
- .side,.tabs,.opt,.legend-screen,.hrow,.idb,dialog,.jour,.logo{display:none}.row.xrun .what,.hitem.xrun h3{padding-right:0}.cell.today{outline:0}.cell.today .top{color:inherit;font-weight:inherit}.row.today{background:none;box-shadow:none}.row.today .when::after{content:none}.cell .ib{display:none}
+ .side,.tabs,.opt,.legend-screen,.hrow,.idb,dialog,.jour{display:none}
+ /* logo XrunMove imprimé, en plus petit */
+ .cell .logo{height:12px}.row .logo{top:4px;right:12px;height:18px}.row.xrun .what{padding-right:72px}.hitem .logo{top:6px;right:10px;height:18px}.hitem.xrun h3{padding-right:64px}
+.cell.today{outline:0}.cell.today .top{color:inherit;font-weight:inherit}.row.today{background:none;box-shadow:none}.row.today .when::after{content:none}.cell .ib{display:none}
  .card,.kpi,.wkc{box-shadow:none;border:1px solid var(--border)}
  #view-cal,#view-tl{display:block!important}
  #view-help,#view-cal{break-before:page}.help{gap:6px;margin-bottom:8px}.hitem{box-shadow:none;border:1px solid var(--border);padding:6px 10px;grid-template-columns:28px minmax(0,1fr);break-inside:avoid}.hitem .hi{width:28px;height:28px}.hitem h3{font-size:13px}.hitem p{font-size:12px;line-height:1.35}#view-help .zones{display:none}#view-help h2.sec{font-size:18px;margin:0 0 8px}#view-help .card{padding:8px 16px;margin-bottom:8px}#view-help table.t td,#view-help table.t th{padding:3px 12px}

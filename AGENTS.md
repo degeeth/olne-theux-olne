@@ -76,7 +76,7 @@ scripts/
   plan.py            SOURCE UNIQUE des données (semaines, séances, hypothèses, zones) + Markdown du plan
   plan_json.py       produit les données JSON de la page (séances, fiches de détail, idées de parcours, textes de l'interface) et icones.json, copie le modèle HTML
   modele/plan.html   page HTML GÉNÉRIQUE (CSS + rendu JS, aucune donnée) : charge le JSON de même nom et icones.json
-  modele/xrunmove.webp  logo XrunMove allégé (2,9 Ko), affiché pour les séances XrunMove (`LOGO` dans plan_json.py) : cases du calendrier, timeline, fenêtre de détail, cartes du jour, aide ; masqué à l'impression
+  modele/xrunmove.webp  logo XrunMove allégé (2,9 Ko), affiché pour les séances XrunMove (`LOGO` dans plan_json.py) : cases du calendrier, timeline, fenêtre de détail, cartes du jour, aide ; aussi dans le PDF (calendrier, aide, timeline), en plus petit
   base_seances.py    génère la base de séances à partir du plan (lancement manuel, pas dans build.sh)
   docx_post.py       mise en forme du Word après pandoc (tableaux, centrage, titre, encadré)
   verifier.py        vérifications automatiques lancées par build.sh (code de sortie 1 en cas d'échec)
