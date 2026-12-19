@@ -7,7 +7,7 @@
 <style>
 :root{--primary:#80B568;--on-primary:#183A12;--primary-line:#5A7F49;--primary-soft:#C6DEBB;--primary-wash:#EDF5EA;
 --ink:#0F172A;--night:#1E293B;--night-hover:#334155;--text:#1F2937;--muted:#5B6B7F;--surface:#FFFFFF;--surface-soft:#F1F5F9;
---surface-alt:#CBD5E1;--border:#E2E8F0;--danger:#B91C1C;--race:#C62034;
+--surface-alt:#CBD5E1;--border:#E2E8F0;--danger:#B91C1C;--race:#C62034;--race-wash:#FBEBED;
 --display:Montserrat,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
 --body:Inter,system-ui,-apple-system,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;--radius:6px;
 --shadow-card:0 1px 11px 0 rgba(172,172,172,.5)}
@@ -80,9 +80,10 @@ section h2.sec,.hrow h2.sec{font-size:22px;margin:0 0 16px}
 .cell .t{font-weight:600;color:var(--ink);line-height:1.3;margin-top:2px;font-size:13px}
 .cell.repos{background:var(--surface-soft)}.cell.repos .t{color:var(--muted);font-weight:500}.cell.recup .t{color:var(--text);font-weight:500}
 .cell.long{background:var(--primary-soft)}.cell.long .top{color:var(--on-primary)}
-.cell.course{border:2px solid var(--race)}.cell.course .ty{color:var(--race)}
-.cell.goal{background:var(--night);border:0;border-bottom:4px solid var(--primary)}
-.cell.goal .t,.cell.goal .top,.cell.goal .top .ty{color:var(--surface)}
+/* courses : fond rosé, barre rouge à gauche, icône et nom en rouge (pas d'encadré, réservé au jour en cours) */
+.cell.course{background:var(--race-wash);border-color:var(--race-wash);box-shadow:inset 4px 0 0 var(--race);padding-left:11px}.cell.course .ty,.cell.course .top .ic,.cell.course .t{color:var(--race)}
+.cell.goal{background:var(--night);border:0;border-bottom:4px solid var(--primary);box-shadow:none;padding-left:8px}
+.cell.goal .t,.cell.goal .top,.cell.goal .top .ty,.cell.goal .top .ic{color:var(--surface)}
 /* timeline */
 .tl{display:grid;gap:16px}
 .wkc{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow-card);overflow:hidden}
@@ -94,7 +95,7 @@ section h2.sec,.hrow h2.sec{font-size:22px;margin:0 0 16px}
 .row.head{padding:6px 16px;font-size:12px;font-weight:600;color:var(--muted);background:var(--surface)}
 .row .when,.row .ty{align-self:center}.row .when{color:var(--muted);font-size:13px}.row .ty{display:inline-flex;gap:6px;align-items:center;font-size:12px;font-weight:600;color:var(--muted)}
 .row .what b{display:block;color:var(--ink)}
-.row.course .ty,.row.course .what b{color:var(--race)}
+.row.course{background:var(--race-wash);box-shadow:inset 4px 0 0 var(--race)}.row.course .ty,.row.course .what b{color:var(--race)}
 .row.long{background:var(--primary-wash)}
 .row.repos{background:var(--surface-soft)}.hiderest .row.repos{display:none}
 .opt{font-size:13px;color:var(--muted);display:inline-flex;gap:6px;align-items:center;margin-bottom:12px}
@@ -121,7 +122,7 @@ section h2.sec,.hrow h2.sec{font-size:22px;margin:0 0 16px}
 .nx .q{display:inline-block;flex:none;font-size:12px;font-weight:600;color:var(--on-primary);background:var(--primary);border-radius:var(--radius);padding:1px 8px}
 /* détail d'une séance (clic dans le calendrier) et idées de parcours (sorties longues) */
 .cell.clk{cursor:pointer;transition:box-shadow .15s ease-out}
-.cell.clk:hover,.cell.clk:focus-visible{outline:none;box-shadow:0 0 0 2px var(--primary)}
+.cell.clk:hover,.cell.clk:focus-visible{outline:none;box-shadow:0 0 0 2px var(--primary)}.cell.course.clk:not(.goal):hover,.cell.course.clk:not(.goal):focus-visible{box-shadow:inset 4px 0 0 var(--race),0 0 0 2px var(--primary)}
 .cell .top .ib{margin-left:auto;display:inline-flex;color:var(--primary-line)}
 .cell.long .top .ib{color:var(--on-primary)}
 .cell.clk:hover .ib{color:var(--on-primary)}
@@ -257,6 +258,7 @@ ul.cs li::before{content:"";position:absolute;left:4px;top:8px;width:6px;height:
  .cal td.wk{padding:1px 4px;line-height:1.3}.cal td.wk .v{display:none}.cell{height:auto;padding:2px 6px;line-height:1.25}.cell .t{font-size:12px;line-height:1.25;margin:0}.cell .top{line-height:1.2}
  #view-cal h2.sec{font-size:18px;margin:0 0 4px}.calnote{display:none}#view-cal .legend{margin:0 0 4px}
  .cell .top .ty{display:none}
+ .cell.course:not(.goal){box-shadow:inset 3px 0 0 var(--race);padding-left:6px}
  .wkc .hd{break-after:avoid}.row{padding:4px 12px}
  .cheer{break-inside:avoid}
  .row{break-inside:avoid;grid-template-columns:110px 120px minmax(0,1fr)}
@@ -268,7 +270,11 @@ ul.cs li::before{content:"";position:absolute;left:4px;top:8px;width:6px;height:
 /* Rendu générique : charge <page>.json (données et textes) et icones.json, puis construit la page. */
 (function(){
 var NOM=(location.pathname.split('/').pop()||'index.html').replace(/\.html?$/,'')+'.json';
-function charger(u,cb){var x=new XMLHttpRequest();x.open('GET',u);x.onload=function(){if(x.status===200||(x.status===0&&x.responseText)){try{cb(null,JSON.parse(x.responseText));}catch(e){cb(u);}}else cb(u);};x.onerror=function(){cb(u);};x.send();}
+// En ligne, les JSON sont toujours redemandés à jour (sinon le cache de GitHub Pages peut servir
+// d'anciennes données avec une nouvelle page) ; en cas d'échec, une seconde tentative avant l'erreur.
+var WEB=/^https?:$/.test(location.protocol);
+function charger(u,cb,essai){var x=new XMLHttpRequest(),k=WEB?u+'?v='+Date.now():u,ko=function(){if(!essai&&WEB)setTimeout(function(){charger(u,cb,1);},800);else cb(u);};
+ x.open('GET',k);x.onload=function(){if(x.status===200||(x.status===0&&x.responseText)){try{cb(null,JSON.parse(x.responseText));}catch(e){ko();}}else ko();};x.onerror=ko;x.send();}
 charger(NOM,function(e,d){if(e)return erreur(e);charger('icones.json',function(e2,i){if(e2)return erreur(e2);rendre(d,i);});});
 function erreur(u){document.body.innerHTML='<p style="padding:24px">Impossible de charger '+u.replace(/[<>&]/g,'')+'. Ouvre la page depuis un serveur web (GitHub Pages ou python3 -m http.server).</p>';}
 
