@@ -1,9 +1,12 @@
-# Publiés : le plan (HTML et PDF, GitHub Pages), les scripts et les instructions.
+# Publiés : le plan (page HTML générique, données JSON, icônes, PDF ; GitHub Pages), les scripts et les instructions.
 # Restent en local : data/ (GPX de l'athlète, base de séances), réglages de l'IDE, Word et Markdown générés.
 /data/
 /.idea/
 /output/*
 !/output/plan-olne-theux-olne.html
 !/output/plan-olne-theux-olne.pdf
+!/output/plan-olne-theux-olne.json
+!/output/icones.json
+!/output/xrunmove.webp
 __pycache__/
 .DS_Store

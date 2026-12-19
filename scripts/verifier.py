@@ -5,7 +5,7 @@ Usage : python3 scripts/verifier.py output
 Code de sortie 1 si une vérification échoue. Les vérifications impossibles
 (outil absent) sont signalées comme ignorées, sans faire échouer le build.
 """
-import datetime as dt, os, re, shutil, subprocess, sys
+import datetime as dt, json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
 import plan as P
 
@@ -21,8 +21,8 @@ def lire(chemin):
 
 def verifier_typo(out):
     """Ni tiret cadratin ni point médian, ancien nom Xrun, formule interdite."""
-    fichiers = [os.path.join(out, "plan-olne-theux-olne.html"), os.path.join(out, "plan-olne-theux-olne.md"),
-                os.path.join(ICI, "plan.py")]
+    fichiers = [os.path.join(out, "plan-olne-theux-olne.html"), os.path.join(out, "plan-olne-theux-olne.json"),
+                os.path.join(out, "plan-olne-theux-olne.md"), os.path.join(ICI, "plan.py"), os.path.join(ICI, "plan_json.py")]
     base = os.path.join(RACINE, "data", "base-seances.md")
     if os.path.exists(base):
         fichiers.append(base)
@@ -68,14 +68,34 @@ def verifier_donnees():
         erreurs.append(f"plan.py : type de séance « {t} » sans fiche dans AIDE")
 
 
-def verifier_icones():
-    """Chaque icône utilisée existe dans scripts/icons."""
-    src = lire(os.path.join(ICI, "html_ds.py"))
-    noms = set(re.findall(r'svg\(\s*["\']([a-z-]+)["\']', src))
-    noms |= set(re.findall(r'"[a-z]+":\s*"([a-z-]+)"', src.split("LABEL")[0]))
-    for n in sorted(noms):
-        if not os.path.exists(os.path.join(ICI, "icons", n + ".svg")):
-            erreurs.append(f"icône absente : scripts/icons/{n}.svg")
+def verifier_icones(out):
+    """Chaque icône utilisée par la page (modèle et données JSON) est dans icones.json."""
+    try:
+        icones = json.loads(lire(os.path.join(out, "icones.json")))
+        data = json.loads(lire(os.path.join(out, "plan-olne-theux-olne.json")))
+    except (OSError, ValueError) as e:
+        erreurs.append(f"JSON illisible : {e}")
+        return
+    noms = set(re.findall(r"\bic\('([a-z-]+)'", lire(os.path.join(ICI, "modele", "plan.html"))))
+    noms |= {t["icone"] for t in data["types"]}
+    noms |= {k["icone"] for w in data["semaines"] for s in w["seances"] for k in s["fiche"]["tuiles"]}
+    for n in sorted(noms - set(icones)):
+        erreurs.append(f"icône absente de icones.json : {n} (scripts/icons/{n}.svg)")
+    for t in data["types"]:
+        if "logo" in t and not os.path.exists(os.path.join(out, t["logo"])):
+            erreurs.append(f"logo absent : {out}/{t['logo']}")
+
+
+def verifier_modele(out):
+    """La page publiée est le modèle générique, sans donnée du plan."""
+    page = lire(os.path.join(out, "plan-olne-theux-olne.html"))
+    if page != lire(os.path.join(ICI, "modele", "plan.html")):
+        erreurs.append("output/plan-olne-theux-olne.html n'est pas une copie de scripts/modele/plan.html")
+    for w in P.WEEKS:
+        for t, ti, de in w[5]:
+            if len(de) > 40 and de in page:
+                erreurs.append(f"le modèle HTML contient une donnée du plan : « {de[:40]}... »")
+                return
 
 
 def verifier_pdf(out):
@@ -107,7 +127,8 @@ def main():
     out = sys.argv[1] if len(sys.argv) > 1 else "output"
     verifier_typo(out)
     verifier_donnees()
-    verifier_icones()
+    verifier_icones(out)
+    verifier_modele(out)
     verifier_pdf(out)
     for m in ignorees:
         print("  ignoré :", m)

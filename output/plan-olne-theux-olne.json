@@ -1,0 +1,3450 @@
+{
+ "textes": {
+  "titre_onglet": "Plan trail Olne-Theux-Olne 35 km",
+  "titre": [
+   "Plan d'entraînement",
+   "Olne-Theux-Olne 35 km"
+  ],
+  "periode": "14 déc. 2026 au 14 mars 2027, 13 semaines",
+  "pdf": "plan-olne-theux-olne.pdf",
+  "stockage": "olne-vue",
+  "nav": {
+   "home": "Accueil",
+   "cal": "Calendrier",
+   "tl": "Timeline",
+   "help": "Aide"
+  },
+  "accueil": "Accueil",
+  "aide": "Aide",
+  "calendrier": "Vue calendrier",
+  "timeline": "Timeline verticale",
+  "avant_course": "Avant la course",
+  "prochaine_course": "Prochaine course",
+  "telecharger": "Télécharger le PDF",
+  "imprimer": "Imprimer",
+  "semaine": "Semaine",
+  "semaine_n": "Semaine {n} : {t}",
+  "semaine_courte": "S{n} : {t}",
+  "du_au": "{d} au {f}",
+  "semaine_sur": "Semaine {n} sur {s}",
+  "plan_demain": "Le plan commence demain",
+  "plan_dans": "Le plan commence dans {n} j",
+  "j_moins": "J-{n}",
+  "jour_j": "Jour J",
+  "dans_n": "Dans {n} j",
+  "aujourdhui": "Aujourd'hui",
+  "demain": "Demain",
+  "hier": "Hier",
+  "premiere": "Première séance",
+  "colonnes": [
+   "Jour",
+   "Type",
+   "Séance"
+  ],
+  "masquer_repos": "Masquer les jours de repos complet",
+  "calnote": "Repos : on ne fait rien. Récupération : séance légère de mobilité et d'étirements. Le détail de chaque séance est dans la timeline.",
+  "idees": "Idées de parcours",
+  "idees_pour": "Idées de parcours pour le {j}",
+  "detail_du": "Détail de la séance du {j}",
+  "seance_du": "Séance du {j}",
+  "idees_titre": "Idées de parcours Extratrail, balisés en permanence :",
+  "option": "Option",
+  "fermer": "Fermer",
+  "navigation": "Navigation",
+  "options": {
+   "titre": "Séances en option",
+   "texte": "Les séances marquées « (option) » peuvent sauter selon la fatigue ou l'agenda. Dans le doute, mieux vaut un repos de plus qu'une séance de trop."
+  },
+  "hypotheses": "Hypothèses de cette première version",
+  "zones": {
+   "titre": "Intensités (effort sur 10)",
+   "colonnes": [
+    "Zone",
+    "Effort",
+    "Repère"
+   ]
+  },
+  "chasse": {
+   "avant": "Saison de chasse en battue (jusqu'au 31 janvier) : vérifie la veille sur ",
+   "lien": "ChasseOnWeb",
+   "url": "https://chasseonweb.be",
+   "apres": " que les bois du parcours ne sont pas fermés."
+  },
+  "encouragement": {
+   "titre": "Le plus important, c'est de prendre un maximum de plaisir.",
+   "texte": "Chaque sortie te rapproche du 14 mars : savoure les sentiers, la boue et les côtes, écoute ton corps et fais confiance au travail accumulé. Les jours difficiles font partie du chemin, ce sont eux qui forgent la fin de course. 13 semaines pour construire ta plus belle course : allez, on y va !"
+  },
+  "erreur": "Impossible de charger les données du plan ({f}). Ouvre la page depuis un serveur web (GitHub Pages ou python3 -m http.server)."
+ },
+ "dates": {
+  "debut": "2026-12-14",
+  "course": "2027-03-14",
+  "semaines": 13
+ },
+ "jours": [
+  "Lundi",
+  "Mardi",
+  "Mercredi",
+  "Jeudi",
+  "Vendredi",
+  "Samedi",
+  "Dimanche"
+ ],
+ "jours_courts": [
+  "Lun",
+  "Mar",
+  "Mer",
+  "Jeu",
+  "Ven",
+  "Sam",
+  "Dim"
+ ],
+ "mois": [
+  "janv.",
+  "févr.",
+  "mars",
+  "avr.",
+  "mai",
+  "juin",
+  "juil.",
+  "août",
+  "sept.",
+  "oct.",
+  "nov.",
+  "déc."
+ ],
+ "types": [
+  {
+   "id": "renfo",
+   "icone": "dumbbell",
+   "libelle": "Renfo"
+  },
+  {
+   "id": "ef",
+   "icone": "footprints",
+   "libelle": "Endurance"
+  },
+  {
+   "id": "qual",
+   "icone": "zap",
+   "libelle": "Qualité"
+  },
+  {
+   "id": "xrun",
+   "icone": "users",
+   "libelle": "Entraînement XrunMove",
+   "logo": "xrunmove.webp",
+   "logo_alt": "Logo XrunMove"
+  },
+  {
+   "id": "long",
+   "icone": "mountain",
+   "libelle": "Sortie longue"
+  },
+  {
+   "id": "course",
+   "icone": "flag",
+   "libelle": "Course"
+  },
+  {
+   "id": "recup",
+   "icone": "person-standing",
+   "libelle": "Récupération"
+  },
+  {
+   "id": "repos",
+   "icone": "bed",
+   "libelle": "Repos"
+  }
+ ],
+ "kpis": [
+  {
+   "libelle": "Course objectif",
+   "valeur": "14/03/2027",
+   "precision": "35 km, 1 200 m D+"
+  },
+  {
+   "libelle": "Chrono visé",
+   "valeur": "4 h 00",
+   "precision": "6 min 50 s/km en moyenne"
+  },
+  {
+   "libelle": "Objectif intermédiaire",
+   "valeur": "Trail Sitrun",
+   "precision": "17 km, dimanche 31/01"
+  },
+  {
+   "libelle": "Plus longue sortie",
+   "valeur": "3 h (28 km)",
+   "precision": "Dimanche 21/02"
+  }
+ ],
+ "hypotheses": [
+  "Volume actuel supposé : 3 à 4 sorties par semaine, environ 25 à 35 km. À ajuster dès que tu me donnes ton volume réel.",
+  "Référence du Trail de Noël (19/12) : 13,9 km et 370 m D+ en 1 h 23, soit 5 min 58 s/km (5 min 19 s/km en allure ajustée à la pente), FC moyenne ≈ 169. Les allures et les FC des intensités en découlent : ce sont des repères, à confirmer à Sitrun.",
+  "Profil de la course : 35 km pour environ 1200 m de D+ (aller 17,5 km, retour 18,1 km), selon gotrail.run.",
+  "Objectif 4 h 00 : environ 6 min 50 s/km en moyenne, D+ compris. Le Trail de Noël (370 m D+) donne une projection de 3 h 55 à 4 h 10 : l'objectif est réaliste. La course de Sitrun (31/01) servira à le confirmer.",
+  "Les entraînements XrunMove du jeudi sont des séances spécifiques encadrées par un coach : le plan les compte comme la deuxième séance de qualité de la semaine, après celle du mardi.",
+  "Repos = on ne fait rien. Récupération (souvent le mercredi et le lendemain de course) = séance légère de mobilité et d'étirements, à adapter selon les sensations. Les séances marquées (option) peuvent sauter sans problème si la fatigue ou l'agenda l'imposent."
+ ],
+ "zones": [
+  [
+   "EF (endurance fondamentale)",
+   "3 à 4/10",
+   "On peut tenir une conversation complète. 6 min 40 à 7 min 10 s/km sur le plat, FC sous 150 environ. 70 à 80 % des sorties."
+  ],
+  [
+   "Allure objectif course",
+   "5 à 6/10",
+   "Conversation hachée. ≈ 6 min 50 s/km moyens sur le 35 km, D+ compris (5 min 50 à 6 min 10 s/km sur le plat, FC ≈ 150 à 160)."
+  ],
+  [
+   "Seuil",
+   "7/10",
+   "Phrases courtes seulement. Tenable environ 1h en course. 5 min 05 à 5 min 20 s/km sur le plat, FC ≈ 165 à 172."
+  ],
+  [
+   "Côtes",
+   "8/10",
+   "Effort fort et contrôlé, posture haute, bras actifs. Ne pas regarder l'allure, la FC monte au-dessus de 170 en fin de répétition."
+  ]
+ ],
+ "aide": [
+  {
+   "type": "renfo",
+   "quand": "Lundi (à la maison pendant les vacances scolaires)",
+   "texte": "Gainage, squats, fentes, montées sur banc, mollets et proprioception, 45 à 60 min. Rend les jambes plus solides, surtout en descente, et protège des blessures. Pendant les vacances scolaires, pas de cours : la séance se fait à la maison."
+  },
+  {
+   "type": "ef",
+   "quand": "Jeudi jusqu'au 14/01, samedi en option",
+   "texte": "Footing en endurance fondamentale (3 à 4/10, 6 min 40 à 7 min 10 s/km sur le plat) : tu dois pouvoir tenir une conversation complète. C'est la base du volume, ne cherche pas la vitesse. En côte, l'allure chute : fie-toi à l'effort."
+  },
+  {
+   "type": "qual",
+   "quand": "Mardi",
+   "texte": "Côtes, seuil ou allure objectif. Toujours 20 min d'échauffement en endurance avant les blocs d'effort et 10 min de retour au calme après. Respecte l'intensité indiquée : la régularité compte plus que la vitesse."
+  },
+  {
+   "type": "xrun",
+   "quand": "Jeudi, à partir du 14/01",
+   "texte": "Séance encadrée par le coach XrunMove, qui en fixe le contenu. Elle compte comme la deuxième séance de qualité de la semaine."
+  },
+  {
+   "type": "long",
+   "quand": "Dimanche",
+   "texte": "Sortie longue en endurance sur terrain vallonné. Elle habitue le corps à la durée et au D+, et sert à tester ton ravitaillement et ton équipement de course. Clique sur une sortie longue du calendrier pour des idées de parcours balisés."
+  },
+  {
+   "type": "course",
+   "quand": "Selon le calendrier",
+   "texte": "Le détail précise l'intention : test contrôlé (Trail de Noël), sortie longue encadrée (Tour des Clochers), objectif à fond (Trail Sitrun), puis la course finale."
+  },
+  {
+   "type": "recup",
+   "quand": "Mercredi et lendemain de course",
+   "texte": "Séance légère de 15 à 30 min : mobilité des hanches et des chevilles, étirements doux, rouleau de massage, marche possible. On bouge sans se fatiguer."
+  },
+  {
+   "type": "repos",
+   "quand": "Vendredi",
+   "texte": "On ne fait rien. Le repos fait partie de l'entraînement : c'est pendant le repos que le corps assimile le travail."
+  }
+ ],
+ "semaines": [
+  {
+   "n": 1,
+   "phase": "Rodage",
+   "titre": "Affûtage léger + Trail de Noël",
+   "focus": "Arriver frais au 14 km de samedi et s'en servir comme test de forme.",
+   "lundi": "2026-12-14",
+   "du": "14/12",
+   "au": "20/12",
+   "seances": [
+    {
+     "date": "2026-12-14",
+     "type": "renfo",
+     "titre": "Renforcement",
+     "detail": "Séance légère : gainage et mobilité, pas de charges lourdes avant la course.",
+     "titre_cal": "Renforcement",
+     "jour": "Lundi 14 déc.",
+     "jour_court": "Lun",
+     "num": 14,
+     "mois": "déc.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Renforcement",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Séance légère : gainage et mobilité, pas de charges lourdes avant la course."
+     }
+    },
+    {
+     "date": "2026-12-15",
+     "type": "ef",
+     "titre": "Footing 45 min",
+     "detail": "45 min en endurance fondamentale (aisance respiratoire) + 6 lignes droites de 20 s.",
+     "titre_cal": "Footing 45 min",
+     "jour": "Mardi 15 déc.",
+     "jour_court": "Mar",
+     "num": 15,
+     "mois": "déc.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Footing 45 min",
+      "option": false,
+      "type_lib": "Endurance",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "45 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "En endurance fondamentale (aisance respiratoire) + 6 lignes droites de 20 s."
+     }
+    },
+    {
+     "date": "2026-12-16",
+     "type": "ef",
+     "titre": "Footing 7 km",
+     "detail": "7 km en endurance fondamentale (3 à 4/10), terrain plat ou peu vallonné. Rester vraiment facile : la course est samedi.",
+     "titre_cal": "Footing 7 km",
+     "jour": "Mercredi 16 déc.",
+     "jour_court": "Mer",
+     "num": 16,
+     "mois": "déc.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Footing 7 km",
+      "option": false,
+      "type_lib": "Endurance",
+      "tuiles": [
+       {
+        "icone": "route",
+        "libelle": "Distance",
+        "valeur": "7 km"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "En endurance fondamentale (3 à 4/10), terrain plat ou peu vallonné. Rester vraiment facile : la course est samedi."
+     }
+    },
+    {
+     "date": "2026-12-17",
+     "type": "recup",
+     "titre": "Récupération",
+     "detail": "15 à 20 min de mobilité et d'étirements doux, ou marche. Pas de course à pied : garder de la fraîcheur pour samedi.",
+     "titre_cal": "Récupération",
+     "jour": "Jeudi 17 déc.",
+     "jour_court": "Jeu",
+     "num": 17,
+     "mois": "déc.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Récupération",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "15 à 20 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Très léger"
+       }
+      ],
+      "etapes": [],
+      "texte": "15 à 20 min de mobilité et d'étirements doux, ou marche. Pas de course à pied : garder de la fraîcheur pour samedi."
+     }
+    },
+    {
+     "date": "2026-12-18",
+     "type": "repos",
+     "titre": "Repos",
+     "detail": "Repos complet : on ne fait rien.",
+     "titre_cal": "Repos",
+     "jour": "Vendredi 18 déc.",
+     "jour_court": "Ven",
+     "num": 18,
+     "mois": "déc.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Repos",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Repos complet : on ne fait rien."
+     }
+    },
+    {
+     "date": "2026-12-19",
+     "type": "course",
+     "titre": "Trail de Noël d'Hombourg 14 km",
+     "detail": "Course test. 3 premiers km prudents puis effort soutenu mais contrôlé (6 à 7/10). Noter le temps, le D+ et les sensations : c'est la référence de départ. Résultat : 13,9 km en 1 h 23 (5 min 58 s/km).",
+     "titre_cal": "Trail de Noël d'Hombourg 14 km",
+     "jour": "Samedi 19 déc.",
+     "jour_court": "Sam",
+     "num": 19,
+     "mois": "déc.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Trail de Noël d'Hombourg 14 km",
+      "option": false,
+      "type_lib": "Course",
+      "tuiles": [
+       {
+        "icone": "route",
+        "libelle": "Distance",
+        "valeur": "14 km"
+       },
+       {
+        "icone": "trending-up",
+        "libelle": "D+",
+        "valeur": "370 m"
+       },
+       {
+        "icone": "clock",
+        "libelle": "Temps",
+        "valeur": "1 h 23"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "6 à 7/10"
+       }
+      ],
+      "etapes": [],
+      "texte": "Course test. 3 premiers km prudents puis effort soutenu mais contrôlé (6 à 7/10). Noter le temps, le D+ et les sensations : c'est la référence de départ. Résultat : 13,9 km en 1 h 23 (5 min 58 s/km)."
+     }
+    },
+    {
+     "date": "2026-12-20",
+     "type": "recup",
+     "titre": "Récupération",
+     "detail": "30 min de marche ou vélo très facile, puis mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+     "titre_cal": "Récupération",
+     "jour": "Dimanche 20 déc.",
+     "jour_court": "Dim",
+     "num": 20,
+     "mois": "déc.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Récupération",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "30 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Très léger"
+       }
+      ],
+      "etapes": [],
+      "texte": "30 min de marche ou vélo très facile, puis mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage."
+     }
+    }
+   ]
+  },
+  {
+   "n": 2,
+   "phase": "Fondations",
+   "titre": "Récupération puis reprise",
+   "focus": "Récupérer de la course, puis relancer l'endurance malgré les fêtes.",
+   "lundi": "2026-12-21",
+   "du": "21/12",
+   "au": "27/12",
+   "seances": [
+    {
+     "date": "2026-12-21",
+     "type": "renfo",
+     "titre": "Renfo maison",
+     "detail": "Vacances scolaires, pas de cours : séance à la maison. Séance légère, deux jours après la course : mobilité, gainage, mollets (20 à 30 min).",
+     "titre_cal": "Renfo maison",
+     "jour": "Lundi 21 déc.",
+     "jour_court": "Lun",
+     "num": 21,
+     "mois": "déc.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Renfo maison",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "20 à 30 min"
+       }
+      ],
+      "etapes": [],
+      "texte": "Vacances scolaires, pas de cours : séance à la maison. Séance légère, deux jours après la course : mobilité, gainage, mollets (20 à 30 min)."
+     }
+    },
+    {
+     "date": "2026-12-22",
+     "type": "ef",
+     "titre": "Footing 40 min",
+     "detail": "40 min très facile, juste pour faire tourner les jambes.",
+     "titre_cal": "Footing 40 min",
+     "jour": "Mardi 22 déc.",
+     "jour_court": "Mar",
+     "num": 22,
+     "mois": "déc.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Footing 40 min",
+      "option": false,
+      "type_lib": "Endurance",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "40 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "Très facile, juste pour faire tourner les jambes."
+     }
+    },
+    {
+     "date": "2026-12-23",
+     "type": "recup",
+     "titre": "Récupération",
+     "detail": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible.",
+     "titre_cal": "Récupération",
+     "jour": "Mercredi 23 déc.",
+     "jour_court": "Mer",
+     "num": 23,
+     "mois": "déc.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Récupération",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "15 à 30 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Très léger"
+       }
+      ],
+      "etapes": [],
+      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+     }
+    },
+    {
+     "date": "2026-12-24",
+     "type": "repos",
+     "titre": "Repos (réveillon)",
+     "detail": "Réveillon de Noël : rien de prévu.",
+     "titre_cal": "Repos (réveillon)",
+     "jour": "Jeudi 24 déc.",
+     "jour_court": "Jeu",
+     "num": 24,
+     "mois": "déc.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Repos (réveillon)",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Réveillon de Noël : rien de prévu."
+     }
+    },
+    {
+     "date": "2026-12-25",
+     "type": "ef",
+     "titre": "Sortie de Noël 55 min",
+     "detail": "55 min en EF sur parcours vallonné, marcher les côtes raides. Idéalement le matin ou en début d'après-midi, avant le repas.",
+     "titre_cal": "Sortie de Noël 55 min",
+     "jour": "Vendredi 25 déc.",
+     "jour_court": "Ven",
+     "num": 25,
+     "mois": "déc.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Sortie de Noël 55 min",
+      "option": false,
+      "type_lib": "Endurance",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "55 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "En EF sur parcours vallonné, marcher les côtes raides. Idéalement le matin ou en début d'après-midi, avant le repas."
+     }
+    },
+    {
+     "date": "2026-12-26",
+     "type": "repos",
+     "titre": "Repos",
+     "detail": "Repos complet : on ne fait rien. Garder les jambes fraîches pour la sortie longue de dimanche.",
+     "titre_cal": "Repos",
+     "jour": "Samedi 26 déc.",
+     "jour_court": "Sam",
+     "num": 26,
+     "mois": "déc.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Repos",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Repos complet : on ne fait rien. Garder les jambes fraîches pour la sortie longue de dimanche."
+     }
+    },
+    {
+     "date": "2026-12-27",
+     "type": "long",
+     "titre": "Sortie longue 1h30",
+     "detail": "≈ 15 km, 300 à 400 m D+, en EF. Boire toutes les 15 à 20 min.",
+     "titre_cal": "Sortie longue 1h30",
+     "jour": "Dimanche 27 déc.",
+     "jour_court": "Dim",
+     "num": 27,
+     "mois": "déc.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Sortie longue 1h30",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "1 h 30"
+       },
+       {
+        "icone": "route",
+        "libelle": "Distance",
+        "valeur": "≈ 15 km"
+       },
+       {
+        "icone": "trending-up",
+        "libelle": "D+",
+        "valeur": "300 à 400 m"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "En EF. Boire toutes les 15 à 20 min."
+     }
+    }
+   ]
+  },
+  {
+   "n": 3,
+   "phase": "Fondations",
+   "titre": "Construction 1",
+   "focus": "Introduire les côtes, allonger la sortie longue.",
+   "lundi": "2026-12-28",
+   "du": "28/12",
+   "au": "03/01",
+   "seances": [
+    {
+     "date": "2026-12-28",
+     "type": "renfo",
+     "titre": "Renfo maison",
+     "detail": "Vacances scolaires, pas de cours : séance à la maison. Gainage, squats, fentes, montées sur une marche, mollets, équilibre sur un pied (40 à 45 min).",
+     "titre_cal": "Renfo maison",
+     "jour": "Lundi 28 déc.",
+     "jour_court": "Lun",
+     "num": 28,
+     "mois": "déc.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Renfo maison",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "40 à 45 min"
+       }
+      ],
+      "etapes": [],
+      "texte": "Vacances scolaires, pas de cours : séance à la maison. Gainage, squats, fentes, montées sur une marche, mollets, équilibre sur un pied (40 à 45 min)."
+     }
+    },
+    {
+     "date": "2026-12-29",
+     "type": "qual",
+     "titre": "Côtes courtes",
+     "detail": "20 min EF + 10 x 45 s en côte (6 à 8 %) effort 8/10, retour en trottinant + 10 min retour au calme.",
+     "titre_cal": "Côtes courtes",
+     "jour": "Mardi 29 déc.",
+     "jour_court": "Mar",
+     "num": 29,
+     "mois": "déc.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Côtes courtes",
+      "option": false,
+      "type_lib": "Qualité",
+      "tuiles": [
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "8/10"
+       }
+      ],
+      "etapes": [
+       {
+        "nom": "Échauffement",
+        "texte": "20 min EF",
+        "corps": false
+       },
+       {
+        "nom": "Corps de séance",
+        "texte": "10 x 45 s en côte (6 à 8 %) effort 8/10, retour en trottinant",
+        "corps": true
+       },
+       {
+        "nom": "Retour au calme",
+        "texte": "10 min retour au calme",
+        "corps": false
+       }
+      ],
+      "texte": ""
+     }
+    },
+    {
+     "date": "2026-12-30",
+     "type": "recup",
+     "titre": "Récupération",
+     "detail": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible.",
+     "titre_cal": "Récupération",
+     "jour": "Mercredi 30 déc.",
+     "jour_court": "Mer",
+     "num": 30,
+     "mois": "déc.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Récupération",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "15 à 30 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Très léger"
+       }
+      ],
+      "etapes": [],
+      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+     }
+    },
+    {
+     "date": "2026-12-31",
+     "type": "repos",
+     "titre": "Repos (réveillon)",
+     "detail": "Réveillon du Nouvel An : rien de prévu.",
+     "titre_cal": "Repos (réveillon)",
+     "jour": "Jeudi 31 déc.",
+     "jour_court": "Jeu",
+     "num": 31,
+     "mois": "déc.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Repos (réveillon)",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Réveillon du Nouvel An : rien de prévu."
+     }
+    },
+    {
+     "date": "2027-01-01",
+     "type": "ef",
+     "titre": "Footing du Nouvel An 1h",
+     "detail": "1h EF vallonné, plutôt l'après-midi. Si la nuit a été courte, réduire à 40 min très facile : l'objectif est de bouger, pas de forcer.",
+     "titre_cal": "Footing du Nouvel An 1h",
+     "jour": "Vendredi 1 janv.",
+     "jour_court": "Ven",
+     "num": 1,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Footing du Nouvel An 1h",
+      "option": false,
+      "type_lib": "Endurance",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "1 h"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "En endurance fondamentale sur terrain vallonné, plutôt l'après-midi. Si la nuit a été courte, réduire à 40 min très facile : l'objectif est de bouger, pas de forcer."
+     }
+    },
+    {
+     "date": "2027-01-02",
+     "type": "repos",
+     "titre": "Repos",
+     "detail": "Repos complet : on ne fait rien. Garder les jambes fraîches pour la sortie longue de dimanche.",
+     "titre_cal": "Repos",
+     "jour": "Samedi 2 janv.",
+     "jour_court": "Sam",
+     "num": 2,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Repos",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Repos complet : on ne fait rien. Garder les jambes fraîches pour la sortie longue de dimanche."
+     }
+    },
+    {
+     "date": "2027-01-03",
+     "type": "long",
+     "titre": "Sortie longue 1h45",
+     "detail": "≈ 17 km, 500 m D+. Travailler les descentes en relâchement.",
+     "titre_cal": "Sortie longue 1h45",
+     "jour": "Dimanche 3 janv.",
+     "jour_court": "Dim",
+     "num": 3,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Sortie longue 1h45",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "1 h 45"
+       },
+       {
+        "icone": "route",
+        "libelle": "Distance",
+        "valeur": "≈ 17 km"
+       },
+       {
+        "icone": "trending-up",
+        "libelle": "D+",
+        "valeur": "500 m"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "Travailler les descentes en relâchement."
+     }
+    }
+   ]
+  },
+  {
+   "n": 4,
+   "phase": "Fondations",
+   "titre": "Construction 2",
+   "focus": "Première séance de seuil, sortie longue de 2h.",
+   "lundi": "2027-01-04",
+   "du": "04/01",
+   "au": "10/01",
+   "seances": [
+    {
+     "date": "2027-01-04",
+     "type": "renfo",
+     "titre": "Renforcement",
+     "detail": "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min).",
+     "titre_cal": "Renforcement",
+     "jour": "Lundi 4 janv.",
+     "jour_court": "Lun",
+     "num": 4,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Renforcement",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "45 à 60 min"
+       }
+      ],
+      "etapes": [],
+      "texte": "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min)."
+     }
+    },
+    {
+     "date": "2027-01-05",
+     "type": "qual",
+     "titre": "Seuil 3 x 8 min",
+     "detail": "20 min EF + 3 x 8 min au seuil (7/10, phrases courtes possibles, 5 min 05 à 5 min 20 s/km sur le plat), récup 2 min + 10 min calme.",
+     "titre_cal": "Seuil 3 x 8 min",
+     "jour": "Mardi 5 janv.",
+     "jour_court": "Mar",
+     "num": 5,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Seuil 3 x 8 min",
+      "option": false,
+      "type_lib": "Qualité",
+      "tuiles": [
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "7/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "5:05 à 5:20/km"
+       }
+      ],
+      "etapes": [
+       {
+        "nom": "Échauffement",
+        "texte": "20 min EF",
+        "corps": false
+       },
+       {
+        "nom": "Corps de séance",
+        "texte": "3 x 8 min au seuil (7/10, phrases courtes possibles, 5 min 05 à 5 min 20 s/km sur le plat), récup 2 min",
+        "corps": true
+       },
+       {
+        "nom": "Retour au calme",
+        "texte": "10 min calme",
+        "corps": false
+       }
+      ],
+      "texte": ""
+     }
+    },
+    {
+     "date": "2027-01-06",
+     "type": "recup",
+     "titre": "Récupération",
+     "detail": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible.",
+     "titre_cal": "Récupération",
+     "jour": "Mercredi 6 janv.",
+     "jour_court": "Mer",
+     "num": 6,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Récupération",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "15 à 30 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Très léger"
+       }
+      ],
+      "etapes": [],
+      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+     }
+    },
+    {
+     "date": "2027-01-07",
+     "type": "ef",
+     "titre": "Footing 1h + lignes droites",
+     "detail": "1h EF + 5 lignes droites.",
+     "titre_cal": "Footing 1h + lignes droites",
+     "jour": "Jeudi 7 janv.",
+     "jour_court": "Jeu",
+     "num": 7,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Footing 1h + lignes droites",
+      "option": false,
+      "type_lib": "Endurance",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "1 h"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "En endurance fondamentale + 5 lignes droites."
+     }
+    },
+    {
+     "date": "2027-01-08",
+     "type": "repos",
+     "titre": "Repos",
+     "detail": "Repos complet : on ne fait rien.",
+     "titre_cal": "Repos",
+     "jour": "Vendredi 8 janv.",
+     "jour_court": "Ven",
+     "num": 8,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Repos",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Repos complet : on ne fait rien."
+     }
+    },
+    {
+     "date": "2027-01-09",
+     "type": "ef",
+     "titre": "Footing 40 min (option)",
+     "detail": "Facultatif : 40 min EF.",
+     "titre_cal": "Footing 40 min (option)",
+     "jour": "Samedi 9 janv.",
+     "jour_court": "Sam",
+     "num": 9,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Footing 40 min",
+      "option": true,
+      "type_lib": "Endurance",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "40 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "En endurance fondamentale."
+     }
+    },
+    {
+     "date": "2027-01-10",
+     "type": "long",
+     "titre": "Sortie longue 2h",
+     "detail": "≈ 19 km, 600 m D+. Premier test de ravitaillement (gel ou barre toutes les 45 min).",
+     "titre_cal": "Sortie longue 2h",
+     "jour": "Dimanche 10 janv.",
+     "jour_court": "Dim",
+     "num": 10,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Sortie longue 2h",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "2 h"
+       },
+       {
+        "icone": "route",
+        "libelle": "Distance",
+        "valeur": "≈ 19 km"
+       },
+       {
+        "icone": "trending-up",
+        "libelle": "D+",
+        "valeur": "600 m"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "Premier test de ravitaillement (gel ou barre toutes les 45 min)."
+     }
+    }
+   ]
+  },
+  {
+   "n": 5,
+   "phase": "Spécifique 1",
+   "titre": "Arrivée de l'XrunMove",
+   "focus": "Premier entraînement XrunMove le jeudi 14/01, côtes longues le mardi.",
+   "lundi": "2027-01-11",
+   "du": "11/01",
+   "au": "17/01",
+   "seances": [
+    {
+     "date": "2027-01-11",
+     "type": "renfo",
+     "titre": "Renforcement",
+     "detail": "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min).",
+     "titre_cal": "Renforcement",
+     "jour": "Lundi 11 janv.",
+     "jour_court": "Lun",
+     "num": 11,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Renforcement",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "45 à 60 min"
+       }
+      ],
+      "etapes": [],
+      "texte": "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min)."
+     }
+    },
+    {
+     "date": "2027-01-12",
+     "type": "qual",
+     "titre": "Côtes longues 6 x 2 min",
+     "detail": "20 min EF + 6 x 2 min en côte effort 7 à 8/10, récup descente trottinée + 10 min calme.",
+     "titre_cal": "Côtes longues 6 x 2 min",
+     "jour": "Mardi 12 janv.",
+     "jour_court": "Mar",
+     "num": 12,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Côtes longues 6 x 2 min",
+      "option": false,
+      "type_lib": "Qualité",
+      "tuiles": [
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "7 à 8/10"
+       }
+      ],
+      "etapes": [
+       {
+        "nom": "Échauffement",
+        "texte": "20 min EF",
+        "corps": false
+       },
+       {
+        "nom": "Corps de séance",
+        "texte": "6 x 2 min en côte effort 7 à 8/10, récup descente trottinée",
+        "corps": true
+       },
+       {
+        "nom": "Retour au calme",
+        "texte": "10 min calme",
+        "corps": false
+       }
+      ],
+      "texte": ""
+     }
+    },
+    {
+     "date": "2027-01-13",
+     "type": "recup",
+     "titre": "Récupération",
+     "detail": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible.",
+     "titre_cal": "Récupération",
+     "jour": "Mercredi 13 janv.",
+     "jour_court": "Mer",
+     "num": 13,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Récupération",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "15 à 30 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Très léger"
+       }
+      ],
+      "etapes": [],
+      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+     }
+    },
+    {
+     "date": "2027-01-14",
+     "type": "xrun",
+     "titre": "Entraînement XrunMove",
+     "detail": "Séance spécifique encadrée par le coach. Premier entraînement du groupe.",
+     "titre_cal": "XrunMove",
+     "jour": "Jeudi 14 janv.",
+     "jour_court": "Jeu",
+     "num": 14,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Entraînement XrunMove",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Fixée par le coach"
+       }
+      ],
+      "etapes": [],
+      "texte": "Séance spécifique encadrée par le coach. Premier entraînement du groupe."
+     }
+    },
+    {
+     "date": "2027-01-15",
+     "type": "repos",
+     "titre": "Repos",
+     "detail": "Repos complet : on ne fait rien.",
+     "titre_cal": "Repos",
+     "jour": "Vendredi 15 janv.",
+     "jour_court": "Ven",
+     "num": 15,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Repos",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Repos complet : on ne fait rien."
+     }
+    },
+    {
+     "date": "2027-01-16",
+     "type": "ef",
+     "titre": "Footing 40 min (option)",
+     "detail": "Facultatif : 40 min EF, ou repos.",
+     "titre_cal": "Footing 40 min (option)",
+     "jour": "Samedi 16 janv.",
+     "jour_court": "Sam",
+     "num": 16,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Footing 40 min",
+      "option": true,
+      "type_lib": "Endurance",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "40 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "En endurance fondamentale, ou repos."
+     }
+    },
+    {
+     "date": "2027-01-17",
+     "type": "long",
+     "titre": "Sortie longue 2h15",
+     "detail": "≈ 21 km, 700 m D+. Inclure 3 descentes techniques à bonne allure.",
+     "titre_cal": "Sortie longue 2h15",
+     "jour": "Dimanche 17 janv.",
+     "jour_court": "Dim",
+     "num": 17,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Sortie longue 2h15",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "2 h 15"
+       },
+       {
+        "icone": "route",
+        "libelle": "Distance",
+        "valeur": "≈ 21 km"
+       },
+       {
+        "icone": "trending-up",
+        "libelle": "D+",
+        "valeur": "700 m"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "Inclure 3 descentes techniques à bonne allure."
+     }
+    }
+   ]
+  },
+  {
+   "n": 6,
+   "phase": "Courses tests",
+   "titre": "Tour des Clochers en sortie longue",
+   "focus": "Semaine d'entraînement normale : le Tour des Clochers remplace la sortie longue du dimanche.",
+   "lundi": "2027-01-18",
+   "du": "18/01",
+   "au": "24/01",
+   "seances": [
+    {
+     "date": "2027-01-18",
+     "type": "renfo",
+     "titre": "Renforcement",
+     "detail": "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min).",
+     "titre_cal": "Renforcement",
+     "jour": "Lundi 18 janv.",
+     "jour_court": "Lun",
+     "num": 18,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Renforcement",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "45 à 60 min"
+       }
+      ],
+      "etapes": [],
+      "texte": "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min)."
+     }
+    },
+    {
+     "date": "2027-01-19",
+     "type": "qual",
+     "titre": "Côtes 8 x 1 min 30",
+     "detail": "20 min EF + 8 x 1 min 30 en côte effort 7 à 8/10, récup descente trottinée + 10 min calme.",
+     "titre_cal": "Côtes 8 x 1 min 30",
+     "jour": "Mardi 19 janv.",
+     "jour_court": "Mar",
+     "num": 19,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Côtes 8 x 1 min 30",
+      "option": false,
+      "type_lib": "Qualité",
+      "tuiles": [
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "7 à 8/10"
+       }
+      ],
+      "etapes": [
+       {
+        "nom": "Échauffement",
+        "texte": "20 min EF",
+        "corps": false
+       },
+       {
+        "nom": "Corps de séance",
+        "texte": "8 x 1 min 30 en côte effort 7 à 8/10, récup descente trottinée",
+        "corps": true
+       },
+       {
+        "nom": "Retour au calme",
+        "texte": "10 min calme",
+        "corps": false
+       }
+      ],
+      "texte": ""
+     }
+    },
+    {
+     "date": "2027-01-20",
+     "type": "recup",
+     "titre": "Récupération",
+     "detail": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible.",
+     "titre_cal": "Récupération",
+     "jour": "Mercredi 20 janv.",
+     "jour_court": "Mer",
+     "num": 20,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Récupération",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "15 à 30 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Très léger"
+       }
+      ],
+      "etapes": [],
+      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+     }
+    },
+    {
+     "date": "2027-01-21",
+     "type": "xrun",
+     "titre": "Entraînement XrunMove",
+     "detail": "Séance spécifique encadrée par le coach. Prévenir le coach : Sitrun dans 10 jours.",
+     "titre_cal": "XrunMove",
+     "jour": "Jeudi 21 janv.",
+     "jour_court": "Jeu",
+     "num": 21,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Entraînement XrunMove",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Fixée par le coach"
+       }
+      ],
+      "etapes": [],
+      "texte": "Séance spécifique encadrée par le coach. Prévenir le coach : Sitrun dans 10 jours."
+     }
+    },
+    {
+     "date": "2027-01-22",
+     "type": "repos",
+     "titre": "Repos",
+     "detail": "Repos complet : on ne fait rien.",
+     "titre_cal": "Repos",
+     "jour": "Vendredi 22 janv.",
+     "jour_court": "Ven",
+     "num": 22,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Repos",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Repos complet : on ne fait rien."
+     }
+    },
+    {
+     "date": "2027-01-23",
+     "type": "ef",
+     "titre": "Footing 40 min (option)",
+     "detail": "Facultatif : 40 min EF, ou repos.",
+     "titre_cal": "Footing 40 min (option)",
+     "jour": "Samedi 23 janv.",
+     "jour_court": "Sam",
+     "num": 23,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Footing 40 min",
+      "option": true,
+      "type_lib": "Endurance",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "40 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "En endurance fondamentale, ou repos."
+     }
+    },
+    {
+     "date": "2027-01-24",
+     "type": "course",
+     "titre": "Tour des Clochers 18 km",
+     "detail": "Pas un objectif : à courir comme une sortie longue encadrée, en endurance (4 à 5/10), sans regarder le classement. L'occasion de tester le matériel et le ravitaillement en conditions de course. Garder de la fraîcheur pour Sitrun dans 7 jours.",
+     "titre_cal": "Tour des Clochers 18 km",
+     "jour": "Dimanche 24 janv.",
+     "jour_court": "Dim",
+     "num": 24,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Tour des Clochers 18 km",
+      "option": false,
+      "type_lib": "Course",
+      "tuiles": [
+       {
+        "icone": "route",
+        "libelle": "Distance",
+        "valeur": "18 km"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "4 à 5/10"
+       }
+      ],
+      "etapes": [],
+      "texte": "Pas un objectif : à courir comme une sortie longue encadrée, en endurance (4 à 5/10), sans regarder le classement. L'occasion de tester le matériel et le ravitaillement en conditions de course. Garder de la fraîcheur pour Sitrun dans 7 jours."
+     }
+    }
+   ]
+  },
+  {
+   "n": 7,
+   "phase": "Courses tests",
+   "titre": "Récup + Trail Sitrun (objectif intermédiaire)",
+   "focus": "Récupérer du Tour des Clochers et arriver frais à Sitrun, l'objectif intermédiaire du plan.",
+   "lundi": "2027-01-25",
+   "du": "25/01",
+   "au": "31/01",
+   "seances": [
+    {
+     "date": "2027-01-25",
+     "type": "renfo",
+     "titre": "Renforcement",
+     "detail": "Mobilité et gainage uniquement (récupération).",
+     "titre_cal": "Renforcement",
+     "jour": "Lundi 25 janv.",
+     "jour_court": "Lun",
+     "num": 25,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Renforcement",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Mobilité et gainage uniquement (récupération)."
+     }
+    },
+    {
+     "date": "2027-01-26",
+     "type": "ef",
+     "titre": "Footing récup 35 min",
+     "detail": "35 min très facile.",
+     "titre_cal": "Footing récup 35 min",
+     "jour": "Mardi 26 janv.",
+     "jour_court": "Mar",
+     "num": 26,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Footing récup 35 min",
+      "option": false,
+      "type_lib": "Endurance",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "35 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "Très facile."
+     }
+    },
+    {
+     "date": "2027-01-27",
+     "type": "recup",
+     "titre": "Récupération",
+     "detail": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible.",
+     "titre_cal": "Récupération",
+     "jour": "Mercredi 27 janv.",
+     "jour_court": "Mer",
+     "num": 27,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Récupération",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "15 à 30 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Très léger"
+       }
+      ],
+      "etapes": [],
+      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+     }
+    },
+    {
+     "date": "2027-01-28",
+     "type": "xrun",
+     "titre": "Entraînement XrunMove",
+     "detail": "Séance spécifique encadrée par le coach. Prévenir le coach : Sitrun dimanche, garder de la fraîcheur.",
+     "titre_cal": "XrunMove",
+     "jour": "Jeudi 28 janv.",
+     "jour_court": "Jeu",
+     "num": 28,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Entraînement XrunMove",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Fixée par le coach"
+       }
+      ],
+      "etapes": [],
+      "texte": "Séance spécifique encadrée par le coach. Prévenir le coach : Sitrun dimanche, garder de la fraîcheur."
+     }
+    },
+    {
+     "date": "2027-01-29",
+     "type": "repos",
+     "titre": "Repos",
+     "detail": "Repos complet : on ne fait rien.",
+     "titre_cal": "Repos",
+     "jour": "Vendredi 29 janv.",
+     "jour_court": "Ven",
+     "num": 29,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Repos",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Repos complet : on ne fait rien."
+     }
+    },
+    {
+     "date": "2027-01-30",
+     "type": "repos",
+     "titre": "Repos",
+     "detail": "Repos complet : on ne fait rien.",
+     "titre_cal": "Repos",
+     "jour": "Samedi 30 janv.",
+     "jour_court": "Sam",
+     "num": 30,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Repos",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Repos complet : on ne fait rien."
+     }
+    },
+    {
+     "date": "2027-01-31",
+     "type": "course",
+     "titre": "Trail Sitrun 17 km",
+     "detail": "Objectif intermédiaire : course à fond. Partir sur un rythme soutenu mais tenable (3 premiers km sans se mettre dans le rouge : au Trail de Noël, le départ était trop rapide), accélérer sur le dernier tiers. Le chrono donne un bon repère de forme à six semaines du 14/03.",
+     "titre_cal": "Trail Sitrun 17 km",
+     "jour": "Dimanche 31 janv.",
+     "jour_court": "Dim",
+     "num": 31,
+     "mois": "janv.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Trail Sitrun 17 km",
+      "option": false,
+      "type_lib": "Course",
+      "tuiles": [
+       {
+        "icone": "route",
+        "libelle": "Distance",
+        "valeur": "17 km"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "À fond"
+       }
+      ],
+      "etapes": [],
+      "texte": "Objectif intermédiaire : course à fond. Partir sur un rythme soutenu mais tenable (3 premiers km sans se mettre dans le rouge : au Trail de Noël, le départ était trop rapide), accélérer sur le dernier tiers. Le chrono donne un bon repère de forme à six semaines du 14/03."
+     }
+    }
+   ]
+  },
+  {
+   "n": 8,
+   "phase": "Spécifique 2",
+   "titre": "Récupération active",
+   "focus": "Absorber les deux courses avant le gros bloc.",
+   "lundi": "2027-02-01",
+   "du": "01/02",
+   "au": "07/02",
+   "seances": [
+    {
+     "date": "2027-02-01",
+     "type": "renfo",
+     "titre": "Renforcement",
+     "detail": "Reprise progressive des charges.",
+     "titre_cal": "Renforcement",
+     "jour": "Lundi 1 févr.",
+     "jour_court": "Lun",
+     "num": 1,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Renforcement",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Reprise progressive des charges."
+     }
+    },
+    {
+     "date": "2027-02-02",
+     "type": "ef",
+     "titre": "Footing 45 min",
+     "detail": "45 min EF.",
+     "titre_cal": "Footing 45 min",
+     "jour": "Mardi 2 févr.",
+     "jour_court": "Mar",
+     "num": 2,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Footing 45 min",
+      "option": false,
+      "type_lib": "Endurance",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "45 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "En endurance fondamentale."
+     }
+    },
+    {
+     "date": "2027-02-03",
+     "type": "recup",
+     "titre": "Récupération",
+     "detail": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible.",
+     "titre_cal": "Récupération",
+     "jour": "Mercredi 3 févr.",
+     "jour_court": "Mer",
+     "num": 3,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Récupération",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "15 à 30 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Très léger"
+       }
+      ],
+      "etapes": [],
+      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+     }
+    },
+    {
+     "date": "2027-02-04",
+     "type": "xrun",
+     "titre": "Entraînement XrunMove",
+     "detail": "Séance spécifique encadrée par le coach. Semaine de récupération après Sitrun.",
+     "titre_cal": "XrunMove",
+     "jour": "Jeudi 4 févr.",
+     "jour_court": "Jeu",
+     "num": 4,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Entraînement XrunMove",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Fixée par le coach"
+       }
+      ],
+      "etapes": [],
+      "texte": "Séance spécifique encadrée par le coach. Semaine de récupération après Sitrun."
+     }
+    },
+    {
+     "date": "2027-02-05",
+     "type": "repos",
+     "titre": "Repos",
+     "detail": "Repos complet : on ne fait rien.",
+     "titre_cal": "Repos",
+     "jour": "Vendredi 5 févr.",
+     "jour_court": "Ven",
+     "num": 5,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Repos",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Repos complet : on ne fait rien."
+     }
+    },
+    {
+     "date": "2027-02-06",
+     "type": "repos",
+     "titre": "Repos",
+     "detail": "Repos complet : on ne fait rien.",
+     "titre_cal": "Repos",
+     "jour": "Samedi 6 févr.",
+     "jour_court": "Sam",
+     "num": 6,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Repos",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Repos complet : on ne fait rien."
+     }
+    },
+    {
+     "date": "2027-02-07",
+     "type": "long",
+     "titre": "Sortie longue 1h45",
+     "detail": "≈ 17 km, 500 m D+, tranquille.",
+     "titre_cal": "Sortie longue 1h45",
+     "jour": "Dimanche 7 févr.",
+     "jour_court": "Dim",
+     "num": 7,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Sortie longue 1h45",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "1 h 45"
+       },
+       {
+        "icone": "route",
+        "libelle": "Distance",
+        "valeur": "≈ 17 km"
+       },
+       {
+        "icone": "trending-up",
+        "libelle": "D+",
+        "valeur": "500 m"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "Tranquille."
+     }
+    }
+   ]
+  },
+  {
+   "n": 9,
+   "phase": "Spécifique 2",
+   "titre": "Développement",
+   "focus": "Côtes longues et sortie longue de 2h30.",
+   "lundi": "2027-02-08",
+   "du": "08/02",
+   "au": "14/02",
+   "seances": [
+    {
+     "date": "2027-02-08",
+     "type": "renfo",
+     "titre": "Renforcement",
+     "detail": "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min).",
+     "titre_cal": "Renforcement",
+     "jour": "Lundi 8 févr.",
+     "jour_court": "Lun",
+     "num": 8,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Renforcement",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "45 à 60 min"
+       }
+      ],
+      "etapes": [],
+      "texte": "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min)."
+     }
+    },
+    {
+     "date": "2027-02-09",
+     "type": "qual",
+     "titre": "Côtes longues 5 x 3 min",
+     "detail": "20 min EF + 5 x 3 min en côte effort 8/10 (alterner course et marche active si très raide), récup descente + 10 min calme.",
+     "titre_cal": "Côtes longues 5 x 3 min",
+     "jour": "Mardi 9 févr.",
+     "jour_court": "Mar",
+     "num": 9,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Côtes longues 5 x 3 min",
+      "option": false,
+      "type_lib": "Qualité",
+      "tuiles": [
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "8/10"
+       }
+      ],
+      "etapes": [
+       {
+        "nom": "Échauffement",
+        "texte": "20 min EF",
+        "corps": false
+       },
+       {
+        "nom": "Corps de séance",
+        "texte": "5 x 3 min en côte effort 8/10 (alterner course et marche active si très raide), récup descente",
+        "corps": true
+       },
+       {
+        "nom": "Retour au calme",
+        "texte": "10 min calme",
+        "corps": false
+       }
+      ],
+      "texte": ""
+     }
+    },
+    {
+     "date": "2027-02-10",
+     "type": "recup",
+     "titre": "Récupération",
+     "detail": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible.",
+     "titre_cal": "Récupération",
+     "jour": "Mercredi 10 févr.",
+     "jour_court": "Mer",
+     "num": 10,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Récupération",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "15 à 30 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Très léger"
+       }
+      ],
+      "etapes": [],
+      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+     }
+    },
+    {
+     "date": "2027-02-11",
+     "type": "xrun",
+     "titre": "Entraînement XrunMove",
+     "detail": "Séance spécifique encadrée par le coach.",
+     "titre_cal": "XrunMove",
+     "jour": "Jeudi 11 févr.",
+     "jour_court": "Jeu",
+     "num": 11,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Entraînement XrunMove",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Fixée par le coach"
+       }
+      ],
+      "etapes": [],
+      "texte": "Séance spécifique encadrée par le coach."
+     }
+    },
+    {
+     "date": "2027-02-12",
+     "type": "repos",
+     "titre": "Repos",
+     "detail": "Repos complet : on ne fait rien.",
+     "titre_cal": "Repos",
+     "jour": "Vendredi 12 févr.",
+     "jour_court": "Ven",
+     "num": 12,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Repos",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Repos complet : on ne fait rien."
+     }
+    },
+    {
+     "date": "2027-02-13",
+     "type": "ef",
+     "titre": "Footing 45 min",
+     "detail": "45 min EF vallonné.",
+     "titre_cal": "Footing 45 min",
+     "jour": "Samedi 13 févr.",
+     "jour_court": "Sam",
+     "num": 13,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Footing 45 min",
+      "option": false,
+      "type_lib": "Endurance",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "45 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "En endurance fondamentale sur terrain vallonné."
+     }
+    },
+    {
+     "date": "2027-02-14",
+     "type": "long",
+     "titre": "Sortie longue 2h30",
+     "detail": "≈ 24 km, 800 m D+. Ravitaillement de course (ce que tu prendras le 14/03).",
+     "titre_cal": "Sortie longue 2h30",
+     "jour": "Dimanche 14 févr.",
+     "jour_court": "Dim",
+     "num": 14,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Sortie longue 2h30",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "2 h 30"
+       },
+       {
+        "icone": "route",
+        "libelle": "Distance",
+        "valeur": "≈ 24 km"
+       },
+       {
+        "icone": "trending-up",
+        "libelle": "D+",
+        "valeur": "800 m"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "Ravitaillement de course (ce que tu prendras le 14/03)."
+     }
+    }
+   ]
+  },
+  {
+   "n": 10,
+   "phase": "Pic",
+   "titre": "Semaine pic 1",
+   "focus": "Plus grosse sortie longue du plan.",
+   "lundi": "2027-02-15",
+   "du": "15/02",
+   "au": "21/02",
+   "seances": [
+    {
+     "date": "2027-02-15",
+     "type": "renfo",
+     "titre": "Renforcement",
+     "detail": "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min).",
+     "titre_cal": "Renforcement",
+     "jour": "Lundi 15 févr.",
+     "jour_court": "Lun",
+     "num": 15,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Renforcement",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "45 à 60 min"
+       }
+      ],
+      "etapes": [],
+      "texte": "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min)."
+     }
+    },
+    {
+     "date": "2027-02-16",
+     "type": "qual",
+     "titre": "Seuil 3 x 10 min",
+     "detail": "20 min EF + 3 x 10 min au seuil (5 min 05 à 5 min 20 s/km sur le plat), récup 2 min 30 + 10 min calme.",
+     "titre_cal": "Seuil 3 x 10 min",
+     "jour": "Mardi 16 févr.",
+     "jour_court": "Mar",
+     "num": 16,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Seuil 3 x 10 min",
+      "option": false,
+      "type_lib": "Qualité",
+      "tuiles": [
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "5:05 à 5:20/km"
+       }
+      ],
+      "etapes": [
+       {
+        "nom": "Échauffement",
+        "texte": "20 min EF",
+        "corps": false
+       },
+       {
+        "nom": "Corps de séance",
+        "texte": "3 x 10 min au seuil (5 min 05 à 5 min 20 s/km sur le plat), récup 2 min 30",
+        "corps": true
+       },
+       {
+        "nom": "Retour au calme",
+        "texte": "10 min calme",
+        "corps": false
+       }
+      ],
+      "texte": ""
+     }
+    },
+    {
+     "date": "2027-02-17",
+     "type": "recup",
+     "titre": "Récupération",
+     "detail": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible.",
+     "titre_cal": "Récupération",
+     "jour": "Mercredi 17 févr.",
+     "jour_court": "Mer",
+     "num": 17,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Récupération",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "15 à 30 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Très léger"
+       }
+      ],
+      "etapes": [],
+      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+     }
+    },
+    {
+     "date": "2027-02-18",
+     "type": "xrun",
+     "titre": "Entraînement XrunMove",
+     "detail": "Séance spécifique encadrée par le coach.",
+     "titre_cal": "XrunMove",
+     "jour": "Jeudi 18 févr.",
+     "jour_court": "Jeu",
+     "num": 18,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Entraînement XrunMove",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Fixée par le coach"
+       }
+      ],
+      "etapes": [],
+      "texte": "Séance spécifique encadrée par le coach."
+     }
+    },
+    {
+     "date": "2027-02-19",
+     "type": "repos",
+     "titre": "Repos",
+     "detail": "Repos complet : on ne fait rien.",
+     "titre_cal": "Repos",
+     "jour": "Vendredi 19 févr.",
+     "jour_court": "Ven",
+     "num": 19,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Repos",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Repos complet : on ne fait rien."
+     }
+    },
+    {
+     "date": "2027-02-20",
+     "type": "ef",
+     "titre": "Footing 50 min",
+     "detail": "50 min EF vallonné.",
+     "titre_cal": "Footing 50 min",
+     "jour": "Samedi 20 févr.",
+     "jour_court": "Sam",
+     "num": 20,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Footing 50 min",
+      "option": false,
+      "type_lib": "Endurance",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "50 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "En endurance fondamentale sur terrain vallonné."
+     }
+    },
+    {
+     "date": "2027-02-21",
+     "type": "long",
+     "titre": "Sortie longue 3h",
+     "detail": "≈ 28 km, 1000 à 1100 m D+, idéalement sur une partie du parcours. Équipement et nutrition de course. Derniers 45 min à allure objectif.",
+     "titre_cal": "Sortie longue 3h",
+     "jour": "Dimanche 21 févr.",
+     "jour_court": "Dim",
+     "num": 21,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Sortie longue 3h",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "3 h"
+       },
+       {
+        "icone": "route",
+        "libelle": "Distance",
+        "valeur": "≈ 28 km"
+       },
+       {
+        "icone": "trending-up",
+        "libelle": "D+",
+        "valeur": "1 000 à 1 100 m"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "Idéalement sur une partie du parcours. Équipement et nutrition de course. Derniers 45 min à allure objectif."
+     }
+    }
+   ]
+  },
+  {
+   "n": 11,
+   "phase": "Pic",
+   "titre": "Semaine pic 2 (enchaînement)",
+   "focus": "Week-end enchaîné samedi + dimanche pour la fatigue spécifique.",
+   "lundi": "2027-02-22",
+   "du": "22/02",
+   "au": "28/02",
+   "seances": [
+    {
+     "date": "2027-02-22",
+     "type": "renfo",
+     "titre": "Renfo maison",
+     "detail": "Vacances scolaires, pas de cours : séance à la maison. Gainage, squats, fentes, montées sur une marche, mollets, équilibre sur un pied (40 à 45 min). Rester modéré : côtes le lendemain.",
+     "titre_cal": "Renfo maison",
+     "jour": "Lundi 22 févr.",
+     "jour_court": "Lun",
+     "num": 22,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Renfo maison",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "40 à 45 min"
+       }
+      ],
+      "etapes": [],
+      "texte": "Vacances scolaires, pas de cours : séance à la maison. Gainage, squats, fentes, montées sur une marche, mollets, équilibre sur un pied (40 à 45 min). Rester modéré : côtes le lendemain."
+     }
+    },
+    {
+     "date": "2027-02-23",
+     "type": "qual",
+     "titre": "Côtes 6 x 3 min",
+     "detail": "20 min EF + 6 x 3 min en côte effort 8/10 + 10 min calme.",
+     "titre_cal": "Côtes 6 x 3 min",
+     "jour": "Mardi 23 févr.",
+     "jour_court": "Mar",
+     "num": 23,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Côtes 6 x 3 min",
+      "option": false,
+      "type_lib": "Qualité",
+      "tuiles": [
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "8/10"
+       }
+      ],
+      "etapes": [
+       {
+        "nom": "Échauffement",
+        "texte": "20 min EF",
+        "corps": false
+       },
+       {
+        "nom": "Corps de séance",
+        "texte": "6 x 3 min en côte effort 8/10",
+        "corps": true
+       },
+       {
+        "nom": "Retour au calme",
+        "texte": "10 min calme",
+        "corps": false
+       }
+      ],
+      "texte": ""
+     }
+    },
+    {
+     "date": "2027-02-24",
+     "type": "recup",
+     "titre": "Récupération",
+     "detail": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible.",
+     "titre_cal": "Récupération",
+     "jour": "Mercredi 24 févr.",
+     "jour_court": "Mer",
+     "num": 24,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Récupération",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "15 à 30 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Très léger"
+       }
+      ],
+      "etapes": [],
+      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+     }
+    },
+    {
+     "date": "2027-02-25",
+     "type": "xrun",
+     "titre": "Entraînement XrunMove",
+     "detail": "Séance spécifique encadrée par le coach. Congé de détente : si le groupe ne s'entraîne pas, la faire seule : 1h en endurance sur terrain vallonné + 6 lignes droites de 20 s (rester facile, côtes mardi et sortie longue dimanche).",
+     "titre_cal": "XrunMove",
+     "jour": "Jeudi 25 févr.",
+     "jour_court": "Jeu",
+     "num": 25,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Entraînement XrunMove",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Fixée par le coach"
+       }
+      ],
+      "etapes": [],
+      "texte": "Séance spécifique encadrée par le coach. Congé de détente : si le groupe ne s'entraîne pas, la faire seule : 1h en endurance sur terrain vallonné + 6 lignes droites de 20 s (rester facile, côtes mardi et sortie longue dimanche)."
+     }
+    },
+    {
+     "date": "2027-02-26",
+     "type": "repos",
+     "titre": "Repos",
+     "detail": "Repos complet : on ne fait rien.",
+     "titre_cal": "Repos",
+     "jour": "Vendredi 26 févr.",
+     "jour_court": "Ven",
+     "num": 26,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Repos",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Repos complet : on ne fait rien."
+     }
+    },
+    {
+     "date": "2027-02-27",
+     "type": "ef",
+     "titre": "Trail 1h15",
+     "detail": "1h15 EF en terrain vallonné (≈ 12 km, 300 m D+).",
+     "titre_cal": "Trail 1h15",
+     "jour": "Samedi 27 févr.",
+     "jour_court": "Sam",
+     "num": 27,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Trail 1h15",
+      "option": false,
+      "type_lib": "Endurance",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "1 h 15"
+       },
+       {
+        "icone": "route",
+        "libelle": "Distance",
+        "valeur": "≈ 12 km"
+       },
+       {
+        "icone": "trending-up",
+        "libelle": "D+",
+        "valeur": "300 m"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "En endurance fondamentale en terrain vallonné."
+     }
+    },
+    {
+     "date": "2027-02-28",
+     "type": "long",
+     "titre": "Sortie longue 2h30 allure course",
+     "detail": "≈ 24 km, 800 m D+, dont 1h30 à allure objectif sur jambes fatiguées.",
+     "titre_cal": "Sortie longue 2h30 allure course",
+     "jour": "Dimanche 28 févr.",
+     "jour_court": "Dim",
+     "num": 28,
+     "mois": "févr.",
+     "objectif": false,
+     "fiche": {
+      "titre": "Sortie longue 2h30 allure course",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "2 h 30"
+       },
+       {
+        "icone": "route",
+        "libelle": "Distance",
+        "valeur": "≈ 24 km"
+       },
+       {
+        "icone": "trending-up",
+        "libelle": "D+",
+        "valeur": "800 m"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "Inclure 1h30 à allure objectif sur jambes fatiguées."
+     }
+    }
+   ]
+  },
+  {
+   "n": 12,
+   "phase": "Affûtage",
+   "titre": "Affûtage 1",
+   "focus": "Baisser le volume d'environ 30 %, garder l'intensité.",
+   "lundi": "2027-03-01",
+   "du": "01/03",
+   "au": "07/03",
+   "seances": [
+    {
+     "date": "2027-03-01",
+     "type": "renfo",
+     "titre": "Renfo maison",
+     "detail": "Vacances scolaires, pas de cours : séance à la maison. Séance allégée pour l'affûtage : gainage, mollets, proprioception (20 à 30 min).",
+     "titre_cal": "Renfo maison",
+     "jour": "Lundi 1 mars",
+     "jour_court": "Lun",
+     "num": 1,
+     "mois": "mars",
+     "objectif": false,
+     "fiche": {
+      "titre": "Renfo maison",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "20 à 30 min"
+       }
+      ],
+      "etapes": [],
+      "texte": "Vacances scolaires, pas de cours : séance à la maison. Séance allégée pour l'affûtage : gainage, mollets, proprioception (20 à 30 min)."
+     }
+    },
+    {
+     "date": "2027-03-02",
+     "type": "qual",
+     "titre": "Allure course 3 x 8 min",
+     "detail": "20 min EF + 3 x 8 min à allure objectif sur terrain vallonné (5 min 50 à 6 min 10 s/km sur le plat : en côte, garde l'effort plutôt que l'allure), récup 2 min + 10 min calme.",
+     "titre_cal": "Allure course 3 x 8 min",
+     "jour": "Mardi 2 mars",
+     "jour_court": "Mar",
+     "num": 2,
+     "mois": "mars",
+     "objectif": false,
+     "fiche": {
+      "titre": "Allure course 3 x 8 min",
+      "option": false,
+      "type_lib": "Qualité",
+      "tuiles": [
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "5:50 à 6:10/km"
+       }
+      ],
+      "etapes": [
+       {
+        "nom": "Échauffement",
+        "texte": "20 min EF",
+        "corps": false
+       },
+       {
+        "nom": "Corps de séance",
+        "texte": "3 x 8 min à allure objectif sur terrain vallonné (5 min 50 à 6 min 10 s/km sur le plat : en côte, garde l'effort plutôt que l'allure), récup 2 min",
+        "corps": true
+       },
+       {
+        "nom": "Retour au calme",
+        "texte": "10 min calme",
+        "corps": false
+       }
+      ],
+      "texte": ""
+     }
+    },
+    {
+     "date": "2027-03-03",
+     "type": "recup",
+     "titre": "Récupération",
+     "detail": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible.",
+     "titre_cal": "Récupération",
+     "jour": "Mercredi 3 mars",
+     "jour_court": "Mer",
+     "num": 3,
+     "mois": "mars",
+     "objectif": false,
+     "fiche": {
+      "titre": "Récupération",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "15 à 30 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Très léger"
+       }
+      ],
+      "etapes": [],
+      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+     }
+    },
+    {
+     "date": "2027-03-04",
+     "type": "xrun",
+     "titre": "Entraînement XrunMove",
+     "detail": "Séance spécifique encadrée par le coach. Prévenir le coach : début de l'affûtage. Congé de détente : si le groupe ne s'entraîne pas, la faire seule : 45 min en endurance + 5 lignes droites de 20 s.",
+     "titre_cal": "XrunMove",
+     "jour": "Jeudi 4 mars",
+     "jour_court": "Jeu",
+     "num": 4,
+     "mois": "mars",
+     "objectif": false,
+     "fiche": {
+      "titre": "Entraînement XrunMove",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Fixée par le coach"
+       }
+      ],
+      "etapes": [],
+      "texte": "Séance spécifique encadrée par le coach. Prévenir le coach : début de l'affûtage. Congé de détente : si le groupe ne s'entraîne pas, la faire seule : 45 min en endurance + 5 lignes droites de 20 s."
+     }
+    },
+    {
+     "date": "2027-03-05",
+     "type": "repos",
+     "titre": "Repos",
+     "detail": "Repos complet : on ne fait rien.",
+     "titre_cal": "Repos",
+     "jour": "Vendredi 5 mars",
+     "jour_court": "Ven",
+     "num": 5,
+     "mois": "mars",
+     "objectif": false,
+     "fiche": {
+      "titre": "Repos",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Repos complet : on ne fait rien."
+     }
+    },
+    {
+     "date": "2027-03-06",
+     "type": "ef",
+     "titre": "Footing 40 min (option)",
+     "detail": "Facultatif : 40 min EF.",
+     "titre_cal": "Footing 40 min (option)",
+     "jour": "Samedi 6 mars",
+     "jour_court": "Sam",
+     "num": 6,
+     "mois": "mars",
+     "objectif": false,
+     "fiche": {
+      "titre": "Footing 40 min",
+      "option": true,
+      "type_lib": "Endurance",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "40 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "En endurance fondamentale."
+     }
+    },
+    {
+     "date": "2027-03-07",
+     "type": "long",
+     "titre": "Sortie longue 1h45",
+     "detail": "≈ 18 km, 500 m D+, dont 30 min à allure objectif.",
+     "titre_cal": "Sortie longue 1h45",
+     "jour": "Dimanche 7 mars",
+     "jour_court": "Dim",
+     "num": 7,
+     "mois": "mars",
+     "objectif": false,
+     "fiche": {
+      "titre": "Sortie longue 1h45",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "1 h 45"
+       },
+       {
+        "icone": "route",
+        "libelle": "Distance",
+        "valeur": "≈ 18 km"
+       },
+       {
+        "icone": "trending-up",
+        "libelle": "D+",
+        "valeur": "500 m"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "Inclure 30 min à allure objectif."
+     }
+    }
+   ]
+  },
+  {
+   "n": 13,
+   "phase": "Course",
+   "titre": "Semaine de course",
+   "focus": "Fraîcheur avant tout. Dormir, bien manger, préparer le matériel.",
+   "lundi": "2027-03-08",
+   "du": "08/03",
+   "au": "14/03",
+   "seances": [
+    {
+     "date": "2027-03-08",
+     "type": "renfo",
+     "titre": "Renforcement",
+     "detail": "Mobilité et gainage léger uniquement, pas de charges.",
+     "titre_cal": "Renforcement",
+     "jour": "Lundi 8 mars",
+     "jour_court": "Lun",
+     "num": 8,
+     "mois": "mars",
+     "objectif": false,
+     "fiche": {
+      "titre": "Renforcement",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Mobilité et gainage léger uniquement, pas de charges."
+     }
+    },
+    {
+     "date": "2027-03-09",
+     "type": "qual",
+     "titre": "Rappel allure 4 x 2 min",
+     "detail": "30 min EF + 4 x 2 min à allure objectif (5 min 50 à 6 min 10 s/km sur le plat), récup 1 min.",
+     "titre_cal": "Rappel allure 4 x 2 min",
+     "jour": "Mardi 9 mars",
+     "jour_court": "Mar",
+     "num": 9,
+     "mois": "mars",
+     "objectif": false,
+     "fiche": {
+      "titre": "Rappel allure 4 x 2 min",
+      "option": false,
+      "type_lib": "Qualité",
+      "tuiles": [
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "5:50 à 6:10/km"
+       }
+      ],
+      "etapes": [
+       {
+        "nom": "Échauffement",
+        "texte": "30 min EF",
+        "corps": false
+       },
+       {
+        "nom": "Corps de séance",
+        "texte": "4 x 2 min à allure objectif (5 min 50 à 6 min 10 s/km sur le plat), récup 1 min",
+        "corps": true
+       }
+      ],
+      "texte": ""
+     }
+    },
+    {
+     "date": "2027-03-10",
+     "type": "recup",
+     "titre": "Récupération",
+     "detail": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible.",
+     "titre_cal": "Récupération",
+     "jour": "Mercredi 10 mars",
+     "jour_court": "Mer",
+     "num": 10,
+     "mois": "mars",
+     "objectif": false,
+     "fiche": {
+      "titre": "Récupération",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "15 à 30 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Très léger"
+       }
+      ],
+      "etapes": [],
+      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+     }
+    },
+    {
+     "date": "2027-03-11",
+     "type": "xrun",
+     "titre": "Entraînement XrunMove",
+     "detail": "Séance spécifique encadrée par le coach. Prévenir le coach : semaine de course, séance allégée (30 à 40 min, très facile). Sauter si fatigue.",
+     "titre_cal": "XrunMove",
+     "jour": "Jeudi 11 mars",
+     "jour_court": "Jeu",
+     "num": 11,
+     "mois": "mars",
+     "objectif": false,
+     "fiche": {
+      "titre": "Entraînement XrunMove",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "Fixée par le coach"
+       }
+      ],
+      "etapes": [],
+      "texte": "Séance spécifique encadrée par le coach. Prévenir le coach : semaine de course, séance allégée (30 à 40 min, très facile). Sauter si fatigue."
+     }
+    },
+    {
+     "date": "2027-03-12",
+     "type": "repos",
+     "titre": "Repos",
+     "detail": "Repos complet : on ne fait rien.",
+     "titre_cal": "Repos",
+     "jour": "Vendredi 12 mars",
+     "jour_court": "Ven",
+     "num": 12,
+     "mois": "mars",
+     "objectif": false,
+     "fiche": {
+      "titre": "Repos",
+      "option": false,
+      "type_lib": "",
+      "tuiles": [],
+      "etapes": [],
+      "texte": "Repos complet : on ne fait rien."
+     }
+    },
+    {
+     "date": "2027-03-13",
+     "type": "ef",
+     "titre": "Déblocage 20 min",
+     "detail": "20 min très facile + 3 accélérations. Préparer le sac et les ravitos.",
+     "titre_cal": "Déblocage 20 min",
+     "jour": "Samedi 13 mars",
+     "jour_court": "Sam",
+     "num": 13,
+     "mois": "mars",
+     "objectif": false,
+     "fiche": {
+      "titre": "Déblocage 20 min",
+      "option": false,
+      "type_lib": "Endurance",
+      "tuiles": [
+       {
+        "icone": "clock",
+        "libelle": "Durée",
+        "valeur": "20 min"
+       },
+       {
+        "icone": "gauge",
+        "libelle": "Intensité",
+        "valeur": "3 à 4/10"
+       },
+       {
+        "icone": "timer",
+        "libelle": "Allure (plat)",
+        "valeur": "6:40 à 7:10/km"
+       }
+      ],
+      "etapes": [],
+      "texte": "Très facile + 3 accélérations. Préparer le sac et les ravitos."
+     }
+    },
+    {
+     "date": "2027-03-14",
+     "type": "course",
+     "titre": "Olne-Theux-Olne 35 km",
+     "detail": "Objectif 4 h 00. Partir prudemment (6 à 7 min/km moyens sur la 1re moitié selon le relief, première heure en retenue), marcher les côtes raides, manger toutes les 40 à 45 min, boire régulièrement. Viser l'aller (17,5 km) en ≈ 1h58.",
+     "titre_cal": "Olne-Theux-Olne 35 km",
+     "jour": "Dimanche 14 mars",
+     "jour_court": "Dim",
+     "num": 14,
+     "mois": "mars",
+     "objectif": true,
+     "fiche": {
+      "titre": "Olne-Theux-Olne 35 km",
+      "option": false,
+      "type_lib": "Course",
+      "tuiles": [
+       {
+        "icone": "route",
+        "libelle": "Distance",
+        "valeur": "35 km"
+       },
+       {
+        "icone": "trending-up",
+        "libelle": "D+",
+        "valeur": "≈ 1 200 m"
+       },
+       {
+        "icone": "clock",
+        "libelle": "Objectif",
+        "valeur": "4 h 00"
+       }
+      ],
+      "etapes": [],
+      "texte": "Objectif 4 h 00. Partir prudemment (6 à 7 min/km moyens sur la 1re moitié selon le relief, première heure en retenue), marcher les côtes raides, manger toutes les 40 à 45 min, boire régulièrement. Viser l'aller (17,5 km) en ≈ 1h58."
+     }
+    }
+   ]
+  }
+ ],
+ "courses": [
+  {
+   "date": "2026-12-19",
+   "titre": "Trail de Noël d'Hombourg 14 km"
+  },
+  {
+   "date": "2027-01-24",
+   "titre": "Tour des Clochers 18 km"
+  },
+  {
+   "date": "2027-01-31",
+   "titre": "Trail Sitrun 17 km"
+  }
+ ],
+ "idees": {
+  "2026-12-27": {
+   "titre": "Sortie longue 1h30",
+   "jour": "Dimanche 27 déc.",
+   "chasse": true,
+   "parcours": [
+    {
+     "nom": "Vert de Jalhay (Gileppe)",
+     "couleur": "#2E8B3E",
+     "profil": "12,3 km, 293 m D+",
+     "lien": "https://www.extratrail.com/fr/trails-balisestrails-jalhay/jalhay-extratrail-12-km",
+     "raison": "Proche de la séance, un peu court : ajoute 2 à 3 km autour du lac pour arriver à 1h30."
+    },
+    {
+     "nom": "Bleu de Jalhay",
+     "couleur": "#1D5FB8",
+     "profil": "13,2 km, 267 m D+",
+     "lien": "https://www.extratrail.com/fr/trails-balisestrails-jalhay/jalhay-extratrail-13-km",
+     "raison": "Profil semblable, autre départ : ajoute 2 km."
+    }
+   ]
+  },
+  "2027-01-03": {
+   "titre": "Sortie longue 1h45",
+   "jour": "Dimanche 3 janv.",
+   "chasse": true,
+   "parcours": [
+    {
+     "nom": "Bleu de Theux",
+     "couleur": "#1D5FB8",
+     "profil": "18,1 km, 564 m D+",
+     "lien": "https://www.extratrail.com/fr/trails-balisestrails-theux/theux-extratrail-18-km",
+     "raison": "Distance et D+ presque identiques à la séance."
+    },
+    {
+     "nom": "Bleu de Trois-Ponts",
+     "couleur": "#1D5FB8",
+     "profil": "17,7 km, 500 m D+",
+     "lien": "https://www.extratrail.com/fr/trails-balisestrails-trois-ponts/trois-ponts-extratrail-17-km",
+     "raison": "Même distance, D+ équivalent."
+    }
+   ]
+  },
+  "2027-01-10": {
+   "titre": "Sortie longue 2h",
+   "jour": "Dimanche 10 janv.",
+   "chasse": true,
+   "parcours": [
+    {
+     "nom": "Bleu de Malmedy",
+     "couleur": "#1D5FB8",
+     "profil": "18,8 km, 518 m D+",
+     "lien": "https://www.extratrail.com/fr/trails-balisestrails-malmedy/malmedy-extratrail-18-km",
+     "raison": "Distance juste, D+ un peu inférieur."
+    },
+    {
+     "nom": "Rouge de Spa",
+     "couleur": "#C62828",
+     "profil": "21,3 km, 598 m D+",
+     "lien": "https://www.extratrail.com/fr/trails-balisestrails-spa/spa-extratrail-20-km",
+     "raison": "D+ conforme, 2 km de plus : garder une allure facile."
+    },
+    {
+     "nom": "Bleu de Theux",
+     "couleur": "#1D5FB8",
+     "profil": "18,1 km, 564 m D+",
+     "lien": "https://www.extratrail.com/fr/trails-balisestrails-theux/theux-extratrail-18-km",
+     "raison": "Un peu court : ajoute 1 km."
+    }
+   ]
+  },
+  "2027-01-17": {
+   "titre": "Sortie longue 2h15",
+   "jour": "Dimanche 17 janv.",
+   "chasse": true,
+   "parcours": [
+    {
+     "nom": "Rouge de Spa",
+     "couleur": "#C62828",
+     "profil": "21,3 km, 598 m D+",
+     "lien": "https://www.extratrail.com/fr/trails-balisestrails-spa/spa-extratrail-20-km",
+     "raison": "Distance et D+ proches de la séance."
+    },
+    {
+     "nom": "Rouge de Stoumont",
+     "couleur": "#C62828",
+     "profil": "20,3 km, 605 m D+",
+     "lien": "https://www.extratrail.com/fr/trails-balisestrails-stoumont/stoumont-extratrail-21-km",
+     "raison": "Distance juste, D+ un peu inférieur."
+    }
+   ]
+  },
+  "2027-02-07": {
+   "titre": "Sortie longue 1h45",
+   "jour": "Dimanche 7 févr.",
+   "chasse": false,
+   "parcours": [
+    {
+     "nom": "Bleu de Theux",
+     "couleur": "#1D5FB8",
+     "profil": "18,1 km, 564 m D+",
+     "lien": "https://www.extratrail.com/fr/trails-balisestrails-theux/theux-extratrail-18-km",
+     "raison": "Distance et D+ proches de la séance, à faire tranquille."
+    },
+    {
+     "nom": "Bleu de Malmedy",
+     "couleur": "#1D5FB8",
+     "profil": "18,8 km, 518 m D+",
+     "lien": "https://www.extratrail.com/fr/trails-balisestrails-malmedy/malmedy-extratrail-18-km",
+     "raison": "Profil un peu plus doux."
+    }
+   ]
+  },
+  "2027-02-14": {
+   "titre": "Sortie longue 2h30",
+   "jour": "Dimanche 14 févr.",
+   "chasse": false,
+   "parcours": [
+    {
+     "nom": "Rouge de Stavelot",
+     "couleur": "#C62828",
+     "profil": "23,4 km, 791 m D+",
+     "lien": "https://www.extratrail.com/fr/trails-balisestrails-stavelot/stavelot-extratrail-23-km",
+     "raison": "Presque exactement la séance."
+    },
+    {
+     "nom": "Rouge de Theux",
+     "couleur": "#C62828",
+     "profil": "26,4 km, 791 m D+",
+     "lien": "https://www.extratrail.com/fr/trails-balisestrails-theux/theux-extratrail-26-km",
+     "raison": "Même D+, 2 km de plus."
+    }
+   ]
+  },
+  "2027-02-21": {
+   "titre": "Sortie longue 3h",
+   "jour": "Dimanche 21 févr.",
+   "chasse": false,
+   "parcours": [
+    {
+     "nom": "Rouge de Malmedy",
+     "couleur": "#C62828",
+     "profil": "27,2 km, 901 m D+",
+     "lien": "https://www.extratrail.com/fr/trails-balisestrails-malmedy/malmedy-extratrail-27-km",
+     "raison": "Le plus proche de la séance."
+    },
+    {
+     "nom": "Rouge de Theux",
+     "couleur": "#C62828",
+     "profil": "26,4 km, 791 m D+",
+     "lien": "https://www.extratrail.com/fr/trails-balisestrails-theux/theux-extratrail-26-km",
+     "raison": "Un peu moins de D+ : ajoute une côte pour compléter."
+    }
+   ]
+  },
+  "2027-02-28": {
+   "titre": "Sortie longue 2h30 allure course",
+   "jour": "Dimanche 28 févr.",
+   "chasse": false,
+   "parcours": [
+    {
+     "nom": "Rouge de Theux",
+     "couleur": "#C62828",
+     "profil": "26,4 km, 791 m D+",
+     "lien": "https://www.extratrail.com/fr/trails-balisestrails-theux/theux-extratrail-26-km",
+     "raison": "Distance et D+ proches de la séance, sur un terrain voisin de la course."
+    },
+    {
+     "nom": "Rouge de Stavelot",
+     "couleur": "#C62828",
+     "profil": "23,4 km, 791 m D+",
+     "lien": "https://www.extratrail.com/fr/trails-balisestrails-stavelot/stavelot-extratrail-23-km",
+     "raison": "Même D+, un peu plus court."
+    }
+   ]
+  },
+  "2027-03-07": {
+   "titre": "Sortie longue 1h45",
+   "jour": "Dimanche 7 mars",
+   "chasse": false,
+   "parcours": [
+    {
+     "nom": "Bleu de Theux",
+     "couleur": "#1D5FB8",
+     "profil": "18,1 km, 564 m D+",
+     "lien": "https://www.extratrail.com/fr/trails-balisestrails-theux/theux-extratrail-18-km",
+     "raison": "Distance et D+ proches de la séance d'affûtage."
+    },
+    {
+     "nom": "Bleu de Malmedy",
+     "couleur": "#1D5FB8",
+     "profil": "18,8 km, 518 m D+",
+     "lien": "https://www.extratrail.com/fr/trails-balisestrails-malmedy/malmedy-extratrail-18-km",
+     "raison": "Profil un peu plus doux."
+    }
+   ]
+  }
+ }
+}

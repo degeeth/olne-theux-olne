@@ -49,7 +49,7 @@ Ce dossier contient le plan d'entraînement de Thomas pour le trail Olne-Theux-O
 
 ## Idées de parcours pour les sorties longues
 
-- Un clic (ou Entrée) sur n'importe quelle case du calendrier ouvre la fenêtre de détail de la séance (`dialog#seance` dans `html_ds.py`). En-tête `night` : icône du type (sortie longue sur `primary-soft`, course en rouge), date avec le type s'il n'est pas déjà dans le nom, badges « Aujourd'hui », « Demain » ou « Hier » et « Option », puis le nom. Corps : tuiles d'infos clés avec icône Lucide (durée `clock`, distance `route`, D+ `trending-up`, intensité `gauge`, allure sur le plat `timer`, temps ou objectif d'une course ; pas de tuile FC, retirée à la demande de Thomas), extraites du texte par `fiche()` dans `html_ds.py` (allures par défaut tirées de `A_EF`, `A_OBJ`, `A_SEUIL`, D+ des courses dans `DP_COURSE`) ; pour une séance qualité, déroulé en étapes (échauffement, corps de séance, retour au calme) à la place du texte. Pied : jour précédent et suivant (aussi avec les flèches du clavier). Pour une sortie longue, la même fenêtre ajoute les idées de parcours ci-dessous. Si une nouvelle séance est mal lue par `fiche()`, ajuster ses règles.
+- Un clic (ou Entrée) sur n'importe quelle case du calendrier ouvre la fenêtre de détail de la séance (`dialog#seance` dans `scripts/modele/plan.html`). En-tête `night` : icône du type (sortie longue sur `primary-soft`, course en rouge), date avec le type s'il n'est pas déjà dans le nom, badges « Aujourd'hui », « Demain » ou « Hier » et « Option », puis le nom. Corps : tuiles d'infos clés avec icône Lucide (durée `clock`, distance `route`, D+ `trending-up`, intensité `gauge`, allure sur le plat `timer`, temps ou objectif d'une course ; pas de tuile FC, retirée à la demande de Thomas), extraites du texte par `fiche()` dans `scripts/plan_json.py` (allures par défaut tirées de `A_EF`, `A_OBJ`, `A_SEUIL`, D+ des courses dans `DP_COURSE`) ; pour une séance qualité, déroulé en étapes (échauffement, corps de séance, retour au calme) à la place du texte. Pied : jour précédent et suivant (aussi avec les flèches du clavier). Pour une sortie longue, la même fenêtre ajoute les idées de parcours ci-dessous. Si une nouvelle séance est mal lue par `fiche()`, ajuster ses règles.
 - Un clic sur une sortie longue (case du calendrier, signalée par une ampoule Lucide `lightbulb` en haut à droite, ou bouton « Idées de parcours » de la timeline, même icône) ouvre la fenêtre de détail, complétée par 2 ou 3 trails permanents balisés Extratrail adaptés à la séance (distance et D+), chacun avec son lien officiel et une phrase sur l'adéquation.
 - Données dans `plan.py` : `EXTRATRAIL` (nom, couleur du balisage, km, D+, lien ; repris du catalogue de `~/Dev/source/trace-view`, `source/data/api/courses.json` et `scripts/data/courses/extratrail/*/course.json`) et `SL_IDEES` (date de la sortie longue : liste de parcours et raison). Toute sortie longue ajoutée ou déplacée doit avoir son entrée dans `SL_IDEES`.
 - Jusqu'à `CHASSE_FIN` (31/01, fin de la chasse en battue au bois en Wallonie), la fenêtre rappelle de vérifier les fermetures sur ChasseOnWeb la veille.
@@ -74,7 +74,9 @@ CLAUDE.md            renvoie vers AGENTS.md
 build.sh             régénère tout output/
 scripts/
   plan.py            SOURCE UNIQUE des données (semaines, séances, hypothèses, zones) + Markdown du plan
-  html_ds.py         HTML autonome (onglets calendrier / timeline, impression A4 paysage)
+  plan_json.py       produit les données JSON de la page (séances, fiches de détail, idées de parcours, textes de l'interface) et icones.json, copie le modèle HTML
+  modele/plan.html   page HTML GÉNÉRIQUE (CSS + rendu JS, aucune donnée) : charge le JSON de même nom et icones.json
+  modele/xrunmove.webp  logo XrunMove allégé (2,9 Ko), affiché pour les séances XrunMove (`LOGO` dans plan_json.py)
   base_seances.py    génère la base de séances à partir du plan (lancement manuel, pas dans build.sh)
   docx_post.py       mise en forme du Word après pandoc (tableaux, centrage, titre, encadré)
   verifier.py        vérifications automatiques lancées par build.sh (code de sortie 1 en cas d'échec)
@@ -82,7 +84,10 @@ scripts/
   reference.docx     modèle Word pour pandoc (A4 paysage, polices, filet vert sous le titre)
   icons/             SVG Lucide utilisés + licence
 output/
-  plan-olne-theux-olne.html / .pdf / .docx / .md
+  plan-olne-theux-olne.html   copie du modèle générique
+  plan-olne-theux-olne.json   données et textes de la page
+  icones.json, xrunmove.webp  icônes et logo
+  plan-olne-theux-olne.pdf / .docx / .md
 data/
   base-seances.md    base de données des entraînements possibles (ID QUA-03, SL-05...), à enrichir pour les futurs plans
   gpx/               traces GPX des sorties et courses de l'athlète (dont le Trail de Noël d'Hombourg du 19/12/2026)
@@ -100,8 +105,8 @@ data/
 
 1. Toute modification de contenu se fait dans `scripts/plan.py`, liste `WEEKS`. Chaque semaine : `(phase, titre, volume, D+, objectif de la semaine, [7 séances du lundi au dimanche])`. Une séance : `(type, titre, détail)`. Types : `renfo`, `ef`, `qual`, `xrun`, `long`, `course`, `recup`, `repos`. Les champs volume et D+ ne sont plus affichés mais restent dans les données.
 2. Après la liste, une boucle remplace le repos du mercredi (`R`) par la récupération (`RC`).
-3. Le style se modifie dans `scripts/html_ds.py` (CSS en tête de fichier) ; le Word dans `scripts/reference.docx` et `scripts/docx_post.py`.
-4. Lancer `./build.sh` : il régénère les livrables puis lance `scripts/verifier.py`, qui échoue (code 1) si : tiret cadratin ou point médian, « Xrun » sans « Move », « quitter le groupe », semaines incomplètes ou dates non continues, sortie longue sans idées de parcours (ou idée sur un autre jour), parcours absent de `EXTRATRAIL`, type de séance sans fiche dans `AIDE`, icône absente de `scripts/icons/`, calendrier qui ne tient pas sur une page du PDF. Une vérification impossible (swift absent) est signalée « ignoré » sans faire échouer le build. Contrôler aussi visuellement le rendu.
+3. Architecture du HTML : `scripts/modele/plan.html` est générique (aucune donnée, aucun texte du plan). Toutes les données et tous les textes affichés (y compris libellés de l'interface, chiffres clés `KPIS`, encouragement, rappel chasse) sont dans `output/plan-olne-theux-olne.json`, produit par `scripts/plan_json.py` à partir de `plan.py`. La page charge le JSON qui porte son nom (plan-x.html charge plan-x.json), donc il faut la servir en HTTP (GitHub Pages, ou `python3 -m http.server` en local) : ouverte en double-clic (file://), elle affiche un message d'erreur. Le PDF est imprimé par Chrome avec `--allow-file-access-from-files`. Le style et le rendu se modifient dans `scripts/modele/plan.html` ; les textes de l'interface dans `TEXTES` de `plan_json.py` ; le Word dans `scripts/reference.docx` et `scripts/docx_post.py`.
+4. Lancer `./build.sh` : il régénère les livrables puis lance `scripts/verifier.py`, qui échoue (code 1) si : tiret cadratin ou point médian, « Xrun » sans « Move », « quitter le groupe », semaines incomplètes ou dates non continues, sortie longue sans idées de parcours (ou idée sur un autre jour), parcours absent de `EXTRATRAIL`, type de séance sans fiche dans `AIDE`, icône absente de `icones.json`, logo absent, page publiée différente du modèle ou contenant une donnée du plan, calendrier qui ne tient pas sur une page du PDF. Une vérification impossible (swift absent) est signalée « ignoré » sans faire échouer le build. Contrôler aussi visuellement le rendu.
 
 ## Prérequis
 
@@ -110,6 +115,6 @@ data/
 
 ## Publication (GitHub Pages)
 
-- Le dossier est un dépôt git. Sont publiés : `index.html` (redirection vers le plan), `output/plan-olne-theux-olne.html` et `.pdf`, les scripts, `build.sh`, `AGENTS.md` et `CLAUDE.md`. Le `.gitignore` garde en local `data/` (GPX de l'athlète avec coordonnées, base de séances), `.idea/` et le Word et le Markdown générés. Ne jamais publier `data/`.
+- Le dossier est un dépôt git. Sont publiés : `index.html` (redirection vers le plan), `output/plan-olne-theux-olne.html`, `.json` et `.pdf`, `output/icones.json`, `output/xrunmove.webp`, les scripts, `build.sh`, `AGENTS.md` et `CLAUDE.md`. Le `.gitignore` garde en local `data/` (GPX de l'athlète avec coordonnées, base de séances), `.idea/` et le Word et le Markdown générés. Ne jamais publier `data/`.
 - Pour mettre à jour en ligne : `./build.sh`, puis `git add -A && git commit -m "..." && git push`.
 - Pages : branche `main`, dossier `/` (racine).

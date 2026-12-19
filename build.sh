@@ -7,9 +7,10 @@ OUT="output"
 mkdir -p "$OUT"
 
 python3 scripts/plan.py "$OUT"          # Markdown du plan
-python3 scripts/html_ds.py "$OUT"       # HTML (calendrier + timeline)
+python3 scripts/plan_json.py "$OUT"     # données JSON + icônes + page HTML générique (scripts/modele/plan.html)
 
-# PDF depuis le HTML (impression A4 paysage définie dans le CSS)
+# PDF depuis le HTML (impression A4 paysage définie dans le CSS).
+# --allow-file-access-from-files : la page lit ses données JSON en file://
 CHROME="${CHROME:-}"
 if [ -z "$CHROME" ]; then
   for c in "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" google-chrome chromium chromium-browser; do
@@ -17,7 +18,7 @@ if [ -z "$CHROME" ]; then
   done
 fi
 if [ -n "$CHROME" ]; then
-  "$CHROME" --headless=new --disable-gpu --no-pdf-header-footer --virtual-time-budget=8000 \
+  "$CHROME" --headless=new --disable-gpu --allow-file-access-from-files --no-pdf-header-footer --virtual-time-budget=8000 \
     --print-to-pdf="$OUT/plan-olne-theux-olne.pdf" "file://$PWD/$OUT/plan-olne-theux-olne.html" 2>/dev/null
 else
   echo "Chrome introuvable : PDF non régénéré (définir CHROME=/chemin/vers/chrome)." >&2
