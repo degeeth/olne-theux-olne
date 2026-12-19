@@ -186,7 +186,7 @@ dialog#seance::backdrop{background:rgba(15,23,42,.5)}
 .row.today .when::after{content:attr(data-auj);display:block;width:max-content;margin-top:4px;font-size:12px;font-weight:600;color:var(--on-primary);background:var(--primary);border-radius:var(--radius);padding:1px 8px}
 /* logo d'un type de séance (XrunMove) : pastille blanche, lisible sur fond clair ou sombre */
 .logo{display:block;height:24px;width:auto;background:var(--surface);border-radius:var(--radius);padding:3px 6px;box-sizing:content-box}
-.row .logo{position:absolute;top:8px;right:16px}.row.xrun .what{padding-right:96px}
+.cell .logo{margin-left:auto;height:16px;padding:0;background:none;border-radius:0}.row .logo{position:absolute;top:8px;right:16px}.row.xrun .what{padding-right:96px}
 .jc .logo{position:absolute;top:12px;right:12px}.hitem{position:relative}.hitem .logo{position:absolute;top:12px;right:12px}.hitem.xrun h3{padding-right:84px}
 #seance .lg{flex:none;align-self:center;height:28px}
 /* aide */
@@ -310,7 +310,7 @@ D.semaines.forEach(function(w){
  w.seances.forEach(function(s){
   var idee=!!D.idees[s.date];
   o.push("<td class='cell "+s.type+(s.objectif?' goal':'')+" clk' data-j='"+s.date+"' data-d='"+s.date+"' tabindex='0' role='button' aria-label='"+esc(fmt(T.detail_du,{j:s.jour}))+"'><div class='top'>"+icon(s.type,12)
-   +"<span><span class='dn'>"+esc(s.jour_court)+" </span>"+s.num+" "+esc(s.mois)+"</span>"+(idee?"<span class='ib' title='"+esc(T.idees)+"'>"+ic('lightbulb',14)+"</span>":'')+"</div><div class='t'>"+esc(s.titre_cal)+"</div></td>");
+   +"<span><span class='dn'>"+esc(s.jour_court)+" </span>"+s.num+" "+esc(s.mois)+"</span>"+(idee?"<span class='ib' title='"+esc(T.idees)+"'>"+ic('lightbulb',14)+"</span>":'')+logo(s.type)+"</div><div class='t'>"+esc(s.titre_cal)+"</div></td>");
  });
  o.push("</tr>");
 });
