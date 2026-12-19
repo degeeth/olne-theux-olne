@@ -21,6 +21,56 @@ def svg(name, size=14):
     s = s.replace("<svg", '<svg aria-hidden="true" class="ic"', 1)
     return re.sub(r"\s+", " ", s).strip()
 
+def _h(x):
+    """1h30 -> 1 h 30"""
+    return re.sub(r"(\d)h(\d*)", lambda m: m.group(1) + " h" + (" " + m.group(2) if m.group(2) else ""), x)
+
+def _court(a):
+    """5 min 05 à 5 min 20 s/km sur le plat, FC ... -> (5:05 à 5:20/km, ...)"""
+    al, fc = a.split(", FC ")
+    al = re.sub(r"(\d+) min (\d+)", r"\1:\2", al.replace(" s/km", "/km").replace(" sur le plat", ""))
+    return al, fc
+
+DP_COURSE = {"Trail de Noël": "370 m", "Olne-Theux-Olne": "≈ 1 200 m"}
+
+def fiche(d, t, ti, de):
+    """Infos clés d'une séance pour la fenêtre de détail : titre, option, tuiles, étapes, texte."""
+    opt = "(option)" in ti or de.startswith("Facultatif")
+    titre = ti.replace(" (option)", "")
+    txt = re.sub(r"^Facultatif : ", "", de)
+    kv = []
+    m = re.search(r"\b(\d+h\d*|\d+ min)\b", titre) if t in ("ef", "long") else None
+    if not m and t in ("ef", "recup", "renfo"): m = re.search(r"(\d+ à )?\d+h?\d* min|\b\d+h\d*\b", txt)
+    if m: kv.append(("clock", "Durée", _h(m.group(0))))
+    m = re.search(r"(\d+(?:,\d+)?) km", titre) if t == "course" else re.search(r"(≈ )?\d+ km", txt) if t in ("ef", "long") else None
+    if m: kv.append(("route", "Distance", m.group(0) if t != "course" else m.group(1) + " km"))
+    m = re.search(r"(\d+ à )?\d+ m D\+", txt) if t in ("ef", "long") else None
+    dp = m.group(0)[:-3] if m else next((v for k, v in DP_COURSE.items() if k in titre), None) if t == "course" else None
+    if dp: kv.append(("trending-up", "D+", re.sub(r"\b(\d)(\d{3})\b", "\\1\u202f\\2", dp)))
+    m = re.search(r"Résultat : .* en (\d+ h \d+)", txt)
+    if m: kv.append(("clock", "Temps", m.group(1)))
+    m = re.search(r"Objectif (\d+ h \d+)", txt)
+    if m: kv.append(("clock", "Objectif", m.group(1)))
+    m = re.search(r"(\d+ à )?\d+/10", txt)
+    inten = m.group(0) if m else {"ef": "3 à 4/10", "long": "3 à 4/10", "recup": "Très léger", "xrun": "Fixée par le coach"}.get(t)
+    if t == "course" and "à fond" in txt: inten = "À fond"
+    if inten: kv.append(("gauge", "Intensité", inten))
+    a = P.A_SEUIL if "au seuil" in txt else P.A_OBJ if "à allure objectif" in txt and t == "qual" else P.A_EF if t in ("ef", "long") else None
+    fc = None
+    if a:
+        al, fc = _court(a); kv.append(("timer", "Allure (plat)", al))
+    m = re.search(r"FC (sous \d+|≈ \d+ à \d+)", txt)
+    if m and t not in ("qual", "long"): fc = m.group(1)
+    if fc and not (t == "course" and "Résultat" in txt): kv.append(("heart-pulse", "FC", fc))
+    st = []
+    if t == "qual" and " + " in txt:
+        parts = [x.strip().rstrip(".") for x in txt.split(" + ")]
+        noms = ["Échauffement", "Corps de séance", "Retour au calme"]
+        st = [[noms[min(i, 2)] if len(parts) == 3 or i < 2 else "Corps de séance", x[0].upper() + x[1:]] for i, x in enumerate(parts)]
+        txt = ""
+    return {"t": t, "ti": titre, "o": opt, "j": P.flong(d), "lab": LABEL[t] if not titre.startswith(LABEL[t].split()[0]) else "",
+            "kv": [[ic, l, v] for ic, l, v in kv], "st": st, "x": txt}
+
 CSS = """
 :root{--primary:#80B568;--on-primary:#183A12;--primary-line:#5A7F49;--primary-soft:#C6DEBB;--primary-wash:#EDF5EA;
 --ink:#0F172A;--night:#1E293B;--night-hover:#334155;--text:#1F2937;--muted:#5B6B7F;--surface:#FFFFFF;--surface-soft:#F1F5F9;
@@ -147,20 +197,40 @@ section h2.sec,.hrow h2.sec{font-size:22px;margin:0 0 16px}
 .idb:hover{background:var(--primary-wash)}.idb .ic{color:var(--primary-line)}
 dialog#seance{width:min(560px,calc(100vw - 32px));border:0;border-radius:var(--radius);padding:0;box-shadow:0 10px 40px rgba(15,23,42,.35);color:var(--text)}
 dialog#seance::backdrop{background:rgba(15,23,42,.5)}
-#seance .dh{display:flex;align-items:flex-start;gap:12px;background:var(--night);color:var(--surface);border-bottom:4px solid var(--primary);padding:14px 16px}
-#seance .dh>div{flex:1}#seance .dj{font-size:12px;font-weight:600;color:var(--surface-alt)}#seance h3{color:var(--surface);font-size:17px;margin-top:2px}
-#seance .dx{background:none;border:0;color:var(--surface);cursor:pointer;padding:4px;border-radius:var(--radius);line-height:0}#seance .dx:hover{background:var(--night-hover)}
-#seance .dty{display:flex;align-items:center;gap:10px;margin:16px 16px 0;font-size:13px;font-weight:600;color:var(--muted)}
-#seance .dty .ji{flex:none;width:36px;height:36px;border-radius:var(--radius);background:var(--surface-soft);color:var(--ink);display:flex;align-items:center;justify-content:center}
-#seance.long .dty .ji{background:var(--primary-soft);color:var(--on-primary)}#seance.course .dty .ji{background:var(--surface);color:var(--race);border:2px solid var(--race)}#seance.course .dty{color:var(--race)}
-#seance .dd{margin:12px 16px 16px;font-size:14px}
+#seance .dh{display:flex;align-items:center;gap:12px;background:var(--night);color:var(--surface);border-bottom:4px solid var(--primary);padding:14px 16px}
+#seance .dh>div{flex:1;min-width:0}
+#seance .hi{flex:none;width:44px;height:44px;border-radius:var(--radius);background:var(--night-hover);color:var(--surface);display:flex;align-items:center;justify-content:center}
+#seance.long .hi{background:var(--primary-soft);color:var(--on-primary)}#seance.course .hi{background:var(--surface);color:var(--race);box-shadow:inset 0 0 0 2px var(--race)}
+#seance.course .dh{border-bottom-color:var(--race)}
+#seance .dj{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12px;font-weight:600;color:var(--surface-alt)}
+#seance .bd{font-size:12px;font-weight:600;border-radius:var(--radius);padding:0 8px;line-height:20px}
+#seance .bd.rel{background:var(--primary);color:var(--on-primary)}#seance .bd.opt{background:transparent;color:var(--surface);box-shadow:inset 0 0 0 1px var(--surface-alt)}
+#seance h3{color:var(--surface);font-size:18px;line-height:1.3;margin-top:2px}
+#seance .dx{align-self:flex-start;background:none;border:0;color:var(--surface);cursor:pointer;padding:4px;border-radius:var(--radius);line-height:0}#seance .dx:hover{background:var(--night-hover)}
+#seance .db{max-height:calc(100vh - 220px);overflow:auto}
+#seance .kv{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:8px;margin:16px 16px 0}
+#seance .kv>div{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:8px;align-items:center;background:var(--surface-soft);border-radius:var(--radius);padding:8px 10px}
+#seance .kv .ic{grid-row:span 2;color:var(--primary-line)}
+#seance .kv span{font-size:12px;color:var(--muted);line-height:1.3}#seance .kv b{font-size:14px;color:var(--ink);line-height:1.3}
+#seance.course .kv .ic{color:var(--race)}
+#seance .dd{margin:16px;font-size:14px}
+#seance ol.st{list-style:none;margin:16px;padding:0;display:grid;gap:0}
+#seance ol.st li{position:relative;padding:0 0 12px 24px;font-size:14px}
+#seance ol.st li::before{content:"";position:absolute;left:4px;top:6px;width:8px;height:8px;border-radius:9999px;background:var(--primary)}
+#seance ol.st li:not(:last-child)::after{content:"";position:absolute;left:7px;top:18px;bottom:0;width:2px;background:var(--border)}
+#seance ol.st li b{display:block;font-size:12px;font-weight:600;color:var(--muted)}
+#seance ol.st li.main::before{background:var(--night)}
 #seance .ds{border-top:1px solid var(--border)}
 #seance .dl{display:flex;align-items:center;gap:6px;margin:14px 16px 8px;font-size:13px;font-weight:600;color:var(--ink)}#seance .dl .ic{color:var(--primary-line)}
-#seance ul{list-style:none;margin:0;padding:0 16px;display:grid;gap:8px}
-#seance li{border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px}
-#seance li a{display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;column-gap:8px;color:var(--ink);text-decoration:none;font-weight:600}
-#seance li a .dot{grid-column:1;grid-row:1}#seance li a .pn{grid-column:2;grid-row:1}#seance li a .pk{grid-column:2;grid-row:2}#seance li a .ic{grid-column:3;grid-row:1 / span 2}
-#seance li a:hover .pn{text-decoration:underline}#seance li a .ic{color:var(--muted)}
+#seance .df{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--border);padding:8px}
+#seance .df button{display:inline-flex;align-items:center;gap:6px;background:none;border:0;border-radius:var(--radius);padding:6px 8px;font:500 13px/1.4 var(--body);color:var(--muted);cursor:pointer}
+#seance .df button:hover{background:var(--primary-wash);color:var(--ink)}#seance .df button:focus-visible{outline:none;box-shadow:0 0 0 2px var(--primary)}
+#seance .df button[hidden]{display:inline-flex;visibility:hidden}
+#id-l{list-style:none;margin:0;padding:0 16px;display:grid;gap:8px}
+#id-l li{border:1px solid var(--border);border-radius:var(--radius);padding:10px 12px}
+#id-l li a{display:grid;grid-template-columns:12px minmax(0,1fr) auto;align-items:center;column-gap:8px;color:var(--ink);text-decoration:none;font-weight:600}
+#id-l li a .dot{grid-column:1;grid-row:1}#id-l li a .pn{grid-column:2;grid-row:1}#id-l li a .pk{grid-column:2;grid-row:2}#id-l li a .ic{grid-column:3;grid-row:1 / span 2}
+#id-l li a:hover .pn{text-decoration:underline}#id-l li a .ic{color:var(--muted)}
 #seance .dot{width:12px;height:12px;border-radius:9999px;flex:none}
 #seance .pk{font-weight:500;font-size:13px;color:var(--muted)}
 #seance .pw{display:block;font-size:13px;margin-top:4px;padding-left:20px}
@@ -226,6 +296,7 @@ dialog#seance::backdrop{background:rgba(15,23,42,.5)}
  .jc .idb{position:static;margin-top:10px}
  .hero{padding:16px}.hero b{font-size:30px}.hero .acts{margin-left:0;width:100%}.hero .btn.prt{display:none}.hero .btn.pdf{flex:1;justify-content:center}
  .help{grid-template-columns:1fr}
+ #seance .kv{grid-template-columns:1fr 1fr}
 }
 @media print{
  @page{size:A4 landscape;margin:7mm 10mm}
@@ -318,21 +389,32 @@ def build():
               "c": d <= P.CHASSE_FIN,
               "p": [{"n": P.EXTRATRAIL[k][0], "col": P.EXTRATRAIL[k][1], "km": str(P.EXTRATRAIL[k][2]).replace(".", ","), "dp": P.EXTRATRAIL[k][3], "u": P.EXTRATRAIL[k][4], "w": w} for k, w in v]}
              for d, v in P.SL_IDEES.items()}
-    o.append("<dialog id='seance' aria-labelledby='id-t'><div class='dh'><div><span class='dj' id='id-j'></span><h3 id='id-t'></h3></div>"
-             "<button class='dx' onclick='document.getElementById(\"seance\").close()' aria-label='Fermer'>" + svg("x", 18) + "</button></div>"
-             "<div class='dty'><span class='ji' id='id-i'></span><span id='id-y'></span></div><p class='dd' id='id-d'></p>"
+    o.append("<dialog id='seance' aria-labelledby='id-t'><div class='dh'><span class='hi' id='id-i'></span><div><span class='dj'><span id='id-j'></span><span class='bd rel' id='id-r'></span><span class='bd opt' id='id-o'>Option</span></span><h3 id='id-t'></h3></div>"
+             "<button class='dx' onclick='document.getElementById(\"seance\").close()' aria-label='Fermer'>" + svg("x", 18) + "</button></div><div class='db'>"
+             "<div class='kv' id='id-k'></div><ol class='st' id='id-st'></ol><p class='dd' id='id-d'></p>"
              "<div class='ds' id='id-s'><p class='dl'>" + svg("lightbulb", 14) + "Idées de parcours Extratrail, balisés en permanence :</p><ul id='id-l'></ul>"
-             "<p class='dc' id='id-c'>Saison de chasse en battue (jusqu'au 31 janvier) : vérifie la veille sur <a href='" + P.CHASSE_URL + "' target='_blank' rel='noopener'>ChasseOnWeb</a> que les bois du parcours ne sont pas fermés.</p></div></dialog>")
+             "<p class='dc' id='id-c'>Saison de chasse en battue (jusqu'au 31 janvier) : vérifie la veille sur <a href='" + P.CHASSE_URL + "' target='_blank' rel='noopener'>ChasseOnWeb</a> que les bois du parcours ne sont pas fermés.</p></div></div>"
+             "<div class='df'><button id='id-p' type='button'>" + svg("chevron-left", 16) + "<span></span></button><button id='id-n' type='button'><span></span>" + svg("chevron-right", 16) + "</button></div></dialog>")
+    fiches = {d.isoformat(): fiche(d, t, ti, de) for _, _, _, ds in P.days() for d, (t, ti, de) in ds}
+    kvi = sorted({k[0] for f in fiches.values() for k in f["kv"]})
     o.append("<script>var IDEES=" + json.dumps(idees, ensure_ascii=False) + ";"
-             "function seance(k){var j=JOURS[k];if(!j)return;var D=document.getElementById('seance'),x=IDEES[k];D.className=j[0];"
-             "document.getElementById('id-j').textContent=j[3];document.getElementById('id-t').textContent=j[1];"
-             "document.getElementById('id-i').innerHTML=ICO[j[0]];document.getElementById('id-y').textContent=LAB[j[0]];document.getElementById('id-d').textContent=j[2];"
+             "var FICHES=" + json.dumps(fiches, ensure_ascii=False) + ",KVI=" + json.dumps({k: svg(k, 18) for k in kvi}) + ",HICO=" + json.dumps({t: icon(t, 22) for t in ICON_OF}) + ",CUR=null;"
+             "function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e;}"
+             "function court(k){var j=new Date(k+'T12:00:00');return ['Dim','Lun','Mar','Mer','Jeu','Ven','Sam'][j.getDay()]+' '+j.getDate()+' '+" + json.dumps(P.MOIS, ensure_ascii=False) + "[j.getMonth()];}"
+             "function seance(k){var f=FICHES[k];if(!f)return;CUR=k;var D=document.getElementById('seance'),x=IDEES[k];D.className=f.t;"
+             "document.getElementById('id-i').innerHTML=HICO[f.t];document.getElementById('id-j').textContent=f.j+(f.lab?', '+f.lab.toLowerCase():'');"
+             "var r=document.getElementById('id-r'),y=iso(new Date(T0.getTime()-864e5));r.textContent=k===TODAY?'Aujourd\\'hui':k===TOMOR?'Demain':k===y?'Hier':'';r.style.display=r.textContent?'':'none';"
+             "document.getElementById('id-o').style.display=f.o?'':'none';document.getElementById('id-t').textContent=f.ti;"
+             "var K=document.getElementById('id-k');K.innerHTML='';f.kv.forEach(function(v){var c=el('div');c.innerHTML=KVI[v[0]];c.appendChild(el('span',null,v[1]));c.appendChild(el('b',null,v[2]));K.appendChild(c);});K.style.display=f.kv.length?'':'none';"
+             "var O=document.getElementById('id-st');O.innerHTML='';f.st.forEach(function(v){var li=el('li',v[0]==='Corps de séance'?'main':null);li.appendChild(el('b',null,v[0]));li.appendChild(document.createTextNode(v[1]));O.appendChild(li);});O.style.display=f.st.length?'':'none';"
+             "var P=document.getElementById('id-d');P.textContent=f.x;P.style.display=f.x?'':'none';"
+             "var i=DK.indexOf(k);[['id-p',DK[i-1]],['id-n',DK[i+1]]].forEach(function(b){var B=document.getElementById(b[0]);B.hidden=!b[1];B.dataset.k=b[1]||'';B.querySelector('span').textContent=b[1]?court(b[1]):'';B.setAttribute('aria-label',b[1]?'Séance du '+FICHES[b[1]].j:'');});"
              "var S=document.getElementById('id-s'),L=document.getElementById('id-l');L.innerHTML='';S.style.display=x?'block':'none';"
              "if(x){x.p.forEach(function(p){var li=document.createElement('li'),a=document.createElement('a');"
              "a.href=p.u;a.target='_blank';a.rel='noopener';a.innerHTML='<span class=\"dot\"></span><span class=\"pn\"></span><span class=\"pk\"></span>" + svg("external-link", 14).replace('"', '\\"') + "';"
              "a.querySelector('.dot').style.background=p.col;a.querySelector('.pn').textContent=p.n;a.querySelector('.pk').textContent=p.km+' km, '+p.dp+' m D+';"
              "var w=document.createElement('span');w.className='pw';w.textContent=p.w;li.appendChild(a);li.appendChild(w);L.appendChild(li);});"
-             "document.getElementById('id-c').style.display=x.c?'block':'none';L.style.marginBottom=x.c?'0':'16px';}D.showModal();}"
+             "document.getElementById('id-c').style.display=x.c?'block':'none';L.style.marginBottom=x.c?'0':'16px';}if(!D.open)D.showModal();D.querySelector('.db').scrollTop=0;}['id-p','id-n'].forEach(function(b){document.getElementById(b).addEventListener('click',function(ev){ev.stopPropagation();if(this.dataset.k)seance(this.dataset.k);});});document.getElementById('seance').addEventListener('keydown',function(ev){if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){var b=document.getElementById(ev.key==='ArrowLeft'?'id-p':'id-n');if(b.dataset.k){ev.preventDefault();seance(b.dataset.k);}}});"
              "document.addEventListener('click',function(ev){var c=ev.target.closest('[data-d]');if(c)seance(c.dataset.d);"
              "var D=document.getElementById('seance');if(ev.target===D)D.close();});"
              "document.addEventListener('keydown',function(ev){var c=ev.target.closest&&ev.target.closest('td[data-d]');if(c&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();seance(c.dataset.d);}});"
