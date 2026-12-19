@@ -274,6 +274,9 @@
      "num": 14,
      "mois": "déc.",
      "objectif": false,
+     "consignes": [
+      "Séance légère : gainage et mobilité, pas de charges lourdes avant la course."
+     ],
      "fiche": {
       "titre": "Renforcement",
       "option": false,
@@ -296,6 +299,9 @@
      "num": 15,
      "mois": "déc.",
      "objectif": false,
+     "consignes": [
+      "45 min en endurance fondamentale (aisance respiratoire) + 6 lignes droites de 20 s."
+     ],
      "fiche": {
       "titre": "Footing 45 min",
       "option": false,
@@ -334,6 +340,10 @@
      "num": 16,
      "mois": "déc.",
      "objectif": false,
+     "consignes": [
+      "7 km en endurance fondamentale (3 à 4/10), terrain plat ou peu vallonné.",
+      "Rester vraiment facile : la course est samedi."
+     ],
      "fiche": {
       "titre": "Footing 7 km",
       "option": false,
@@ -373,6 +383,10 @@
      "num": 17,
      "mois": "déc.",
      "objectif": false,
+     "consignes": [
+      "15 à 20 min de mobilité et d'étirements doux, ou marche.",
+      "Pas de course à pied : garder de la fraîcheur pour samedi."
+     ],
      "fiche": {
       "titre": "Récupération",
       "option": false,
@@ -407,6 +421,9 @@
      "num": 18,
      "mois": "déc.",
      "objectif": false,
+     "consignes": [
+      "Repos complet : on ne fait rien."
+     ],
      "fiche": {
       "titre": "Repos",
       "option": false,
@@ -429,6 +446,12 @@
      "num": 19,
      "mois": "déc.",
      "objectif": false,
+     "consignes": [
+      "Course test.",
+      "3 premiers km prudents puis effort soutenu mais contrôlé (6 à 7/10).",
+      "Noter le temps, le D+ et les sensations : c'est la référence de départ.",
+      "Résultat : 13,9 km en 1 h 23 (5 min 58 s/km)."
+     ],
      "fiche": {
       "titre": "Trail de Noël d'Hombourg 14 km",
       "option": false,
@@ -475,6 +498,9 @@
      "num": 20,
      "mois": "déc.",
      "objectif": false,
+     "consignes": [
+      "30 min de marche ou vélo très facile, puis mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage."
+     ],
      "fiche": {
       "titre": "Récupération",
       "option": false,
@@ -519,6 +545,10 @@
      "num": 21,
      "mois": "déc.",
      "objectif": false,
+     "consignes": [
+      "Vacances scolaires, pas de cours : séance à la maison.",
+      "Séance légère, deux jours après la course : mobilité, gainage, mollets (20 à 30 min)."
+     ],
      "fiche": {
       "titre": "Renfo maison",
       "option": false,
@@ -548,6 +578,9 @@
      "num": 22,
      "mois": "déc.",
      "objectif": false,
+     "consignes": [
+      "40 min très facile, juste pour faire tourner les jambes."
+     ],
      "fiche": {
       "titre": "Footing 40 min",
       "option": false,
@@ -586,6 +619,10 @@
      "num": 23,
      "mois": "déc.",
      "objectif": false,
+     "consignes": [
+      "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+      "Marche possible."
+     ],
      "fiche": {
       "titre": "Récupération",
       "option": false,
@@ -620,6 +657,9 @@
      "num": 24,
      "mois": "déc.",
      "objectif": false,
+     "consignes": [
+      "Réveillon de Noël : rien de prévu."
+     ],
      "fiche": {
       "titre": "Repos (réveillon)",
       "option": false,
@@ -642,6 +682,10 @@
      "num": 25,
      "mois": "déc.",
      "objectif": false,
+     "consignes": [
+      "55 min en EF sur parcours vallonné, marcher les côtes raides.",
+      "Idéalement le matin ou en début d'après-midi, avant le repas."
+     ],
      "fiche": {
       "titre": "Sortie de Noël 55 min",
       "option": false,
@@ -681,6 +725,10 @@
      "num": 26,
      "mois": "déc.",
      "objectif": false,
+     "consignes": [
+      "Repos complet : on ne fait rien.",
+      "Garder les jambes fraîches pour la sortie longue de dimanche."
+     ],
      "fiche": {
       "titre": "Repos",
       "option": false,
@@ -704,6 +752,10 @@
      "num": 27,
      "mois": "déc.",
      "objectif": false,
+     "consignes": [
+      "≈ 15 km, 300 à 400 m D+, en EF.",
+      "Boire toutes les 15 à 20 min."
+     ],
      "fiche": {
       "titre": "Sortie longue 1h30",
       "option": false,
@@ -763,6 +815,10 @@
      "num": 28,
      "mois": "déc.",
      "objectif": false,
+     "consignes": [
+      "Vacances scolaires, pas de cours : séance à la maison.",
+      "Gainage, squats, fentes, montées sur une marche, mollets, équilibre sur un pied (40 à 45 min)."
+     ],
      "fiche": {
       "titre": "Renfo maison",
       "option": false,
@@ -792,6 +848,9 @@
      "num": 29,
      "mois": "déc.",
      "objectif": false,
+     "consignes": [
+      "20 min EF + 10 x 45 s en côte (6 à 8 %) effort 8/10, retour en trottinant + 10 min retour au calme."
+     ],
      "fiche": {
       "titre": "Côtes courtes",
       "option": false,
@@ -834,6 +893,10 @@
      "num": 30,
      "mois": "déc.",
      "objectif": false,
+     "consignes": [
+      "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+      "Marche possible."
+     ],
      "fiche": {
       "titre": "Récupération",
       "option": false,
@@ -868,6 +931,9 @@
      "num": 31,
      "mois": "déc.",
      "objectif": false,
+     "consignes": [
+      "Réveillon du Nouvel An : rien de prévu."
+     ],
      "fiche": {
       "titre": "Repos (réveillon)",
       "option": false,
@@ -890,6 +956,10 @@
      "num": 1,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "1h EF vallonné, plutôt l'après-midi.",
+      "Si la nuit a été courte, réduire à 40 min très facile : l'objectif est de bouger, pas de forcer."
+     ],
      "fiche": {
       "titre": "Footing du Nouvel An 1h",
       "option": false,
@@ -929,6 +999,10 @@
      "num": 2,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Repos complet : on ne fait rien.",
+      "Garder les jambes fraîches pour la sortie longue de dimanche."
+     ],
      "fiche": {
       "titre": "Repos",
       "option": false,
@@ -952,6 +1026,10 @@
      "num": 3,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "≈ 17 km, 500 m D+.",
+      "Travailler les descentes en relâchement."
+     ],
      "fiche": {
       "titre": "Sortie longue 1h45",
       "option": false,
@@ -1011,6 +1089,9 @@
      "num": 4,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min)."
+     ],
      "fiche": {
       "titre": "Renforcement",
       "option": false,
@@ -1039,6 +1120,9 @@
      "num": 5,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "20 min EF + 3 x 8 min au seuil (7/10, phrases courtes possibles, 5 min 05 à 5 min 20 s/km sur le plat), récup 2 min + 10 min calme."
+     ],
      "fiche": {
       "titre": "Seuil 3 x 8 min",
       "option": false,
@@ -1086,6 +1170,10 @@
      "num": 6,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+      "Marche possible."
+     ],
      "fiche": {
       "titre": "Récupération",
       "option": false,
@@ -1120,6 +1208,9 @@
      "num": 7,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "1h EF + 5 lignes droites."
+     ],
      "fiche": {
       "titre": "Footing 1h + lignes droites",
       "option": false,
@@ -1158,6 +1249,9 @@
      "num": 8,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Repos complet : on ne fait rien."
+     ],
      "fiche": {
       "titre": "Repos",
       "option": false,
@@ -1180,6 +1274,9 @@
      "num": 9,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Facultatif : 40 min EF."
+     ],
      "fiche": {
       "titre": "Footing 40 min",
       "option": true,
@@ -1216,6 +1313,10 @@
      "num": 10,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "≈ 19 km, 600 m D+.",
+      "Premier test de ravitaillement (gel ou barre toutes les 45 min)."
+     ],
      "fiche": {
       "titre": "Sortie longue 2h",
       "option": false,
@@ -1275,6 +1376,9 @@
      "num": 11,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min)."
+     ],
      "fiche": {
       "titre": "Renforcement",
       "option": false,
@@ -1303,6 +1407,9 @@
      "num": 12,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "20 min EF + 6 x 2 min en côte effort 7 à 8/10, récup descente trottinée + 10 min calme."
+     ],
      "fiche": {
       "titre": "Côtes longues 6 x 2 min",
       "option": false,
@@ -1345,6 +1452,10 @@
      "num": 13,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+      "Marche possible."
+     ],
      "fiche": {
       "titre": "Récupération",
       "option": false,
@@ -1379,6 +1490,10 @@
      "num": 14,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Séance spécifique encadrée par le coach.",
+      "Premier entraînement du groupe."
+     ],
      "fiche": {
       "titre": "Entraînement XrunMove",
       "option": false,
@@ -1408,6 +1523,9 @@
      "num": 15,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Repos complet : on ne fait rien."
+     ],
      "fiche": {
       "titre": "Repos",
       "option": false,
@@ -1430,6 +1548,9 @@
      "num": 16,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Facultatif : 40 min EF, ou repos."
+     ],
      "fiche": {
       "titre": "Footing 40 min",
       "option": true,
@@ -1468,6 +1589,10 @@
      "num": 17,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "≈ 21 km, 700 m D+.",
+      "Inclure 3 descentes techniques à bonne allure."
+     ],
      "fiche": {
       "titre": "Sortie longue 2h15",
       "option": false,
@@ -1527,6 +1652,9 @@
      "num": 18,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min)."
+     ],
      "fiche": {
       "titre": "Renforcement",
       "option": false,
@@ -1555,6 +1683,9 @@
      "num": 19,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "20 min EF + 8 x 1 min 30 en côte effort 7 à 8/10, récup descente trottinée + 10 min calme."
+     ],
      "fiche": {
       "titre": "Côtes 8 x 1 min 30",
       "option": false,
@@ -1597,6 +1728,10 @@
      "num": 20,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+      "Marche possible."
+     ],
      "fiche": {
       "titre": "Récupération",
       "option": false,
@@ -1631,6 +1766,10 @@
      "num": 21,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Séance spécifique encadrée par le coach.",
+      "Prévenir le coach : Sitrun dans 10 jours."
+     ],
      "fiche": {
       "titre": "Entraînement XrunMove",
       "option": false,
@@ -1660,6 +1799,9 @@
      "num": 22,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Repos complet : on ne fait rien."
+     ],
      "fiche": {
       "titre": "Repos",
       "option": false,
@@ -1682,6 +1824,9 @@
      "num": 23,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Facultatif : 40 min EF, ou repos."
+     ],
      "fiche": {
       "titre": "Footing 40 min",
       "option": true,
@@ -1720,6 +1865,11 @@
      "num": 24,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Pas un objectif : à courir comme une sortie longue encadrée, en endurance (4 à 5/10), sans regarder le classement.",
+      "L'occasion de tester le matériel et le ravitaillement en conditions de course.",
+      "Garder de la fraîcheur pour Sitrun dans 7 jours."
+     ],
      "fiche": {
       "titre": "Tour des Clochers 18 km",
       "option": false,
@@ -1766,6 +1916,9 @@
      "num": 25,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Mobilité et gainage uniquement (récupération)."
+     ],
      "fiche": {
       "titre": "Renforcement",
       "option": false,
@@ -1788,6 +1941,9 @@
      "num": 26,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "35 min très facile."
+     ],
      "fiche": {
       "titre": "Footing récup 35 min",
       "option": false,
@@ -1826,6 +1982,10 @@
      "num": 27,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+      "Marche possible."
+     ],
      "fiche": {
       "titre": "Récupération",
       "option": false,
@@ -1860,6 +2020,10 @@
      "num": 28,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Séance spécifique encadrée par le coach.",
+      "Prévenir le coach : Sitrun dimanche, garder de la fraîcheur."
+     ],
      "fiche": {
       "titre": "Entraînement XrunMove",
       "option": false,
@@ -1889,6 +2053,9 @@
      "num": 29,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Repos complet : on ne fait rien."
+     ],
      "fiche": {
       "titre": "Repos",
       "option": false,
@@ -1911,6 +2078,9 @@
      "num": 30,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Repos complet : on ne fait rien."
+     ],
      "fiche": {
       "titre": "Repos",
       "option": false,
@@ -1933,6 +2103,11 @@
      "num": 31,
      "mois": "janv.",
      "objectif": false,
+     "consignes": [
+      "Objectif intermédiaire : course à fond.",
+      "Partir sur un rythme soutenu mais tenable (3 premiers km sans se mettre dans le rouge : au Trail de Noël, le départ était trop rapide), accélérer sur le dernier tiers.",
+      "Le chrono donne un bon repère de forme à six semaines du 14/03."
+     ],
      "fiche": {
       "titre": "Trail Sitrun 17 km",
       "option": false,
@@ -1979,6 +2154,9 @@
      "num": 1,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "Reprise progressive des charges."
+     ],
      "fiche": {
       "titre": "Renforcement",
       "option": false,
@@ -2001,6 +2179,9 @@
      "num": 2,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "45 min EF."
+     ],
      "fiche": {
       "titre": "Footing 45 min",
       "option": false,
@@ -2037,6 +2218,10 @@
      "num": 3,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+      "Marche possible."
+     ],
      "fiche": {
       "titre": "Récupération",
       "option": false,
@@ -2071,6 +2256,10 @@
      "num": 4,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "Séance spécifique encadrée par le coach.",
+      "Semaine de récupération après Sitrun."
+     ],
      "fiche": {
       "titre": "Entraînement XrunMove",
       "option": false,
@@ -2100,6 +2289,9 @@
      "num": 5,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "Repos complet : on ne fait rien."
+     ],
      "fiche": {
       "titre": "Repos",
       "option": false,
@@ -2122,6 +2314,9 @@
      "num": 6,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "Repos complet : on ne fait rien."
+     ],
      "fiche": {
       "titre": "Repos",
       "option": false,
@@ -2144,6 +2339,9 @@
      "num": 7,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "≈ 17 km, 500 m D+, tranquille."
+     ],
      "fiche": {
       "titre": "Sortie longue 1h45",
       "option": false,
@@ -2203,6 +2401,9 @@
      "num": 8,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min)."
+     ],
      "fiche": {
       "titre": "Renforcement",
       "option": false,
@@ -2231,6 +2432,9 @@
      "num": 9,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "20 min EF + 5 x 3 min en côte effort 8/10 (alterner course et marche active si très raide), récup descente + 10 min calme."
+     ],
      "fiche": {
       "titre": "Côtes longues 5 x 3 min",
       "option": false,
@@ -2273,6 +2477,10 @@
      "num": 10,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+      "Marche possible."
+     ],
      "fiche": {
       "titre": "Récupération",
       "option": false,
@@ -2307,6 +2515,9 @@
      "num": 11,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "Séance spécifique encadrée par le coach."
+     ],
      "fiche": {
       "titre": "Entraînement XrunMove",
       "option": false,
@@ -2335,6 +2546,9 @@
      "num": 12,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "Repos complet : on ne fait rien."
+     ],
      "fiche": {
       "titre": "Repos",
       "option": false,
@@ -2357,6 +2571,9 @@
      "num": 13,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "45 min EF vallonné."
+     ],
      "fiche": {
       "titre": "Footing 45 min",
       "option": false,
@@ -2395,6 +2612,10 @@
      "num": 14,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "≈ 24 km, 800 m D+.",
+      "Ravitaillement de course (ce que tu prendras le 14/03)."
+     ],
      "fiche": {
       "titre": "Sortie longue 2h30",
       "option": false,
@@ -2454,6 +2675,9 @@
      "num": 15,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min)."
+     ],
      "fiche": {
       "titre": "Renforcement",
       "option": false,
@@ -2482,6 +2706,9 @@
      "num": 16,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "20 min EF + 3 x 10 min au seuil (5 min 05 à 5 min 20 s/km sur le plat), récup 2 min 30 + 10 min calme."
+     ],
      "fiche": {
       "titre": "Seuil 3 x 10 min",
       "option": false,
@@ -2524,6 +2751,10 @@
      "num": 17,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+      "Marche possible."
+     ],
      "fiche": {
       "titre": "Récupération",
       "option": false,
@@ -2558,6 +2789,9 @@
      "num": 18,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "Séance spécifique encadrée par le coach."
+     ],
      "fiche": {
       "titre": "Entraînement XrunMove",
       "option": false,
@@ -2586,6 +2820,9 @@
      "num": 19,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "Repos complet : on ne fait rien."
+     ],
      "fiche": {
       "titre": "Repos",
       "option": false,
@@ -2608,6 +2845,9 @@
      "num": 20,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "50 min EF vallonné."
+     ],
      "fiche": {
       "titre": "Footing 50 min",
       "option": false,
@@ -2646,6 +2886,11 @@
      "num": 21,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "≈ 28 km, 1000 à 1100 m D+, idéalement sur une partie du parcours.",
+      "Équipement et nutrition de course.",
+      "Derniers 45 min à allure objectif."
+     ],
      "fiche": {
       "titre": "Sortie longue 3h",
       "option": false,
@@ -2707,6 +2952,11 @@
      "num": 22,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "Vacances scolaires, pas de cours : séance à la maison.",
+      "Gainage, squats, fentes, montées sur une marche, mollets, équilibre sur un pied (40 à 45 min).",
+      "Rester modéré : côtes le lendemain."
+     ],
      "fiche": {
       "titre": "Renfo maison",
       "option": false,
@@ -2737,6 +2987,9 @@
      "num": 23,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "20 min EF + 6 x 3 min en côte effort 8/10 + 10 min calme."
+     ],
      "fiche": {
       "titre": "Côtes 6 x 3 min",
       "option": false,
@@ -2779,6 +3032,10 @@
      "num": 24,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+      "Marche possible."
+     ],
      "fiche": {
       "titre": "Récupération",
       "option": false,
@@ -2813,6 +3070,10 @@
      "num": 25,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "Séance spécifique encadrée par le coach.",
+      "Congé de détente : si le groupe ne s'entraîne pas, la faire seule : 1h en endurance sur terrain vallonné + 6 lignes droites de 20 s (rester facile, côtes mardi et sortie longue dimanche)."
+     ],
      "fiche": {
       "titre": "Entraînement XrunMove",
       "option": false,
@@ -2842,6 +3103,9 @@
      "num": 26,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "Repos complet : on ne fait rien."
+     ],
      "fiche": {
       "titre": "Repos",
       "option": false,
@@ -2864,6 +3128,9 @@
      "num": 27,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "1h15 EF en terrain vallonné (≈ 12 km, 300 m D+)."
+     ],
      "fiche": {
       "titre": "Trail 1h15",
       "option": false,
@@ -2912,6 +3179,9 @@
      "num": 28,
      "mois": "févr.",
      "objectif": false,
+     "consignes": [
+      "≈ 24 km, 800 m D+, dont 1h30 à allure objectif sur jambes fatiguées."
+     ],
      "fiche": {
       "titre": "Sortie longue 2h30 allure course",
       "option": false,
@@ -2971,6 +3241,10 @@
      "num": 1,
      "mois": "mars",
      "objectif": false,
+     "consignes": [
+      "Vacances scolaires, pas de cours : séance à la maison.",
+      "Séance allégée pour l'affûtage : gainage, mollets, proprioception (20 à 30 min)."
+     ],
      "fiche": {
       "titre": "Renfo maison",
       "option": false,
@@ -3000,6 +3274,9 @@
      "num": 2,
      "mois": "mars",
      "objectif": false,
+     "consignes": [
+      "20 min EF + 3 x 8 min à allure objectif sur terrain vallonné (5 min 50 à 6 min 10 s/km sur le plat : en côte, garde l'effort plutôt que l'allure), récup 2 min + 10 min calme."
+     ],
      "fiche": {
       "titre": "Allure course 3 x 8 min",
       "option": false,
@@ -3042,6 +3319,10 @@
      "num": 3,
      "mois": "mars",
      "objectif": false,
+     "consignes": [
+      "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+      "Marche possible."
+     ],
      "fiche": {
       "titre": "Récupération",
       "option": false,
@@ -3076,6 +3357,11 @@
      "num": 4,
      "mois": "mars",
      "objectif": false,
+     "consignes": [
+      "Séance spécifique encadrée par le coach.",
+      "Prévenir le coach : début de l'affûtage.",
+      "Congé de détente : si le groupe ne s'entraîne pas, la faire seule : 45 min en endurance + 5 lignes droites de 20 s."
+     ],
      "fiche": {
       "titre": "Entraînement XrunMove",
       "option": false,
@@ -3106,6 +3392,9 @@
      "num": 5,
      "mois": "mars",
      "objectif": false,
+     "consignes": [
+      "Repos complet : on ne fait rien."
+     ],
      "fiche": {
       "titre": "Repos",
       "option": false,
@@ -3128,6 +3417,9 @@
      "num": 6,
      "mois": "mars",
      "objectif": false,
+     "consignes": [
+      "Facultatif : 40 min EF."
+     ],
      "fiche": {
       "titre": "Footing 40 min",
       "option": true,
@@ -3164,6 +3456,9 @@
      "num": 7,
      "mois": "mars",
      "objectif": false,
+     "consignes": [
+      "≈ 18 km, 500 m D+, dont 30 min à allure objectif."
+     ],
      "fiche": {
       "titre": "Sortie longue 1h45",
       "option": false,
@@ -3223,6 +3518,9 @@
      "num": 8,
      "mois": "mars",
      "objectif": false,
+     "consignes": [
+      "Mobilité et gainage léger uniquement, pas de charges."
+     ],
      "fiche": {
       "titre": "Renforcement",
       "option": false,
@@ -3245,6 +3543,9 @@
      "num": 9,
      "mois": "mars",
      "objectif": false,
+     "consignes": [
+      "30 min EF + 4 x 2 min à allure objectif (5 min 50 à 6 min 10 s/km sur le plat), récup 1 min."
+     ],
      "fiche": {
       "titre": "Rappel allure 4 x 2 min",
       "option": false,
@@ -3282,6 +3583,10 @@
      "num": 10,
      "mois": "mars",
      "objectif": false,
+     "consignes": [
+      "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+      "Marche possible."
+     ],
      "fiche": {
       "titre": "Récupération",
       "option": false,
@@ -3316,6 +3621,11 @@
      "num": 11,
      "mois": "mars",
      "objectif": false,
+     "consignes": [
+      "Séance spécifique encadrée par le coach.",
+      "Prévenir le coach : semaine de course, séance allégée (30 à 40 min, très facile).",
+      "Sauter si fatigue."
+     ],
      "fiche": {
       "titre": "Entraînement XrunMove",
       "option": false,
@@ -3346,6 +3656,9 @@
      "num": 12,
      "mois": "mars",
      "objectif": false,
+     "consignes": [
+      "Repos complet : on ne fait rien."
+     ],
      "fiche": {
       "titre": "Repos",
       "option": false,
@@ -3368,6 +3681,10 @@
      "num": 13,
      "mois": "mars",
      "objectif": false,
+     "consignes": [
+      "20 min très facile + 3 accélérations.",
+      "Préparer le sac et les ravitos."
+     ],
      "fiche": {
       "titre": "Déblocage 20 min",
       "option": false,
@@ -3407,6 +3724,11 @@
      "num": 14,
      "mois": "mars",
      "objectif": true,
+     "consignes": [
+      "Objectif 4 h 00.",
+      "Partir prudemment (6 à 7 min/km moyens sur la 1re moitié selon le relief, première heure en retenue), marcher les côtes raides, manger toutes les 40 à 45 min, boire régulièrement.",
+      "Viser l'aller (17,5 km) en ≈ 1h58."
+     ],
      "fiche": {
       "titre": "Olne-Theux-Olne 35 km",
       "option": false,

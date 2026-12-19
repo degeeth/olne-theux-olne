@@ -82,6 +82,11 @@ DP_COURSE = {"Trail de Noël": "370 m", "Olne-Theux-Olne": "≈ 1 200 m"}
 ETAPES = ["Échauffement", "Corps de séance", "Retour au calme"]
 
 
+def decouper(txt):
+    """Une phrase par point de consigne."""
+    return [x.strip() for x in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý0-9«(])", txt) if x.strip()]
+
+
 def fiche(d, t, ti, de):
     """Infos clés d'une séance pour la fenêtre de détail : titre, option, tuiles, étapes, texte."""
     opt = "(option)" in ti or de.startswith("Facultatif")
@@ -126,7 +131,7 @@ def fiche(d, t, ti, de):
             st.append({"nom": nom, "texte": x[0].upper() + x[1:], "corps": nom == ETAPES[1]})
         txt = ""
     # consignes : une phrase par point, sans celles qui répètent une tuile (« En EF. » quand l'intensité est affichée)
-    phrases = [x.strip() for x in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý0-9«(])", txt) if x.strip()]
+    phrases = decouper(txt)
     if inten:
         phrases = [x for x in phrases if x not in ("En EF.", "En endurance fondamentale.")]
     phrases = [x for x in phrases if not re.fullmatch(r"Objectif \d+ h \d+\.", x)]
@@ -143,7 +148,7 @@ def donnees():
             seances.append({"date": d.isoformat(), "type": t, "titre": ti, "detail": de,
                             "titre_cal": ti.replace("Entraînement XrunMove", "XrunMove"),
                             "jour": P.flong(d), "jour_court": P.JC[d.weekday()], "num": d.day, "mois": P.MOIS[d.month - 1],
-                            "objectif": d == P.RACE, "fiche": fiche(d, t, ti, de)})
+                            "objectif": d == P.RACE, "consignes": decouper(de), "fiche": fiche(d, t, ti, de)})
             if t == "course" and d < P.RACE:
                 courses.append({"date": d.isoformat(), "titre": ti})
         semaines.append({"n": wi + 1, "phase": w[0], "titre": w[1], "focus": w[4], "lundi": mon.isoformat(),
