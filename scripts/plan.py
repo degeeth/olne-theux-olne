@@ -171,9 +171,9 @@ for _w in WEEKS:
 
 HYPOTHESES = [
     "Volume actuel supposé : 3 à 4 sorties par semaine, environ 25 à 35 km. À ajuster dès que tu me donnes ton volume réel.",
-    "Référence du Trail de Noël (19/12) : 13,9 km en 1 h 23, soit 5 min 58 s/km (5 min 19 s/km en allure ajustée à la pente), FC moyenne ≈ 169. Les allures et les FC des intensités en découlent : ce sont des repères, à confirmer à Sitrun.",
+    "Référence du Trail de Noël (19/12) : 13,9 km et 370 m D+ en 1 h 23, soit 5 min 58 s/km (5 min 19 s/km en allure ajustée à la pente), FC moyenne ≈ 169. Les allures et les FC des intensités en découlent : ce sont des repères, à confirmer à Sitrun.",
     "Profil de la course : 35 km pour environ 1200 m de D+ (aller 17,5 km, retour 18,1 km), selon gotrail.run.",
-    "Objectif 4 h 00 : environ 6 min 50 s/km en moyenne, D+ compris. Le Trail de Noël donne une projection entre 3 h 50 et 4 h 15 selon le D+ réel : l'objectif est réaliste. La course de Sitrun (31/01) servira à le confirmer.",
+    "Objectif 4 h 00 : environ 6 min 50 s/km en moyenne, D+ compris. Le Trail de Noël (370 m D+) donne une projection de 3 h 55 à 4 h 10 : l'objectif est réaliste. La course de Sitrun (31/01) servira à le confirmer.",
     "Les entraînements XrunMove du jeudi sont des séances spécifiques encadrées par un coach : le plan les compte comme la deuxième séance de qualité de la semaine, après celle du mardi.",
     "Repos = on ne fait rien. Récupération (souvent le mercredi et le lendemain de course) = séance légère de mobilité et d'étirements, à adapter selon les sensations. Les séances marquées (option) peuvent sauter sans problème si la fatigue ou l'agenda l'imposent.",
 ]
