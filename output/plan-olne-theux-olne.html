@@ -186,8 +186,8 @@ dialog#seance::backdrop{background:rgba(15,23,42,.5)}
 .row.today .when::after{content:attr(data-auj);display:block;width:max-content;margin-top:4px;font-size:12px;font-weight:600;color:var(--on-primary);background:var(--primary);border-radius:var(--radius);padding:1px 8px}
 /* logo d'un type de séance (XrunMove) : pastille blanche, lisible sur fond clair ou sombre */
 .logo{display:block;height:24px;width:auto;background:var(--surface);border-radius:var(--radius);padding:3px 6px;box-sizing:content-box}
-.cell .logo{margin-left:auto;height:16px;padding:0;background:none;border-radius:0}.row .logo{position:absolute;top:8px;right:16px}.row.xrun .what{padding-right:96px}
-.jc .logo{position:absolute;top:12px;right:12px}.hitem{position:relative}.hitem .logo{position:absolute;top:12px;right:12px}.hitem.xrun h3{padding-right:84px}
+.cell .logo{margin-left:auto;height:16px;padding:0;background:none;border-radius:0}.row .logo{position:absolute;top:50%;right:16px;transform:translateY(-50%)}.row.xrun .what{padding-right:96px}
+.jc .logo{position:absolute;top:12px;right:12px}.hitem{position:relative}.hitem .logo{position:absolute;top:21px;right:12px}.hitem.xrun h3{padding-right:84px}
 #seance .lg{flex:none;align-self:center;height:28px}
 /* aide */
 .help{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
@@ -231,7 +231,7 @@ dialog#seance::backdrop{background:rgba(15,23,42,.5)}
  .row{grid-template-columns:1fr;gap:6px;padding:10px 16px}.row.head{display:none}
  .row .when{font-weight:600;color:var(--ink)}
  .row.long .what{padding-right:0}.idb{top:8px;right:12px}
- .row .logo{top:10px;right:12px}.row.xrun .what{padding-right:0}
+ .row .logo{right:12px}
  .jc .idb{position:static;margin-top:10px}
  .hero{padding:16px}.hero b{font-size:30px}.hero .acts{margin-left:0;width:100%}.hero .btn.prt{display:none}.hero .btn.pdf{flex:1;justify-content:center}
  .help{grid-template-columns:1fr}
@@ -244,7 +244,7 @@ dialog#seance::backdrop{background:rgba(15,23,42,.5)}
  .layout{display:block}.wrap{padding:16px 0 0}
  .side,.tabs,.opt,.legend-screen,.hrow,.idb,dialog,.jour{display:none}
  /* logo XrunMove imprimé, en plus petit */
- .cell .logo{height:12px}.row .logo{top:4px;right:12px;height:18px}.row.xrun .what{padding-right:72px}.hitem .logo{top:6px;right:10px;height:18px}.hitem.xrun h3{padding-right:64px}
+ .cell .logo{height:12px}.row .logo{right:12px;height:18px}.row.xrun .what{padding-right:72px}.hitem .logo{top:8px;right:10px;height:18px}.hitem.xrun h3{padding-right:64px}
 .cell.today{outline:0}.cell.today .top{color:inherit;font-weight:inherit}.row.today{background:none;box-shadow:none}.row.today .when::after{content:none}.cell .ib{display:none}
  .card,.kpi,.wkc{box-shadow:none;border:1px solid var(--border)}
  #view-cal,#view-tl{display:block!important}
