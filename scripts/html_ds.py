@@ -57,6 +57,18 @@ def fiche(d, t, ti, de):
     if inten: kv.append(("gauge", "Intensité", inten))
     a = P.A_SEUIL if "au seuil" in txt else P.A_OBJ if "à allure objectif" in txt and t == "qual" else P.A_EF if t in ("ef", "long") else None
     if a: kv.append(("timer", "Allure (plat)", _court(a)[0]))
+    if t in ("ef", "long"):
+        # distance et D+ déjà dans les tuiles : ne pas les répéter dans le texte
+        txt = re.sub(r"^(≈ )?\d+ km, (\d+ à )?\d+ m D\+\.\s*", "", txt)
+        txt = re.sub(r"^(≈ )?\d+ km(, (\d+ à )?\d+ m D\+)?(, | (?=en ))", "", txt)
+        txt = re.sub(r" \((≈ )?\d+ km, (\d+ à )?\d+ m D\+\)", "", txt)
+        # durée en tête déjà dans les tuiles : « 45 min EF vallonné. » -> « En endurance fondamentale sur terrain vallonné. »
+        if any(k[0] == "clock" for k in kv):
+            txt = re.sub(r"^\d+h\d* |^\d+ min ", "", txt)
+            txt = re.sub(r"^EF vallonné", "EF sur terrain vallonné", txt)
+            txt = re.sub(r"^EF\b", "En endurance fondamentale", txt)
+        txt = re.sub(r"^dont ", "inclure ", txt)
+        txt = txt[:1].upper() + txt[1:]
     st = []
     if t == "qual" and " + " in txt:
         parts = [x.strip().rstrip(".") for x in txt.split(" + ")]
