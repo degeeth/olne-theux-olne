@@ -17,7 +17,7 @@ Ce dossier contient le plan d'entraînement de Thomas pour le trail Olne-Theux-O
   - Tour des Clochers, 18 km, dimanche 24/01/2027 : **pas un objectif**. À courir comme une sortie longue encadrée. La semaine d'avant est une semaine normale (pas d'allègement).
   - Trail Sitrun, 17 km, dimanche 31/01/2027 : **objectif intermédiaire**, à fond. Allègement avant, récupération après.
 - **Période du plan** : du lundi 14/12/2026 au dimanche 14/03/2027, 13 semaines.
-- **Référence du Trail de Noël** (19/12/2026) : 13,9 km et 370 m D+ (Strava) en 1 h 23, 5:58/km (5:19/km en allure ajustée à la pente), FC moyenne ≈ 169. Les allures et FC repères sont dans les constantes `A_EF`, `A_OBJ` et `A_SEUIL` de `plan.py` (utilisées dans les intensités, l'aide et les séances seuil et allure objectif). Les recalculer après Sitrun.
+- **Référence du Trail de Noël** (19/12/2026) : 13,9 km et 370 m D+ (Strava) en 1 h 23, 5:58/km (5:19/km en allure ajustée à la pente), FC moyenne ≈ 169. Les allures repères sont dans les constantes `A_EF`, `A_OBJ` et `A_SEUIL` de `plan.py` (utilisées dans les intensités, l'aide et les séances seuil et allure objectif). Les FC repères (`FC_EF`, `FC_OBJ`, `FC_SEUIL`) n'apparaissent que dans le tableau des intensités : pas de FC dans le texte des séances ni dans la fenêtre de détail (demande de Thomas). Les recalculer après Sitrun.
 - **Volume hebdo actuel** : inconnu. La version actuelle suppose 3 à 4 sorties par semaine, environ 25 à 35 km. À ajuster si Thomas donne son volume réel.
 
 ## Contraintes de la semaine type

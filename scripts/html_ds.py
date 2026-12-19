@@ -26,8 +26,8 @@ def _h(x):
     return re.sub(r"(\d)h(\d*)", lambda m: m.group(1) + " h" + (" " + m.group(2) if m.group(2) else ""), x)
 
 def _court(a):
-    """5 min 05 à 5 min 20 s/km sur le plat, FC ... -> (5:05 à 5:20/km, ...)"""
-    al, fc = a.split(", FC ")
+    """5 min 05 à 5 min 20 s/km sur le plat -> (5:05 à 5:20/km, None)"""
+    al, fc = a, None
     al = re.sub(r"(\d+) min (\d+)", r"\1:\2", al.replace(" s/km", "/km").replace(" sur le plat", ""))
     return al, fc
 

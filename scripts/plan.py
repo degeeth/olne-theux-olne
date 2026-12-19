@@ -20,16 +20,18 @@ TYPES = {
 
 # Allures et FC de référence, tirées du Trail de Noël d'Hombourg (19/12/2026) : 13,9 km en 1 h 23,
 # 5 min 58 s/km (5 min 19 s/km en allure ajustée à la pente), FC moyenne ≈ 169. Voir data/gpx/.
-A_EF = "6 min 40 à 7 min 10 s/km sur le plat, FC sous 150 environ"
-A_OBJ = "5 min 50 à 6 min 10 s/km sur le plat, FC ≈ 150 à 160"
-A_SEUIL = "5 min 05 à 5 min 20 s/km sur le plat, FC ≈ 165 à 172"
+# Les FC ne figurent que dans le tableau des intensités (ZONES), pas dans le texte des séances.
+A_EF = "6 min 40 à 7 min 10 s/km sur le plat"
+A_OBJ = "5 min 50 à 6 min 10 s/km sur le plat"
+A_SEUIL = "5 min 05 à 5 min 20 s/km sur le plat"
+FC_EF, FC_OBJ, FC_SEUIL = "FC sous 150 environ", "FC ≈ 150 à 160", "FC ≈ 165 à 172"
 
 R = ("repos", "Repos", "Repos complet : on ne fait rien.")
 RC = ("recup", "Récupération", "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible.")
 # Aide : explication de chaque type de séance (type, quand, explication)
 AIDE = [
     ("renfo", "Lundi (à la maison pendant les vacances scolaires)", "Gainage, squats, fentes, montées sur banc, mollets et proprioception, 45 à 60 min. Rend les jambes plus solides, surtout en descente, et protège des blessures. Pendant les vacances scolaires, pas de cours : la séance se fait à la maison."),
-    ("ef", "Jeudi jusqu'au 14/01, samedi en option", "Footing en endurance fondamentale (3 à 4/10, " + A_EF + ") : tu dois pouvoir tenir une conversation complète. C'est la base du volume, ne cherche pas la vitesse. En côte, l'allure chute : fie-toi à l'effort et à la FC."),
+    ("ef", "Jeudi jusqu'au 14/01, samedi en option", "Footing en endurance fondamentale (3 à 4/10, " + A_EF + ") : tu dois pouvoir tenir une conversation complète. C'est la base du volume, ne cherche pas la vitesse. En côte, l'allure chute : fie-toi à l'effort."),
     ("qual", "Mardi", "Côtes, seuil ou allure objectif. Toujours 20 min d'échauffement en endurance avant les blocs d'effort et 10 min de retour au calme après. Respecte l'intensité indiquée : la régularité compte plus que la vitesse."),
     ("xrun", "Jeudi, à partir du 14/01", "Séance encadrée par le coach XrunMove, qui en fixe le contenu. Elle compte comme la deuxième séance de qualité de la semaine."),
     ("long", "Dimanche", "Sortie longue en endurance sur terrain vallonné. Elle habitue le corps à la durée et au D+, et sert à tester ton ravitaillement et ton équipement de course. Clique sur une sortie longue du calendrier pour des idées de parcours balisés."),
@@ -54,7 +56,7 @@ WEEKS = [
    ("ef", "Footing 7 km", "7 km en endurance fondamentale (3 à 4/10), terrain plat ou peu vallonné. Rester vraiment facile : la course est samedi."),
    ("recup", "Récupération", "15 à 20 min de mobilité et d'étirements doux, ou marche. Pas de course à pied : garder de la fraîcheur pour samedi."),
    R,
-   ("course", "Trail de Noël d'Hombourg 14 km", "Course test. 3 premiers km prudents puis effort soutenu mais contrôlé (6 à 7/10). Noter le temps, le D+ et les sensations : c'est la référence de départ. Résultat : 13,9 km en 1 h 23 (5 min 58 s/km), FC moyenne ≈ 169."),
+   ("course", "Trail de Noël d'Hombourg 14 km", "Course test. 3 premiers km prudents puis effort soutenu mais contrôlé (6 à 7/10). Noter le temps, le D+ et les sensations : c'est la référence de départ. Résultat : 13,9 km en 1 h 23 (5 min 58 s/km)."),
    ("recup", "Récupération", "30 min de marche ou vélo très facile, puis mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.")]),
  ("Fondations", "Récupération puis reprise", "≈ 32 km", "≈ 500 m",
   "Récupérer de la course, puis relancer l'endurance malgré les fêtes.",
@@ -100,7 +102,7 @@ WEEKS = [
    ("xrun", "Entraînement XrunMove", "Séance spécifique encadrée par le coach. Prévenir le coach : Sitrun dans 10 jours."),
    R,
    ("ef", "Footing 40 min (option)", "Facultatif : 40 min EF, ou repos."),
-   ("course", "Tour des Clochers 18 km", "Pas un objectif : à courir comme une sortie longue encadrée, en endurance (4 à 5/10, FC sous 155 environ), sans regarder le classement. L'occasion de tester le matériel et le ravitaillement en conditions de course. Garder de la fraîcheur pour Sitrun dans 7 jours.")]),
+   ("course", "Tour des Clochers 18 km", "Pas un objectif : à courir comme une sortie longue encadrée, en endurance (4 à 5/10), sans regarder le classement. L'occasion de tester le matériel et le ravitaillement en conditions de course. Garder de la fraîcheur pour Sitrun dans 7 jours.")]),
  ("Courses tests", "Récup + Trail Sitrun (objectif intermédiaire)", "≈ 30 km", "≈ 500 m",
   "Récupérer du Tour des Clochers et arriver frais à Sitrun, l'objectif intermédiaire du plan.",
   [renfo("Mobilité et gainage uniquement (récupération)."),
@@ -109,7 +111,7 @@ WEEKS = [
    ("xrun", "Entraînement XrunMove", "Séance spécifique encadrée par le coach. Prévenir le coach : Sitrun dimanche, garder de la fraîcheur."),
    R,
    R,
-   ("course", "Trail Sitrun 17 km", "Objectif intermédiaire : course à fond. Partir sur un rythme soutenu mais tenable (FC sous 170 sur les 3 premiers km : au Trail de Noël, elle était déjà à 170 à 176 dès le départ), accélérer sur le dernier tiers. Le chrono donne un bon repère de forme à six semaines du 14/03.")]),
+   ("course", "Trail Sitrun 17 km", "Objectif intermédiaire : course à fond. Partir sur un rythme soutenu mais tenable (3 premiers km sans se mettre dans le rouge : au Trail de Noël, le départ était trop rapide), accélérer sur le dernier tiers. Le chrono donne un bon repère de forme à six semaines du 14/03.")]),
  ("Spécifique 2", "Récupération active", "≈ 35 km", "≈ 600 m",
   "Absorber les deux courses avant le gros bloc.",
   [renfo("Reprise progressive des charges."),
@@ -136,7 +138,7 @@ WEEKS = [
    ("xrun", "Entraînement XrunMove", "Séance spécifique encadrée par le coach."),
    R,
    ("ef", "Footing 50 min", "50 min EF vallonné."),
-   ("long", "Sortie longue 3h", "≈ 28 km, 1000 à 1100 m D+, idéalement sur une partie du parcours. Équipement et nutrition de course. Derniers 45 min à allure objectif (FC ≈ 150 à 160).")]),
+   ("long", "Sortie longue 3h", "≈ 28 km, 1000 à 1100 m D+, idéalement sur une partie du parcours. Équipement et nutrition de course. Derniers 45 min à allure objectif.")]),
  ("Pic", "Semaine pic 2 (enchaînement)", "≈ 55 km", "≈ 1300 m",
   "Week-end enchaîné samedi + dimanche pour la fatigue spécifique.",
   [renfo_maison("Gainage, squats, fentes, montées sur une marche, mollets, équilibre sur un pied (40 à 45 min). Rester modéré : côtes le lendemain."),
@@ -145,11 +147,11 @@ WEEKS = [
    ("xrun", "Entraînement XrunMove", "Séance spécifique encadrée par le coach. Congé de détente : si le groupe ne s'entraîne pas, la faire seule : 1h en endurance sur terrain vallonné + 6 lignes droites de 20 s (rester facile, côtes mardi et sortie longue dimanche)."),
    R,
    ("ef", "Trail 1h15", "1h15 EF en terrain vallonné (≈ 12 km, 300 m D+)."),
-   ("long", "Sortie longue 2h30 allure course", "≈ 24 km, 800 m D+, dont 1h30 à allure objectif sur jambes fatiguées (FC ≈ 150 à 160).")]),
+   ("long", "Sortie longue 2h30 allure course", "≈ 24 km, 800 m D+, dont 1h30 à allure objectif sur jambes fatiguées.")]),
  ("Affûtage", "Affûtage 1", "≈ 40 km", "≈ 700 m",
   "Baisser le volume d'environ 30 %, garder l'intensité.",
   [renfo_maison("Séance allégée pour l'affûtage : gainage, mollets, proprioception (20 à 30 min)."),
-   ("qual", "Allure course 3 x 8 min", "20 min EF + 3 x 8 min à allure objectif sur terrain vallonné (" + A_OBJ + " : en côte, garde l'effort et la FC plutôt que l'allure), récup 2 min + 10 min calme."),
+   ("qual", "Allure course 3 x 8 min", "20 min EF + 3 x 8 min à allure objectif sur terrain vallonné (" + A_OBJ + " : en côte, garde l'effort plutôt que l'allure), récup 2 min + 10 min calme."),
    R,
    ("xrun", "Entraînement XrunMove", "Séance spécifique encadrée par le coach. Prévenir le coach : début de l'affûtage. Congé de détente : si le groupe ne s'entraîne pas, la faire seule : 45 min en endurance + 5 lignes droites de 20 s."),
    R,
@@ -163,7 +165,7 @@ WEEKS = [
    ("xrun", "Entraînement XrunMove", "Séance spécifique encadrée par le coach. Prévenir le coach : semaine de course, séance allégée (30 à 40 min, très facile). Sauter si fatigue."),
    R,
    ("ef", "Déblocage 20 min", "20 min très facile + 3 accélérations. Préparer le sac et les ravitos."),
-   ("course", "Olne-Theux-Olne 35 km", "Objectif 4 h 00. Partir prudemment (6 à 7 min/km moyens sur la 1re moitié selon le relief, FC sous 160 la première heure), marcher les côtes raides, manger toutes les 40 à 45 min, boire régulièrement. Viser l'aller (17,5 km) en ≈ 1h58.")]),
+   ("course", "Olne-Theux-Olne 35 km", "Objectif 4 h 00. Partir prudemment (6 à 7 min/km moyens sur la 1re moitié selon le relief, première heure en retenue), marcher les côtes raides, manger toutes les 40 à 45 min, boire régulièrement. Viser l'aller (17,5 km) en ≈ 1h58.")]),
 ]
 
 for _w in WEEKS:
@@ -179,9 +181,9 @@ HYPOTHESES = [
 ]
 
 ZONES = [
-    ("EF (endurance fondamentale)", "3 à 4/10", "On peut tenir une conversation complète. " + A_EF + ". 70 à 80 % des sorties."),
-    ("Allure objectif course", "5 à 6/10", "Conversation hachée. ≈ 6 min 50 s/km moyens sur le 35 km, D+ compris (" + A_OBJ + ")."),
-    ("Seuil", "7/10", "Phrases courtes seulement. Tenable environ 1h en course. " + A_SEUIL + "."),
+    ("EF (endurance fondamentale)", "3 à 4/10", "On peut tenir une conversation complète. " + A_EF + ", " + FC_EF + ". 70 à 80 % des sorties."),
+    ("Allure objectif course", "5 à 6/10", "Conversation hachée. ≈ 6 min 50 s/km moyens sur le 35 km, D+ compris (" + A_OBJ + ", " + FC_OBJ + ")."),
+    ("Seuil", "7/10", "Phrases courtes seulement. Tenable environ 1h en course. " + A_SEUIL + ", " + FC_SEUIL + "."),
     ("Côtes", "8/10", "Effort fort et contrôlé, posture haute, bras actifs. Ne pas regarder l'allure, la FC monte au-dessus de 170 en fin de répétition."),
 ]
 
