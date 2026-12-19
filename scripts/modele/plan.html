@@ -146,8 +146,10 @@ dialog#seance::backdrop{background:rgba(15,23,42,.5)}
 #seance .kv .ic{grid-row:span 2;color:var(--primary-line)}
 #seance .kv span{font-size:12px;color:var(--muted);line-height:1.3}#seance .kv b{font-size:14px;color:var(--ink);line-height:1.3}
 #seance.course .kv .ic{color:var(--race)}
-#seance .dd{margin:16px;font-size:14px}
-#seance ol.st{list-style:none;margin:16px;padding:0;display:grid;gap:0}
+#seance ol.st{list-style:none;margin:0 16px 16px;padding:0;display:grid;gap:0}
+#seance ul.cs{list-style:none;margin:0 16px 16px;padding:0;display:grid;gap:6px}
+#seance ul.cs li{position:relative;padding-left:18px;font-size:14px}
+#seance ul.cs li::before{content:"";position:absolute;left:4px;top:8px;width:6px;height:6px;border-radius:9999px;background:var(--primary)}
 #seance ol.st li{position:relative;padding:0 0 12px 24px;font-size:14px}
 #seance ol.st li::before{content:"";position:absolute;left:4px;top:6px;width:8px;height:8px;border-radius:9999px;background:var(--primary)}
 #seance ol.st li:not(:last-child)::after{content:"";position:absolute;left:7px;top:18px;bottom:0;width:2px;background:var(--border)}
@@ -339,7 +341,9 @@ o.push("<aside class='cheer'><b>"+esc(T.encouragement.titre)+"</b><p>"+esc(T.enc
 var C=T.chasse;
 o.push("<dialog id='seance' aria-labelledby='id-t'><div class='dh'><span class='hi' id='id-i'></span><div><span class='dj'><span id='id-j'></span><span class='bd rel' id='id-r'></span><span class='bd opt' id='id-o'>"+esc(T.option)+"</span></span><h3 id='id-t'></h3></div><span id='id-lg'></span>"
  +"<button class='dx' onclick='document.getElementById(\"seance\").close()' aria-label='"+esc(T.fermer)+"'>"+ic('x',18)+"</button></div><div class='db'>"
- +"<div class='kv' id='id-k'></div><ol class='st' id='id-st'></ol><p class='dd' id='id-d'></p>"
+ +"<div class='kv' id='id-k'></div>"
+ +"<div id='id-sw'><p class='dl'>"+ic('list-ordered',14)+esc(T.deroule)+"</p><ol class='st' id='id-st'></ol></div>"
+ +"<div id='id-cs'><p class='dl'>"+ic('clipboard-list',14)+esc(T.consignes)+"</p><ul class='cs' id='id-d'></ul></div>"
  +"<div class='ds' id='id-s'><p class='dl'>"+ic('lightbulb',14)+esc(T.idees_titre)+"</p><ul id='id-l'></ul>"
  +"<p class='dc' id='id-c'>"+esc(C.avant)+"<a href='"+esc(C.url)+"' target='_blank' rel='noopener'>"+esc(C.lien)+"</a>"+esc(C.apres)+"</p></div></div>"
  +"<div class='df'><button id='id-p' type='button'>"+ic('chevron-left',16)+"<span></span></button><button id='id-n' type='button'><span></span>"+ic('chevron-right',16)+"</button></div></dialog>");
@@ -358,8 +362,8 @@ function seance(k){var s=S[k];if(!s)return;var f=s.fiche,Dg=document.getElementB
  var r=document.getElementById('id-r'),y=iso(new Date(T0.getTime()-864e5));r.textContent=k===TODAY?T.aujourdhui:k===TOMOR?T.demain:k===y?T.hier:'';r.style.display=r.textContent?'':'none';
  document.getElementById('id-lg').innerHTML=logo(s.type,'lg');document.getElementById('id-o').style.display=f.option?'':'none';document.getElementById('id-t').textContent=f.titre;
  var K=document.getElementById('id-k');K.innerHTML='';f.tuiles.forEach(function(v){var c=el('div');c.innerHTML=ic(v.icone,18);c.appendChild(el('span',null,v.libelle));c.appendChild(el('b',null,v.valeur));K.appendChild(c);});K.style.display=f.tuiles.length?'':'none';
- var O=document.getElementById('id-st');O.innerHTML='';f.etapes.forEach(function(v){var li=el('li',v.corps?'main':null);li.appendChild(el('b',null,v.nom));li.appendChild(document.createTextNode(v.texte));O.appendChild(li);});O.style.display=f.etapes.length?'':'none';
- var P=document.getElementById('id-d');P.textContent=f.texte;P.style.display=f.texte?'':'none';
+ var O=document.getElementById('id-st');O.innerHTML='';f.etapes.forEach(function(v){var li=el('li',v.corps?'main':null);li.appendChild(el('b',null,v.nom));li.appendChild(document.createTextNode(v.texte));O.appendChild(li);});document.getElementById('id-sw').style.display=f.etapes.length?'':'none';
+ var P=document.getElementById('id-d');P.innerHTML='';f.consignes.forEach(function(c){P.appendChild(el('li',null,c));});document.getElementById('id-cs').style.display=f.consignes.length?'':'none';
  var i=DK.indexOf(k);[['id-p',DK[i-1]],['id-n',DK[i+1]]].forEach(function(b){var B=document.getElementById(b[0]);B.hidden=!b[1];B.dataset.k=b[1]||'';B.querySelector('span').textContent=b[1]?court(b[1]):'';B.setAttribute('aria-label',b[1]?fmt(T.seance_du,{j:S[b[1]].jour}):'');});
  var Sx=document.getElementById('id-s'),L=document.getElementById('id-l');L.innerHTML='';Sx.style.display=x?'block':'none';
  if(x){x.parcours.forEach(function(p){var li=el('li'),a=el('a');a.href=p.lien;a.target='_blank';a.rel='noopener';

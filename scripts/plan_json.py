@@ -55,7 +55,7 @@ TEXTES = {
     "calnote": "Repos : on ne fait rien. Récupération : séance légère de mobilité et d'étirements. Le détail de chaque séance est dans la timeline.",
     "idees": "Idées de parcours", "idees_pour": "Idées de parcours pour le {j}", "detail_du": "Détail de la séance du {j}",
     "seance_du": "Séance du {j}", "idees_titre": "Idées de parcours Extratrail, balisés en permanence :",
-    "option": "Option", "fermer": "Fermer", "navigation": "Navigation",
+    "option": "Option", "fermer": "Fermer", "navigation": "Navigation", "consignes": "Consignes", "deroule": "Déroulé",
     "options": {"titre": "Séances en option", "texte": "Les séances marquées « (option) » peuvent sauter selon la fatigue ou l'agenda. Dans le doute, mieux vaut un repos de plus qu'une séance de trop."},
     "hypotheses": "Hypothèses de cette première version",
     "zones": {"titre": "Intensités (effort sur 10)", "colonnes": ["Zone", "Effort", "Repère"]},
@@ -125,8 +125,13 @@ def fiche(d, t, ti, de):
             nom = ETAPES[min(i, 2)] if len(parts) == 3 or i < 2 else ETAPES[1]
             st.append({"nom": nom, "texte": x[0].upper() + x[1:], "corps": nom == ETAPES[1]})
         txt = ""
+    # consignes : une phrase par point, sans celles qui répètent une tuile (« En EF. » quand l'intensité est affichée)
+    phrases = [x.strip() for x in re.split(r"(?<=[.!?])\s+(?=[A-ZÀ-Ý0-9«(])", txt) if x.strip()]
+    if inten:
+        phrases = [x for x in phrases if x not in ("En EF.", "En endurance fondamentale.")]
+    phrases = [x for x in phrases if not re.fullmatch(r"Objectif \d+ h \d+\.", x)]
     return {"titre": titre, "option": opt, "type_lib": LABEL[t] if not titre.startswith(LABEL[t].split()[0]) else "",
-            "tuiles": [{"icone": ic, "libelle": l, "valeur": v} for ic, l, v in kv], "etapes": st, "texte": txt}
+            "tuiles": [{"icone": ic, "libelle": l, "valeur": v} for ic, l, v in kv], "etapes": st, "consignes": phrases}
 
 
 # ------------------------------------------------------------------ données

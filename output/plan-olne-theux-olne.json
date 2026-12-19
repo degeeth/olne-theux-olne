@@ -51,6 +51,8 @@
   "option": "Option",
   "fermer": "Fermer",
   "navigation": "Navigation",
+  "consignes": "Consignes",
+  "deroule": "Déroulé",
   "options": {
    "titre": "Séances en option",
    "texte": "Les séances marquées « (option) » peuvent sauter selon la fatigue ou l'agenda. Dans le doute, mieux vaut un repos de plus qu'une séance de trop."
@@ -278,7 +280,9 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Séance légère : gainage et mobilité, pas de charges lourdes avant la course."
+      "consignes": [
+       "Séance légère : gainage et mobilité, pas de charges lourdes avant la course."
+      ]
      }
     },
     {
@@ -314,7 +318,9 @@
        }
       ],
       "etapes": [],
-      "texte": "En endurance fondamentale (aisance respiratoire) + 6 lignes droites de 20 s."
+      "consignes": [
+       "En endurance fondamentale (aisance respiratoire) + 6 lignes droites de 20 s."
+      ]
      }
     },
     {
@@ -350,7 +356,10 @@
        }
       ],
       "etapes": [],
-      "texte": "En endurance fondamentale (3 à 4/10), terrain plat ou peu vallonné. Rester vraiment facile : la course est samedi."
+      "consignes": [
+       "En endurance fondamentale (3 à 4/10), terrain plat ou peu vallonné.",
+       "Rester vraiment facile : la course est samedi."
+      ]
      }
     },
     {
@@ -381,7 +390,10 @@
        }
       ],
       "etapes": [],
-      "texte": "15 à 20 min de mobilité et d'étirements doux, ou marche. Pas de course à pied : garder de la fraîcheur pour samedi."
+      "consignes": [
+       "15 à 20 min de mobilité et d'étirements doux, ou marche.",
+       "Pas de course à pied : garder de la fraîcheur pour samedi."
+      ]
      }
     },
     {
@@ -401,7 +413,9 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Repos complet : on ne fait rien."
+      "consignes": [
+       "Repos complet : on ne fait rien."
+      ]
      }
     },
     {
@@ -442,7 +456,12 @@
        }
       ],
       "etapes": [],
-      "texte": "Course test. 3 premiers km prudents puis effort soutenu mais contrôlé (6 à 7/10). Noter le temps, le D+ et les sensations : c'est la référence de départ. Résultat : 13,9 km en 1 h 23 (5 min 58 s/km)."
+      "consignes": [
+       "Course test.",
+       "3 premiers km prudents puis effort soutenu mais contrôlé (6 à 7/10).",
+       "Noter le temps, le D+ et les sensations : c'est la référence de départ.",
+       "Résultat : 13,9 km en 1 h 23 (5 min 58 s/km)."
+      ]
      }
     },
     {
@@ -473,7 +492,9 @@
        }
       ],
       "etapes": [],
-      "texte": "30 min de marche ou vélo très facile, puis mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage."
+      "consignes": [
+       "30 min de marche ou vélo très facile, puis mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage."
+      ]
      }
     }
    ]
@@ -510,7 +531,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Vacances scolaires, pas de cours : séance à la maison. Séance légère, deux jours après la course : mobilité, gainage, mollets (20 à 30 min)."
+      "consignes": [
+       "Vacances scolaires, pas de cours : séance à la maison.",
+       "Séance légère, deux jours après la course : mobilité, gainage, mollets (20 à 30 min)."
+      ]
      }
     },
     {
@@ -546,7 +570,9 @@
        }
       ],
       "etapes": [],
-      "texte": "Très facile, juste pour faire tourner les jambes."
+      "consignes": [
+       "Très facile, juste pour faire tourner les jambes."
+      ]
      }
     },
     {
@@ -577,7 +603,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+      "consignes": [
+       "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+       "Marche possible."
+      ]
      }
     },
     {
@@ -597,7 +626,9 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Réveillon de Noël : rien de prévu."
+      "consignes": [
+       "Réveillon de Noël : rien de prévu."
+      ]
      }
     },
     {
@@ -633,7 +664,10 @@
        }
       ],
       "etapes": [],
-      "texte": "En EF sur parcours vallonné, marcher les côtes raides. Idéalement le matin ou en début d'après-midi, avant le repas."
+      "consignes": [
+       "En EF sur parcours vallonné, marcher les côtes raides.",
+       "Idéalement le matin ou en début d'après-midi, avant le repas."
+      ]
      }
     },
     {
@@ -653,7 +687,10 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Repos complet : on ne fait rien. Garder les jambes fraîches pour la sortie longue de dimanche."
+      "consignes": [
+       "Repos complet : on ne fait rien.",
+       "Garder les jambes fraîches pour la sortie longue de dimanche."
+      ]
      }
     },
     {
@@ -699,7 +736,9 @@
        }
       ],
       "etapes": [],
-      "texte": "En EF. Boire toutes les 15 à 20 min."
+      "consignes": [
+       "Boire toutes les 15 à 20 min."
+      ]
      }
     }
    ]
@@ -736,7 +775,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Vacances scolaires, pas de cours : séance à la maison. Gainage, squats, fentes, montées sur une marche, mollets, équilibre sur un pied (40 à 45 min)."
+      "consignes": [
+       "Vacances scolaires, pas de cours : séance à la maison.",
+       "Gainage, squats, fentes, montées sur une marche, mollets, équilibre sur un pied (40 à 45 min)."
+      ]
      }
     },
     {
@@ -778,7 +820,7 @@
         "corps": false
        }
       ],
-      "texte": ""
+      "consignes": []
      }
     },
     {
@@ -809,7 +851,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+      "consignes": [
+       "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+       "Marche possible."
+      ]
      }
     },
     {
@@ -829,7 +874,9 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Réveillon du Nouvel An : rien de prévu."
+      "consignes": [
+       "Réveillon du Nouvel An : rien de prévu."
+      ]
      }
     },
     {
@@ -865,7 +912,10 @@
        }
       ],
       "etapes": [],
-      "texte": "En endurance fondamentale sur terrain vallonné, plutôt l'après-midi. Si la nuit a été courte, réduire à 40 min très facile : l'objectif est de bouger, pas de forcer."
+      "consignes": [
+       "En endurance fondamentale sur terrain vallonné, plutôt l'après-midi.",
+       "Si la nuit a été courte, réduire à 40 min très facile : l'objectif est de bouger, pas de forcer."
+      ]
      }
     },
     {
@@ -885,7 +935,10 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Repos complet : on ne fait rien. Garder les jambes fraîches pour la sortie longue de dimanche."
+      "consignes": [
+       "Repos complet : on ne fait rien.",
+       "Garder les jambes fraîches pour la sortie longue de dimanche."
+      ]
      }
     },
     {
@@ -931,7 +984,9 @@
        }
       ],
       "etapes": [],
-      "texte": "Travailler les descentes en relâchement."
+      "consignes": [
+       "Travailler les descentes en relâchement."
+      ]
      }
     }
    ]
@@ -968,7 +1023,9 @@
        }
       ],
       "etapes": [],
-      "texte": "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min)."
+      "consignes": [
+       "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min)."
+      ]
      }
     },
     {
@@ -1015,7 +1072,7 @@
         "corps": false
        }
       ],
-      "texte": ""
+      "consignes": []
      }
     },
     {
@@ -1046,7 +1103,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+      "consignes": [
+       "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+       "Marche possible."
+      ]
      }
     },
     {
@@ -1082,7 +1142,9 @@
        }
       ],
       "etapes": [],
-      "texte": "En endurance fondamentale + 5 lignes droites."
+      "consignes": [
+       "En endurance fondamentale + 5 lignes droites."
+      ]
      }
     },
     {
@@ -1102,7 +1164,9 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Repos complet : on ne fait rien."
+      "consignes": [
+       "Repos complet : on ne fait rien."
+      ]
      }
     },
     {
@@ -1138,7 +1202,7 @@
        }
       ],
       "etapes": [],
-      "texte": "En endurance fondamentale."
+      "consignes": []
      }
     },
     {
@@ -1184,7 +1248,9 @@
        }
       ],
       "etapes": [],
-      "texte": "Premier test de ravitaillement (gel ou barre toutes les 45 min)."
+      "consignes": [
+       "Premier test de ravitaillement (gel ou barre toutes les 45 min)."
+      ]
      }
     }
    ]
@@ -1221,7 +1287,9 @@
        }
       ],
       "etapes": [],
-      "texte": "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min)."
+      "consignes": [
+       "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min)."
+      ]
      }
     },
     {
@@ -1263,7 +1331,7 @@
         "corps": false
        }
       ],
-      "texte": ""
+      "consignes": []
      }
     },
     {
@@ -1294,7 +1362,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+      "consignes": [
+       "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+       "Marche possible."
+      ]
      }
     },
     {
@@ -1320,7 +1391,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Séance spécifique encadrée par le coach. Premier entraînement du groupe."
+      "consignes": [
+       "Séance spécifique encadrée par le coach.",
+       "Premier entraînement du groupe."
+      ]
      }
     },
     {
@@ -1340,7 +1414,9 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Repos complet : on ne fait rien."
+      "consignes": [
+       "Repos complet : on ne fait rien."
+      ]
      }
     },
     {
@@ -1376,7 +1452,9 @@
        }
       ],
       "etapes": [],
-      "texte": "En endurance fondamentale, ou repos."
+      "consignes": [
+       "En endurance fondamentale, ou repos."
+      ]
      }
     },
     {
@@ -1422,7 +1500,9 @@
        }
       ],
       "etapes": [],
-      "texte": "Inclure 3 descentes techniques à bonne allure."
+      "consignes": [
+       "Inclure 3 descentes techniques à bonne allure."
+      ]
      }
     }
    ]
@@ -1459,7 +1539,9 @@
        }
       ],
       "etapes": [],
-      "texte": "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min)."
+      "consignes": [
+       "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min)."
+      ]
      }
     },
     {
@@ -1501,7 +1583,7 @@
         "corps": false
        }
       ],
-      "texte": ""
+      "consignes": []
      }
     },
     {
@@ -1532,7 +1614,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+      "consignes": [
+       "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+       "Marche possible."
+      ]
      }
     },
     {
@@ -1558,7 +1643,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Séance spécifique encadrée par le coach. Prévenir le coach : Sitrun dans 10 jours."
+      "consignes": [
+       "Séance spécifique encadrée par le coach.",
+       "Prévenir le coach : Sitrun dans 10 jours."
+      ]
      }
     },
     {
@@ -1578,7 +1666,9 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Repos complet : on ne fait rien."
+      "consignes": [
+       "Repos complet : on ne fait rien."
+      ]
      }
     },
     {
@@ -1614,7 +1704,9 @@
        }
       ],
       "etapes": [],
-      "texte": "En endurance fondamentale, ou repos."
+      "consignes": [
+       "En endurance fondamentale, ou repos."
+      ]
      }
     },
     {
@@ -1645,7 +1737,11 @@
        }
       ],
       "etapes": [],
-      "texte": "Pas un objectif : à courir comme une sortie longue encadrée, en endurance (4 à 5/10), sans regarder le classement. L'occasion de tester le matériel et le ravitaillement en conditions de course. Garder de la fraîcheur pour Sitrun dans 7 jours."
+      "consignes": [
+       "Pas un objectif : à courir comme une sortie longue encadrée, en endurance (4 à 5/10), sans regarder le classement.",
+       "L'occasion de tester le matériel et le ravitaillement en conditions de course.",
+       "Garder de la fraîcheur pour Sitrun dans 7 jours."
+      ]
      }
     }
    ]
@@ -1676,7 +1772,9 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Mobilité et gainage uniquement (récupération)."
+      "consignes": [
+       "Mobilité et gainage uniquement (récupération)."
+      ]
      }
     },
     {
@@ -1712,7 +1810,9 @@
        }
       ],
       "etapes": [],
-      "texte": "Très facile."
+      "consignes": [
+       "Très facile."
+      ]
      }
     },
     {
@@ -1743,7 +1843,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+      "consignes": [
+       "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+       "Marche possible."
+      ]
      }
     },
     {
@@ -1769,7 +1872,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Séance spécifique encadrée par le coach. Prévenir le coach : Sitrun dimanche, garder de la fraîcheur."
+      "consignes": [
+       "Séance spécifique encadrée par le coach.",
+       "Prévenir le coach : Sitrun dimanche, garder de la fraîcheur."
+      ]
      }
     },
     {
@@ -1789,7 +1895,9 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Repos complet : on ne fait rien."
+      "consignes": [
+       "Repos complet : on ne fait rien."
+      ]
      }
     },
     {
@@ -1809,7 +1917,9 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Repos complet : on ne fait rien."
+      "consignes": [
+       "Repos complet : on ne fait rien."
+      ]
      }
     },
     {
@@ -1840,7 +1950,11 @@
        }
       ],
       "etapes": [],
-      "texte": "Objectif intermédiaire : course à fond. Partir sur un rythme soutenu mais tenable (3 premiers km sans se mettre dans le rouge : au Trail de Noël, le départ était trop rapide), accélérer sur le dernier tiers. Le chrono donne un bon repère de forme à six semaines du 14/03."
+      "consignes": [
+       "Objectif intermédiaire : course à fond.",
+       "Partir sur un rythme soutenu mais tenable (3 premiers km sans se mettre dans le rouge : au Trail de Noël, le départ était trop rapide), accélérer sur le dernier tiers.",
+       "Le chrono donne un bon repère de forme à six semaines du 14/03."
+      ]
      }
     }
    ]
@@ -1871,7 +1985,9 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Reprise progressive des charges."
+      "consignes": [
+       "Reprise progressive des charges."
+      ]
      }
     },
     {
@@ -1907,7 +2023,7 @@
        }
       ],
       "etapes": [],
-      "texte": "En endurance fondamentale."
+      "consignes": []
      }
     },
     {
@@ -1938,7 +2054,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+      "consignes": [
+       "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+       "Marche possible."
+      ]
      }
     },
     {
@@ -1964,7 +2083,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Séance spécifique encadrée par le coach. Semaine de récupération après Sitrun."
+      "consignes": [
+       "Séance spécifique encadrée par le coach.",
+       "Semaine de récupération après Sitrun."
+      ]
      }
     },
     {
@@ -1984,7 +2106,9 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Repos complet : on ne fait rien."
+      "consignes": [
+       "Repos complet : on ne fait rien."
+      ]
      }
     },
     {
@@ -2004,7 +2128,9 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Repos complet : on ne fait rien."
+      "consignes": [
+       "Repos complet : on ne fait rien."
+      ]
      }
     },
     {
@@ -2050,7 +2176,9 @@
        }
       ],
       "etapes": [],
-      "texte": "Tranquille."
+      "consignes": [
+       "Tranquille."
+      ]
      }
     }
    ]
@@ -2087,7 +2215,9 @@
        }
       ],
       "etapes": [],
-      "texte": "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min)."
+      "consignes": [
+       "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min)."
+      ]
      }
     },
     {
@@ -2129,7 +2259,7 @@
         "corps": false
        }
       ],
-      "texte": ""
+      "consignes": []
      }
     },
     {
@@ -2160,7 +2290,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+      "consignes": [
+       "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+       "Marche possible."
+      ]
      }
     },
     {
@@ -2186,7 +2319,9 @@
        }
       ],
       "etapes": [],
-      "texte": "Séance spécifique encadrée par le coach."
+      "consignes": [
+       "Séance spécifique encadrée par le coach."
+      ]
      }
     },
     {
@@ -2206,7 +2341,9 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Repos complet : on ne fait rien."
+      "consignes": [
+       "Repos complet : on ne fait rien."
+      ]
      }
     },
     {
@@ -2242,7 +2379,9 @@
        }
       ],
       "etapes": [],
-      "texte": "En endurance fondamentale sur terrain vallonné."
+      "consignes": [
+       "En endurance fondamentale sur terrain vallonné."
+      ]
      }
     },
     {
@@ -2288,7 +2427,9 @@
        }
       ],
       "etapes": [],
-      "texte": "Ravitaillement de course (ce que tu prendras le 14/03)."
+      "consignes": [
+       "Ravitaillement de course (ce que tu prendras le 14/03)."
+      ]
      }
     }
    ]
@@ -2325,7 +2466,9 @@
        }
       ],
       "etapes": [],
-      "texte": "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min)."
+      "consignes": [
+       "Gainage, squats, fentes, montées sur banc, mollets, proprioception (45 à 60 min)."
+      ]
      }
     },
     {
@@ -2367,7 +2510,7 @@
         "corps": false
        }
       ],
-      "texte": ""
+      "consignes": []
      }
     },
     {
@@ -2398,7 +2541,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+      "consignes": [
+       "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+       "Marche possible."
+      ]
      }
     },
     {
@@ -2424,7 +2570,9 @@
        }
       ],
       "etapes": [],
-      "texte": "Séance spécifique encadrée par le coach."
+      "consignes": [
+       "Séance spécifique encadrée par le coach."
+      ]
      }
     },
     {
@@ -2444,7 +2592,9 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Repos complet : on ne fait rien."
+      "consignes": [
+       "Repos complet : on ne fait rien."
+      ]
      }
     },
     {
@@ -2480,7 +2630,9 @@
        }
       ],
       "etapes": [],
-      "texte": "En endurance fondamentale sur terrain vallonné."
+      "consignes": [
+       "En endurance fondamentale sur terrain vallonné."
+      ]
      }
     },
     {
@@ -2526,7 +2678,11 @@
        }
       ],
       "etapes": [],
-      "texte": "Idéalement sur une partie du parcours. Équipement et nutrition de course. Derniers 45 min à allure objectif."
+      "consignes": [
+       "Idéalement sur une partie du parcours.",
+       "Équipement et nutrition de course.",
+       "Derniers 45 min à allure objectif."
+      ]
      }
     }
    ]
@@ -2563,7 +2719,11 @@
        }
       ],
       "etapes": [],
-      "texte": "Vacances scolaires, pas de cours : séance à la maison. Gainage, squats, fentes, montées sur une marche, mollets, équilibre sur un pied (40 à 45 min). Rester modéré : côtes le lendemain."
+      "consignes": [
+       "Vacances scolaires, pas de cours : séance à la maison.",
+       "Gainage, squats, fentes, montées sur une marche, mollets, équilibre sur un pied (40 à 45 min).",
+       "Rester modéré : côtes le lendemain."
+      ]
      }
     },
     {
@@ -2605,7 +2765,7 @@
         "corps": false
        }
       ],
-      "texte": ""
+      "consignes": []
      }
     },
     {
@@ -2636,7 +2796,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+      "consignes": [
+       "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+       "Marche possible."
+      ]
      }
     },
     {
@@ -2662,7 +2825,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Séance spécifique encadrée par le coach. Congé de détente : si le groupe ne s'entraîne pas, la faire seule : 1h en endurance sur terrain vallonné + 6 lignes droites de 20 s (rester facile, côtes mardi et sortie longue dimanche)."
+      "consignes": [
+       "Séance spécifique encadrée par le coach.",
+       "Congé de détente : si le groupe ne s'entraîne pas, la faire seule : 1h en endurance sur terrain vallonné + 6 lignes droites de 20 s (rester facile, côtes mardi et sortie longue dimanche)."
+      ]
      }
     },
     {
@@ -2682,7 +2848,9 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Repos complet : on ne fait rien."
+      "consignes": [
+       "Repos complet : on ne fait rien."
+      ]
      }
     },
     {
@@ -2728,7 +2896,9 @@
        }
       ],
       "etapes": [],
-      "texte": "En endurance fondamentale en terrain vallonné."
+      "consignes": [
+       "En endurance fondamentale en terrain vallonné."
+      ]
      }
     },
     {
@@ -2774,7 +2944,9 @@
        }
       ],
       "etapes": [],
-      "texte": "Inclure 1h30 à allure objectif sur jambes fatiguées."
+      "consignes": [
+       "Inclure 1h30 à allure objectif sur jambes fatiguées."
+      ]
      }
     }
    ]
@@ -2811,7 +2983,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Vacances scolaires, pas de cours : séance à la maison. Séance allégée pour l'affûtage : gainage, mollets, proprioception (20 à 30 min)."
+      "consignes": [
+       "Vacances scolaires, pas de cours : séance à la maison.",
+       "Séance allégée pour l'affûtage : gainage, mollets, proprioception (20 à 30 min)."
+      ]
      }
     },
     {
@@ -2853,7 +3028,7 @@
         "corps": false
        }
       ],
-      "texte": ""
+      "consignes": []
      }
     },
     {
@@ -2884,7 +3059,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+      "consignes": [
+       "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+       "Marche possible."
+      ]
      }
     },
     {
@@ -2910,7 +3088,11 @@
        }
       ],
       "etapes": [],
-      "texte": "Séance spécifique encadrée par le coach. Prévenir le coach : début de l'affûtage. Congé de détente : si le groupe ne s'entraîne pas, la faire seule : 45 min en endurance + 5 lignes droites de 20 s."
+      "consignes": [
+       "Séance spécifique encadrée par le coach.",
+       "Prévenir le coach : début de l'affûtage.",
+       "Congé de détente : si le groupe ne s'entraîne pas, la faire seule : 45 min en endurance + 5 lignes droites de 20 s."
+      ]
      }
     },
     {
@@ -2930,7 +3112,9 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Repos complet : on ne fait rien."
+      "consignes": [
+       "Repos complet : on ne fait rien."
+      ]
      }
     },
     {
@@ -2966,7 +3150,7 @@
        }
       ],
       "etapes": [],
-      "texte": "En endurance fondamentale."
+      "consignes": []
      }
     },
     {
@@ -3012,7 +3196,9 @@
        }
       ],
       "etapes": [],
-      "texte": "Inclure 30 min à allure objectif."
+      "consignes": [
+       "Inclure 30 min à allure objectif."
+      ]
      }
     }
    ]
@@ -3043,7 +3229,9 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Mobilité et gainage léger uniquement, pas de charges."
+      "consignes": [
+       "Mobilité et gainage léger uniquement, pas de charges."
+      ]
      }
     },
     {
@@ -3080,7 +3268,7 @@
         "corps": true
        }
       ],
-      "texte": ""
+      "consignes": []
      }
     },
     {
@@ -3111,7 +3299,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage. Marche possible."
+      "consignes": [
+       "Léger, 15 à 30 min : mobilité hanches et chevilles, étirements doux (mollets, ischios, quadriceps, psoas, fessiers), rouleau de massage.",
+       "Marche possible."
+      ]
      }
     },
     {
@@ -3137,7 +3328,11 @@
        }
       ],
       "etapes": [],
-      "texte": "Séance spécifique encadrée par le coach. Prévenir le coach : semaine de course, séance allégée (30 à 40 min, très facile). Sauter si fatigue."
+      "consignes": [
+       "Séance spécifique encadrée par le coach.",
+       "Prévenir le coach : semaine de course, séance allégée (30 à 40 min, très facile).",
+       "Sauter si fatigue."
+      ]
      }
     },
     {
@@ -3157,7 +3352,9 @@
       "type_lib": "",
       "tuiles": [],
       "etapes": [],
-      "texte": "Repos complet : on ne fait rien."
+      "consignes": [
+       "Repos complet : on ne fait rien."
+      ]
      }
     },
     {
@@ -3193,7 +3390,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Très facile + 3 accélérations. Préparer le sac et les ravitos."
+      "consignes": [
+       "Très facile + 3 accélérations.",
+       "Préparer le sac et les ravitos."
+      ]
      }
     },
     {
@@ -3229,7 +3429,10 @@
        }
       ],
       "etapes": [],
-      "texte": "Objectif 4 h 00. Partir prudemment (6 à 7 min/km moyens sur la 1re moitié selon le relief, première heure en retenue), marcher les côtes raides, manger toutes les 40 à 45 min, boire régulièrement. Viser l'aller (17,5 km) en ≈ 1h58."
+      "consignes": [
+       "Partir prudemment (6 à 7 min/km moyens sur la 1re moitié selon le relief, première heure en retenue), marcher les côtes raides, manger toutes les 40 à 45 min, boire régulièrement.",
+       "Viser l'aller (17,5 km) en ≈ 1h58."
+      ]
      }
     }
    ]
