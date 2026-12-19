@@ -1,8 +1,9 @@
-# Seuls le HTML et le PDF du plan sont publiés (GitHub Pages).
-/*
-!/.gitignore
-!/index.html
-!/output/
+# Publiés : le plan (HTML et PDF, GitHub Pages), les scripts et les instructions.
+# Restent en local : data/ (GPX de l'athlète, base de séances), réglages de l'IDE, Word et Markdown générés.
+/data/
+/.idea/
 /output/*
 !/output/plan-olne-theux-olne.html
 !/output/plan-olne-theux-olne.pdf
+__pycache__/
+.DS_Store

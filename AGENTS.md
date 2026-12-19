@@ -1,0 +1,114 @@
+# Plan d'entraînement : Olne-Theux-Olne 35 km (14/03/2027)
+
+Ce dossier contient le plan d'entraînement de Thomas pour le trail Olne-Theux-Olne, et les scripts qui produisent ses livrables. Ce fichier explique à un agent IA comment le comprendre, le modifier et le régénérer.
+
+## Langue et ton
+
+- Tout est en français. Tutoiement dans le contenu du plan.
+- Jamais de tiret cadratin. Jamais de point médian comme séparateur : utiliser une virgule, deux-points, des parenthèses ou une liste.
+- Casse de phrase partout, pas de capitales de décor, pas d'emoji.
+- Orthographe : « Entraînement » avec l'accent circonflexe.
+
+## Le coureur et l'objectif
+
+- **Course objectif** : Olne-Theux-Olne, 35 km, environ 1 200 m D+ (aller 17,5 km, retour 18,1 km), dimanche 14/03/2027. Objectif chrono : **4 h 00** (environ 6 min 50 s/km de moyenne, D+ compris).
+- **Courses intermédiaires** :
+  - Trail de Noël d'Hombourg, 14 km, samedi 19/12/2026 : course test de départ (effort contrôlé, sert de référence).
+  - Tour des Clochers, 18 km, dimanche 24/01/2027 : **pas un objectif**. À courir comme une sortie longue encadrée. La semaine d'avant est une semaine normale (pas d'allègement).
+  - Trail Sitrun, 17 km, dimanche 31/01/2027 : **objectif intermédiaire**, à fond. Allègement avant, récupération après.
+- **Période du plan** : du lundi 14/12/2026 au dimanche 14/03/2027, 13 semaines.
+- **Volume hebdo actuel** : inconnu. La version actuelle suppose 3 à 4 sorties par semaine, environ 25 à 35 km. À ajuster si Thomas donne son volume réel.
+
+## Contraintes de la semaine type
+
+- **Lundi** : renforcement. Pendant les vacances scolaires de la Fédération Wallonie-Bruxelles, pas de cours : renfo à la maison. Dans la période du plan : vacances d'hiver du 21/12/2026 au 03/01/2027, congé de détente du 22/02 au 05/03/2027 (source : calendrier scolaire 2026-2027, enseignement.be via jeminforme.be). Ces lundis-là : renforcement à la maison (`renfo_maison(...)` dans `plan.py`), dosé selon la phase (léger après une course et en affûtage).
+- **Mardi** : séance qualité (côtes, seuil ou allure objectif).
+- **Mercredi** : récupération.
+- **Jeudi** : « Entraînement XrunMove » à partir du 14/01/2027. Ce sont des séances spécifiques encadrées par un coach : ne pas en détailler le contenu, le coach le fixe. Le plan les compte comme la deuxième séance de qualité de la semaine. Avant le 14/01, le jeudi est un footing.
+- **Vendredi** : repos.
+- **Samedi** : footing en option, ou repos.
+- **Dimanche** : sortie longue (ou course).
+
+## Vocabulaire imposé
+
+- **Repos** : on ne fait rien.
+- **Récupération** : séance légère, avec mobilité et étirements (15 à 30 min).
+- **Entraînement XrunMove** : séance du jeudi encadrée par le coach. Ne jamais écrire « quitter le groupe ».
+- Les séances « (option) » peuvent sauter selon la fatigue ou l'agenda.
+
+## Préférences de présentation (demandées par Thomas)
+
+- Vue calendrier : une ligne par semaine, une case par jour. Dans chaque case, l'icône et la date sur une même ligne, puis le nom de la séance, sans libellé répété. Première colonne (semaine) centrée verticalement. Le calendrier tient sur une page A4 paysage à l'impression.
+- Timeline verticale : une tuile par semaine (bandeau ardoise + filet vert). Colonnes : Jour, Type, Séance (pas de colonne de commentaire ou de ressenti, retirée à la demande de Thomas). Dates et type centrés verticalement.
+- Pas d'estimation de km ni de D+ par semaine dans les tableaux ou les titres de semaine. Les distances restent dans le détail des séances.
+- Titre sur deux lignes : « Plan d'entraînement » puis « Olne-Theux-Olne 35 km ». Dates de la période alignées à droite, sans cadre.
+- Navigation HTML : quatre écrans séparés, un seul visible à la fois : Accueil (chiffres clés, hypothèses, intensités, encouragement), Calendrier, Timeline, Aide (une fiche par type de séance, liste `AIDE` dans `plan.py`, séances en option, intensités en double de l'accueil, masquées à l'impression pour ne pas les imprimer deux fois). La légende et le texte Repos/Récupération ne sont plus sur l'écran Calendrier (ils restent dans le PDF). Style moderne, sans boutons encadrés. Sur ordinateur (plus de 1024 px) : panneau latéral collant (carte blanche), entrées icône + libellé, entrée active en `primary-wash` avec barre verte à gauche. Sous le panneau du menu (carte séparée, pas dans le menu), bloc compte à rebours `night` avec filet vert, calculé en JavaScript : « Avant la course », grand J-n, barre de progression du plan (vert sur `night-hover`) avec « Semaine x sur 13 » (ou « Le plan commence demain »), puis « Prochaine course » : la prochaine course intermédiaire (liste générée depuis les séances de type `course` de `plan.py`) avec un badge vert « Dans n j », masquée après Sitrun. En tête de l'Accueil, barre discrète alignée à droite : « Télécharger le PDF » et « Imprimer » (boutons blancs à filet gris). Sur tablette et téléphone (pas de menu latéral), le compte à rebours et le bouton PDF sont réunis dans un bandeau `night` en tête de l'Accueil (Imprimer masqué sur téléphone). Bandeau et barre masqués à l'impression. Le compte à rebours ne répète rien de ce qui est déjà affiché ailleurs (titre, date de course, distance). Sur tablette et téléphone : barre d'onglets fixe en bas, icône au-dessus du libellé, pastille `primary-soft` derrière l'icône active (maison, calendrier, liste, point d'interrogation). Le dernier écran consulté est mémorisé dans le navigateur. Le PDF montre tout : accueil, aide, calendrier (une page), timeline, encouragement à la fin.
+- Aujourd'hui (HTML uniquement, calculé dans le navigateur) : en haut de l'Accueil, carte « Aujourd'hui » et carte « Demain » (avant le début du plan : « Première séance » ; après la course : rien), avec le bouton « Idées de parcours » pour une sortie longue ; case du jour encadrée en vert dans le calendrier ; rangée du jour surlignée avec un badge « Aujourd'hui » dans la timeline. En ouvrant la timeline, la page défile jusqu'à la semaine en cours ; le calendrier ne défile que si la semaine en cours n'est pas visible. Tout cela est masqué à l'impression (le PDF ne dépend pas de la date du build).
+- Encadré d'encouragement à la fin (« Le plus important, c'est de prendre un maximum de plaisir. » + texte motivant). Pas de pied de page technique.
+
+## Idées de parcours pour les sorties longues
+
+- Un clic (ou Entrée) sur n'importe quelle case du calendrier ouvre la fenêtre de détail de la séance (`dialog#seance` dans `html_ds.py`) : date, nom, type avec son icône, détail. Pour une sortie longue, la même fenêtre ajoute les idées de parcours ci-dessous.
+- Un clic sur une sortie longue (case du calendrier, signalée par une ampoule Lucide `lightbulb` en haut à droite, ou bouton « Idées de parcours » de la timeline, même icône) ouvre la fenêtre de détail, complétée par 2 ou 3 trails permanents balisés Extratrail adaptés à la séance (distance et D+), chacun avec son lien officiel et une phrase sur l'adéquation.
+- Données dans `plan.py` : `EXTRATRAIL` (nom, couleur du balisage, km, D+, lien ; repris du catalogue de `~/Dev/source/trace-view`, `source/data/api/courses.json` et `scripts/data/courses/extratrail/*/course.json`) et `SL_IDEES` (date de la sortie longue : liste de parcours et raison). Toute sortie longue ajoutée ou déplacée doit avoir son entrée dans `SL_IDEES`.
+- Jusqu'à `CHASSE_FIN` (31/01, fin de la chasse en battue au bois en Wallonie), la fenêtre rappelle de vérifier les fermetures sur ChasseOnWeb la veille.
+- Ne rien écrire sur le lieu d'habitation de la traileuse.
+- Ces idées n'existent que dans le HTML (rien dans le PDF, le Markdown ou le Word).
+
+## Charte graphique (design system Nutricairn)
+
+Source : l'artefact « Nutricairn » de Thomas sur claude.ai. Points appliqués :
+
+- Couleurs : accent `primary` #80B568 réservé à l'actif ou au cliquable et au filet de 4 px sous les en-têtes ; texte sur le vert #183A12 (jamais du blanc) ; `primary-line` #5A7F49 ; `primary-soft` #C6DEBB (encarts, sorties longues) ; `primary-wash` #EDF5EA (survol) ; `ink` #0F172A ; `night` #1E293B (bandeaux, en-têtes de tableau) ; `text` #1F2937 ; `text-muted` #5B6B7F ; `surface` #FFFFFF ; `surface-soft` #F1F5F9 ; `border` #E2E8F0. Couleur de donnée `family-races` #C62034 pour les courses (contour et texte).
+- Typo : Montserrat (titres, 700) et Inter (texte), via Google Fonts ; Arial en secours. Aucun texte sous 12 px.
+- Un seul arrondi : 6 px. Ombre de carte `0 1px 11px 0 rgba(172,172,172,.5)`.
+- Icônes : Lucide (licence ISC), copiées dans `scripts/icons/`. Haltère = renfo, empreintes = endurance, éclair = qualité, groupe = XrunMove, montagne = sortie longue, drapeau = course, silhouette = récupération, lit = repos.
+- Word et PDF : fond blanc, titres Montserrat en `ink`, filet vert sous le titre, tableaux à en-tête `night` texte blanc et filets `border`.
+
+## Structure du dossier
+
+```
+AGENTS.md            ce fichier
+CLAUDE.md            renvoie vers AGENTS.md
+build.sh             régénère tout output/
+scripts/
+  plan.py            SOURCE UNIQUE des données (semaines, séances, hypothèses, zones) + Markdown du plan
+  html_ds.py         HTML autonome (onglets calendrier / timeline, impression A4 paysage)
+  base_seances.py    génère la base de séances à partir du plan (lancement manuel, pas dans build.sh)
+  docx_post.py       mise en forme du Word après pandoc (tableaux, centrage, titre, encadré)
+  verifier.py        vérifications automatiques lancées par build.sh (code de sortie 1 en cas d'échec)
+  pdf_texte.swift    extraction du texte du PDF par page (PDFKit), utilisée par verifier.py
+  reference.docx     modèle Word pour pandoc (A4 paysage, polices, filet vert sous le titre)
+  icons/             SVG Lucide utilisés + licence
+output/
+  plan-olne-theux-olne.html / .pdf / .docx / .md
+data/
+  base-seances.md    base de données des entraînements possibles (ID QUA-03, SL-05...), à enrichir pour les futurs plans
+  gpx/               traces GPX des sorties et courses de l'athlète (dont le Trail de Noël d'Hombourg du 19/12/2026)
+```
+
+## Base de séances
+
+`data/base-seances.md` n'est pas un livrable du plan : c'est la bibliothèque des entraînements qui peuvent entrer dans un plan (celui-ci ou un futur). Elle a été initialisée à partir des séances du plan et peut être enrichie à la main. `build.sh` n'y touche pas. `python3 scripts/base_seances.py data` la régénère depuis le plan, mais écrase les ajouts manuels. Elle n'est pas publiée sur GitHub.
+
+## Traces GPX de l'athlète
+
+`data/gpx/` contient les fichiers GPX des sorties et courses réellement courues par l'athlète. Pour l'instant : `Trail_de_Noël_de_Hombourg_.gpx`, la trace du Trail de Noël d'Hombourg couru le samedi 19/12/2026 (course test de départ, référence du plan), avec ses données par tour de 1 km (allure, VAP, dénivelé, FC) dans `Trail_de_Noël_de_Hombourg_.md`. Chaque GPX ajouté peut avoir son fichier `.md` du même nom avec ce tableau. Ils servent de référence pour ajuster le plan (allure réelle, D+, durée) et ne sont pas publiés sur GitHub.
+
+## Modifier le plan
+
+1. Toute modification de contenu se fait dans `scripts/plan.py`, liste `WEEKS`. Chaque semaine : `(phase, titre, volume, D+, objectif de la semaine, [7 séances du lundi au dimanche])`. Une séance : `(type, titre, détail)`. Types : `renfo`, `ef`, `qual`, `xrun`, `long`, `course`, `recup`, `repos`. Les champs volume et D+ ne sont plus affichés mais restent dans les données.
+2. Après la liste, une boucle remplace le repos du mercredi (`R`) par la récupération (`RC`).
+3. Le style se modifie dans `scripts/html_ds.py` (CSS en tête de fichier) ; le Word dans `scripts/reference.docx` et `scripts/docx_post.py`.
+4. Lancer `./build.sh` : il régénère les livrables puis lance `scripts/verifier.py`, qui échoue (code 1) si : tiret cadratin ou point médian, « Xrun » sans « Move », « quitter le groupe », semaines incomplètes ou dates non continues, sortie longue sans idées de parcours (ou idée sur un autre jour), parcours absent de `EXTRATRAIL`, type de séance sans fiche dans `AIDE`, icône absente de `scripts/icons/`, calendrier qui ne tient pas sur une page du PDF. Une vérification impossible (swift absent) est signalée « ignoré » sans faire échouer le build. Contrôler aussi visuellement le rendu.
+
+## Prérequis
+
+- Obligatoires : `python3`, Google Chrome ou Chromium (pour le PDF). Sur macOS, `build.sh` trouve Chrome dans `/Applications`. Sinon : `CHROME=/chemin/vers/chrome ./build.sh`.
+- Optionnels : `pandoc` et `python-docx` pour le Word (sans pandoc, `build.sh` le signale et continue ; `brew install pandoc` pour le régénérer) ; `swift` (fourni avec les outils Xcode) pour vérifier que le calendrier tient sur une page du PDF.
+
+## Publication (GitHub Pages)
+
+- Le dossier est un dépôt git. Sont publiés : `index.html` (redirection vers le plan), `output/plan-olne-theux-olne.html` et `.pdf`, les scripts, `build.sh`, `AGENTS.md` et `CLAUDE.md`. Le `.gitignore` garde en local `data/` (GPX de l'athlète avec coordonnées, base de séances), `.idea/` et le Word et le Markdown générés. Ne jamais publier `data/`.
+- Pour mettre à jour en ligne : `./build.sh`, puis `git add -A && git commit -m "..." && git push`.
+- Pages : branche `main`, dossier `/` (racine).
