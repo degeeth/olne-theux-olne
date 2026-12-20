@@ -159,6 +159,11 @@ ul.cs li::before{content:"";position:absolute;left:4px;top:8px;width:6px;height:
 #seance ol.st li.main::before{background:var(--night)}
 #seance .ds{border-top:1px solid var(--border)}
 #seance .dl{display:flex;align-items:center;gap:6px;margin:14px 16px 8px;font-size:13px;font-weight:600;color:var(--ink)}#seance .dl .ic{color:var(--primary-line)}
+/* idées de parcours repliables (fermées par défaut, ouvertes par le bouton Idées de parcours) */
+#seance summary.dl{margin:0;padding:12px 16px;cursor:pointer;list-style:none;transition:background .15s ease-out}#seance summary.dl::-webkit-details-marker{display:none}
+#seance summary.dl:hover{background:var(--primary-wash)}#seance summary.dl:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--primary)}
+#seance summary .nb{font-weight:500;color:var(--muted)}#seance summary .chev{margin-left:auto;display:inline-flex;transition:transform .15s ease-out}#seance summary .chev .ic{color:var(--muted)}
+#seance details[open] summary .chev{transform:rotate(90deg)}#seance details[open] summary.dl{padding-bottom:8px}#seance details[open] summary.dl:hover{background:none}
 #seance .df{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--border);padding:8px}
 #seance .df button{display:inline-flex;align-items:center;gap:6px;background:none;border:0;border-radius:var(--radius);padding:6px 8px;font:500 13px/1.4 var(--body);color:var(--muted);cursor:pointer}
 #seance .df button:hover{background:var(--primary-wash);color:var(--ink)}#seance .df button:focus-visible{outline:none;box-shadow:0 0 0 2px var(--primary)}
@@ -375,8 +380,8 @@ o.push("<dialog id='seance' aria-labelledby='id-t'><div class='dh'><span class='
  +"<div class='kv' id='id-k'></div>"
  +"<div id='id-sw'><p class='dl'>"+ic('list-ordered',14)+esc(T.deroule)+"</p><ol class='st' id='id-st'></ol></div>"
  +"<div id='id-cs'><p class='dl'>"+ic('clipboard-list',14)+esc(T.consignes)+"</p><ul class='cs' id='id-d'></ul></div>"
- +"<div class='ds' id='id-s'><p class='dl'>"+ic('lightbulb',14)+esc(T.idees_titre)+"</p><ul id='id-l'></ul>"
- +"<p class='dc' id='id-c'>"+esc(C.avant)+"<a href='"+esc(C.url)+"' target='_blank' rel='noopener'>"+esc(C.lien)+"</a>"+esc(C.apres)+"</p></div></div>"
+ +"<div class='ds' id='id-s'><details id='id-sd'><summary class='dl'>"+ic('lightbulb',14)+"<span>"+esc(T.idees_titre)+"</span><span class='nb' id='id-nb'></span><span class='chev'>"+ic('chevron-right',16)+"</span></summary><ul id='id-l'></ul>"
+ +"<p class='dc' id='id-c'>"+esc(C.avant)+"<a href='"+esc(C.url)+"' target='_blank' rel='noopener'>"+esc(C.lien)+"</a>"+esc(C.apres)+"</p></details></div></div>"
  +"<div class='df'><button id='id-p' type='button'>"+ic('chevron-left',16)+"<span></span></button><button id='id-n' type='button'><span></span>"+ic('chevron-right',16)+"</button></div></dialog>");
 document.getElementById('app').outerHTML=o.join('');
 
@@ -388,7 +393,7 @@ function iso(x){return x.getFullYear()+'-'+String(x.getMonth()+1).padStart(2,'0'
 function court(k){var j=dloc(k);return D.jours_courts[(j.getDay()+6)%7]+' '+j.getDate()+' '+D.mois[j.getMonth()];}
 var T0=new Date();T0=new Date(T0.getFullYear(),T0.getMonth(),T0.getDate());var TODAY=iso(T0),TOMOR=iso(new Date(T0.getTime()+864e5));
 DK.sort();var FIRST=DK[0],LAST=DK[DK.length-1];
-function seance(k){var s=S[k];if(!s)return;var f=s.fiche,Dg=document.getElementById('seance'),x=IDEES[k];Dg.className=s.type;
+function seance(k,ouvre){var s=S[k];if(!s)return;var f=s.fiche,Dg=document.getElementById('seance'),x=IDEES[k];Dg.className=s.type;
  document.getElementById('id-i').innerHTML=icon(s.type,22);document.getElementById('id-j').textContent=s.jour+(f.type_lib?', '+f.type_lib.toLowerCase():'');
  var r=document.getElementById('id-r'),y=iso(new Date(T0.getTime()-864e5));r.textContent=k===TODAY?T.aujourdhui:k===TOMOR?T.demain:k===y?T.hier:'';r.style.display=r.textContent?'':'none';
  document.getElementById('id-lg').innerHTML=logo(s.type,'lg');document.getElementById('id-o').style.display=f.option?'':'none';document.getElementById('id-t').textContent=f.titre;
@@ -396,8 +401,8 @@ function seance(k){var s=S[k];if(!s)return;var f=s.fiche,Dg=document.getElementB
  var O=document.getElementById('id-st');O.innerHTML='';f.etapes.forEach(function(v){var li=el('li',v.corps?'main':null);li.appendChild(el('b',null,v.nom));li.appendChild(document.createTextNode(v.texte));O.appendChild(li);});document.getElementById('id-sw').style.display=f.etapes.length?'':'none';
  var P=document.getElementById('id-d');P.innerHTML='';f.consignes.forEach(function(c){P.appendChild(el('li',null,c));});document.getElementById('id-cs').style.display=f.consignes.length?'':'none';
  var i=DK.indexOf(k);[['id-p',DK[i-1]],['id-n',DK[i+1]]].forEach(function(b){var B=document.getElementById(b[0]);B.hidden=!b[1];B.dataset.k=b[1]||'';B.querySelector('span').textContent=b[1]?court(b[1]):'';B.setAttribute('aria-label',b[1]?fmt(T.seance_du,{j:S[b[1]].jour}):'');});
- var Sx=document.getElementById('id-s'),L=document.getElementById('id-l');L.innerHTML='';Sx.style.display=x?'block':'none';
- if(x){x.parcours.forEach(function(p){var li=el('li'),a=el('a');a.href=p.lien;a.target='_blank';a.rel='noopener';
+ var Sx=document.getElementById('id-s'),L=document.getElementById('id-l');L.innerHTML='';Sx.style.display=x?'block':'none';document.getElementById('id-sd').open=!!ouvre;
+ if(x){document.getElementById('id-nb').textContent=fmt(T.idees_nb,{n:x.parcours.length});x.parcours.forEach(function(p){var li=el('li'),a=el('a');a.href=p.lien;a.target='_blank';a.rel='noopener';
   a.innerHTML='<span class="dot"></span><span class="pn"></span><span class="pk"></span>'+EXT;
   a.querySelector('.dot').style.background=p.couleur;a.querySelector('.pn').textContent=p.nom;a.querySelector('.pk').textContent=p.profil;
   li.appendChild(a);li.appendChild(el('span','pw',p.raison));L.appendChild(li);});
@@ -405,7 +410,7 @@ function seance(k){var s=S[k];if(!s)return;var f=s.fiche,Dg=document.getElementB
  if(!Dg.open)Dg.showModal();Dg.querySelector('.db').scrollTop=0;}
 ['id-p','id-n'].forEach(function(b){document.getElementById(b).addEventListener('click',function(ev){ev.stopPropagation();if(this.dataset.k)seance(this.dataset.k);});});
 document.getElementById('seance').addEventListener('keydown',function(ev){if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){var b=document.getElementById(ev.key==='ArrowLeft'?'id-p':'id-n');if(b.dataset.k){ev.preventDefault();seance(b.dataset.k);}}});
-document.addEventListener('click',function(ev){var c=ev.target.closest('[data-d]');if(c)seance(c.dataset.d);var Dg=document.getElementById('seance');if(ev.target===Dg)Dg.close();});
+document.addEventListener('click',function(ev){var c=ev.target.closest('[data-d]');if(c)seance(c.dataset.d,c.classList.contains('idb'));var Dg=document.getElementById('seance');if(ev.target===Dg)Dg.close();});
 document.addEventListener('keydown',function(ev){var c=ev.target.closest&&ev.target.closest('td[data-d]');if(c&&(ev.key==='Enter'||ev.key===' ')){ev.preventDefault();seance(c.dataset.d);}});
 window.seance=seance;
 // aujourd'hui : cartes de l'accueil, case et rangée du jour
