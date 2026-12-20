@@ -147,10 +147,10 @@ def _duree(m):
 
 
 def _heure(m):
-    """minutes depuis le départ -> heure de passage (10 h 58)"""
+    """minutes depuis le départ -> heure de passage (09 h 34, 10 h 58)"""
     h0, m0 = P.COURSE["depart"]
     t = h0 * 60 + m0 + int(round(m))
-    return f"{t // 60} h {t % 60:02d}"
+    return f"{t // 60:02d} h {t % 60:02d}"  # 09 h 40 : heures sur deux chiffres, colonnes alignées
 
 
 def _allure(minutes, km):
