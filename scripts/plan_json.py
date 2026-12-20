@@ -54,7 +54,7 @@ TEXTES = {
     "masquer_repos": "Masquer les jours de repos complet",
     "calnote": "Repos : on ne fait rien. Récupération : séance légère de mobilité et d'étirements. Le détail de chaque séance est dans la timeline.",
     "idees": "Idées de parcours", "idees_pour": "Idées de parcours pour le {j}", "detail_du": "Détail de la séance du {j}",
-    "seance_du": "Séance du {j}", "idees_titre": "Idées de parcours Extratrail", "idees_nb": "{n} parcours balisés",
+    "seance_du": "Séance du {j}", "idees_titre": "Idées de parcours Extratrail", "idees_nb": "{n} parcours balisés", "retour_seance": "Retour à la séance",
     "option": "Option", "fermer": "Fermer", "navigation": "Navigation", "consignes": "Consignes", "deroule": "Déroulé", "infos_pratiques": "Infos pratiques",
     "options": {"titre": "Séances en option", "texte": "Les séances marquées « (option) » peuvent sauter selon la fatigue ou l'agenda. Dans le doute, mieux vaut un repos de plus qu'une séance de trop."},
     "hypotheses": "Hypothèses de cette première version",

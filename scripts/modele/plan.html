@@ -159,11 +159,19 @@ ul.cs li::before{content:"";position:absolute;left:4px;top:8px;width:6px;height:
 #seance ol.st li.main::before{background:var(--night)}
 #seance .ds{border-top:1px solid var(--border)}
 #seance .dl{display:flex;align-items:center;gap:6px;margin:14px 16px 8px;font-size:13px;font-weight:600;color:var(--ink)}#seance .dl .ic{color:var(--primary-line)}
-/* idées de parcours repliables (fermées par défaut, ouvertes par le bouton Idées de parcours) */
-#seance summary.dl{margin:0;padding:12px 16px;cursor:pointer;list-style:none;transition:background .15s ease-out}#seance summary.dl::-webkit-details-marker{display:none}
-#seance summary.dl:hover{background:var(--primary-wash)}#seance summary.dl:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--primary)}
-#seance summary .nb{font-weight:500;color:var(--muted)}#seance summary .chev{margin-left:auto;display:inline-flex;transition:transform .15s ease-out}#seance summary .chev .ic{color:var(--muted)}
-#seance details[open] summary .chev{transform:rotate(90deg)}#seance details[open] summary.dl{padding-bottom:8px}#seance details[open] summary.dl:hover{background:none}
+/* idées de parcours : une seconde vue de la fenêtre (lien depuis la séance, bouton retour) */
+@media screen and (max-width:1024px){#seance[data-vue=idees] #id-main,#seance[data-vue=idees] .df,#seance:not([data-vue=idees]) #id-pv{display:none}}
+/* ordinateur : fenêtre plus large en deux colonnes, idées de parcours à droite */
+@media screen and (min-width:1025px){#seance:not([data-idees]) #id-pv{display:none}
+ dialog#seance[data-idees]{width:min(980px,calc(100vw - 64px))}#seance[data-idees] .db{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}
+ #seance[data-idees] #id-main{padding-bottom:16px}#seance[data-idees] #id-pv{border-left:1px solid var(--border);align-self:stretch;padding-bottom:16px}
+ #seance[data-idees] #id-pv .dl{margin-top:16px}#seance[data-idees] #id-s,#seance[data-idees] #id-bk{display:none!important}}
+#seance .lnk{display:flex;align-items:center;gap:6px;width:100%;margin:0;padding:12px 16px;background:none;border:0;cursor:pointer;font:600 13px/1.4 var(--body);color:var(--ink);text-align:left;transition:background .15s ease-out}
+#seance .lnk:hover{background:var(--primary-wash)}#seance .lnk:focus-visible{outline:none;box-shadow:inset 0 0 0 2px var(--primary)}
+#seance .lnk .nb{font-weight:500;color:var(--muted)}#seance .lnk .chev{margin-left:auto;display:inline-flex}#seance .lnk .chev .ic{color:var(--muted)}
+#seance .bk{display:inline-flex;align-items:center;gap:6px;margin:8px 8px 0;background:none;border:0;border-radius:var(--radius);padding:6px 8px;font:500 13px/1.4 var(--body);color:var(--muted);cursor:pointer}
+#seance .bk:hover{background:var(--primary-wash);color:var(--ink)}#seance .bk:focus-visible{outline:none;box-shadow:0 0 0 2px var(--primary)}
+#id-pv .dl{margin-top:8px}#id-pv{padding-bottom:4px}
 #seance .df{display:flex;justify-content:space-between;gap:8px;border-top:1px solid var(--border);padding:8px}
 #seance .df button{display:inline-flex;align-items:center;gap:6px;background:none;border:0;border-radius:var(--radius);padding:6px 8px;font:500 13px/1.4 var(--body);color:var(--muted);cursor:pointer}
 #seance .df button:hover{background:var(--primary-wash);color:var(--ink)}#seance .df button:focus-visible{outline:none;box-shadow:0 0 0 2px var(--primary)}
@@ -377,11 +385,12 @@ o.push("<aside class='cheer'><b>"+esc(T.encouragement.titre)+"</b><p>"+esc(T.enc
 var C=T.chasse;
 o.push("<dialog id='seance' aria-labelledby='id-t'><div class='dh'><span class='hi' id='id-i'></span><div><span class='dj'><span id='id-j'></span><span class='bd rel' id='id-r'></span><span class='bd opt' id='id-o'>"+esc(T.option)+"</span></span><h3 id='id-t'></h3></div><span id='id-lg'></span>"
  +"<button class='dx' onclick='document.getElementById(\"seance\").close()' aria-label='"+esc(T.fermer)+"'>"+ic('x',18)+"</button></div><div class='db'>"
- +"<div class='kv' id='id-k'></div>"
+ +"<div id='id-main'><div class='kv' id='id-k'></div>"
  +"<div id='id-sw'><p class='dl'>"+ic('list-ordered',14)+esc(T.deroule)+"</p><ol class='st' id='id-st'></ol></div>"
  +"<div id='id-cs'><p class='dl'>"+ic('clipboard-list',14)+esc(T.consignes)+"</p><ul class='cs' id='id-d'></ul></div>"
- +"<div class='ds' id='id-s'><details id='id-sd'><summary class='dl'>"+ic('lightbulb',14)+"<span>"+esc(T.idees_titre)+"</span><span class='nb' id='id-nb'></span><span class='chev'>"+ic('chevron-right',16)+"</span></summary><ul id='id-l'></ul>"
- +"<p class='dc' id='id-c'>"+esc(C.avant)+"<a href='"+esc(C.url)+"' target='_blank' rel='noopener'>"+esc(C.lien)+"</a>"+esc(C.apres)+"</p></details></div></div>"
+ +"<div class='ds' id='id-s'><button type='button' class='lnk' id='id-go'>"+ic('lightbulb',14)+"<span>"+esc(T.idees_titre)+"</span><span class='nb' id='id-nb'></span><span class='chev'>"+ic('chevron-right',16)+"</span></button></div></div>"
+ +"<div id='id-pv'><button type='button' class='bk' id='id-bk'>"+ic('chevron-left',16)+esc(T.retour_seance)+"</button><p class='dl'>"+ic('lightbulb',14)+esc(T.idees_titre)+"</p><ul id='id-l'></ul>"
+ +"<p class='dc' id='id-c'>"+esc(C.avant)+"<a href='"+esc(C.url)+"' target='_blank' rel='noopener'>"+esc(C.lien)+"</a>"+esc(C.apres)+"</p></div></div>"
  +"<div class='df'><button id='id-p' type='button'>"+ic('chevron-left',16)+"<span></span></button><button id='id-n' type='button'><span></span>"+ic('chevron-right',16)+"</button></div></dialog>");
 document.getElementById('app').outerHTML=o.join('');
 
@@ -401,13 +410,15 @@ function seance(k,ouvre){var s=S[k];if(!s)return;var f=s.fiche,Dg=document.getEl
  var O=document.getElementById('id-st');O.innerHTML='';f.etapes.forEach(function(v){var li=el('li',v.corps?'main':null);li.appendChild(el('b',null,v.nom));li.appendChild(document.createTextNode(v.texte));O.appendChild(li);});document.getElementById('id-sw').style.display=f.etapes.length?'':'none';
  var P=document.getElementById('id-d');P.innerHTML='';f.consignes.forEach(function(c){P.appendChild(el('li',null,c));});document.getElementById('id-cs').style.display=f.consignes.length?'':'none';
  var i=DK.indexOf(k);[['id-p',DK[i-1]],['id-n',DK[i+1]]].forEach(function(b){var B=document.getElementById(b[0]);B.hidden=!b[1];B.dataset.k=b[1]||'';B.querySelector('span').textContent=b[1]?court(b[1]):'';B.setAttribute('aria-label',b[1]?fmt(T.seance_du,{j:S[b[1]].jour}):'');});
- var Sx=document.getElementById('id-s'),L=document.getElementById('id-l');L.innerHTML='';Sx.style.display=x?'block':'none';document.getElementById('id-sd').open=!!ouvre;
+ var Sx=document.getElementById('id-s'),L=document.getElementById('id-l');L.innerHTML='';Sx.style.display=x?'block':'none';Dg.dataset.vue=x&&ouvre?'idees':'seance';if(x)Dg.dataset.idees='1';else delete Dg.dataset.idees;
  if(x){document.getElementById('id-nb').textContent=fmt(T.idees_nb,{n:x.parcours.length});x.parcours.forEach(function(p){var li=el('li'),a=el('a');a.href=p.lien;a.target='_blank';a.rel='noopener';
   a.innerHTML='<span class="dot"></span><span class="pn"></span><span class="pk"></span>'+EXT;
   a.querySelector('.dot').style.background=p.couleur;a.querySelector('.pn').textContent=p.nom;a.querySelector('.pk').textContent=p.profil;
   li.appendChild(a);li.appendChild(el('span','pw',p.raison));L.appendChild(li);});
   document.getElementById('id-c').style.display=x.chasse?'block':'none';L.style.marginBottom=x.chasse?'0':'16px';}
  if(!Dg.open)Dg.showModal();Dg.querySelector('.db').scrollTop=0;}
+function vue(v){var Dg=document.getElementById('seance');Dg.dataset.vue=v;Dg.querySelector('.db').scrollTop=0;document.getElementById(v==='idees'?'id-bk':'id-go').focus();}
+document.getElementById('id-go').addEventListener('click',function(){vue('idees');});document.getElementById('id-bk').addEventListener('click',function(){vue('seance');});
 ['id-p','id-n'].forEach(function(b){document.getElementById(b).addEventListener('click',function(ev){ev.stopPropagation();if(this.dataset.k)seance(this.dataset.k);});});
 document.getElementById('seance').addEventListener('keydown',function(ev){if(ev.key==='ArrowLeft'||ev.key==='ArrowRight'){var b=document.getElementById(ev.key==='ArrowLeft'?'id-p':'id-n');if(b.dataset.k){ev.preventDefault();seance(b.dataset.k);}}});
 document.addEventListener('click',function(ev){var c=ev.target.closest('[data-d]');if(c)seance(c.dataset.d,c.classList.contains('idb'));var Dg=document.getElementById('seance');if(ev.target===Dg)Dg.close();});
