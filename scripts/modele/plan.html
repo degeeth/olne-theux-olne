@@ -138,7 +138,7 @@ dialog#seance::backdrop{background:rgba(15,23,42,.5)}
 #seance.course .dh{border-bottom-color:var(--race)}
 #seance .dj{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;font-size:12px;font-weight:600;color:var(--surface-alt)}
 #seance .bd{font-size:12px;font-weight:600;border-radius:var(--radius);padding:0 8px;line-height:20px}
-#seance .bd.rel{background:var(--primary);color:var(--on-primary)}#seance .bd.opt{background:transparent;color:var(--surface);box-shadow:inset 0 0 0 1px var(--surface-alt)}
+#seance .bd.rel{background:var(--primary);color:var(--on-primary)}#seance .bd.opt{flex:none;align-self:center;background:transparent;color:var(--surface);box-shadow:inset 0 0 0 1px var(--surface-alt)}
 #seance h3{color:var(--surface);font-size:18px;line-height:1.3;margin-top:2px}
 #seance .dx{align-self:flex-start;background:none;border:0;color:var(--surface);cursor:pointer;padding:4px;border-radius:var(--radius);line-height:0}#seance .dx:hover{background:var(--night-hover)}
 #seance .db{max-height:calc(100vh - 220px);overflow:auto}
@@ -383,7 +383,7 @@ o.push("<section id='view-race'><h2 class='sec'>"+esc(R.titre)+"</h2><p class='r
 o.push("<aside class='cheer'><b>"+esc(T.encouragement.titre)+"</b><p>"+esc(T.encouragement.texte)+"</p></aside></main></div>");
 // fenêtre de détail d'une séance
 var C=T.chasse;
-o.push("<dialog id='seance' aria-labelledby='id-t'><div class='dh'><span class='hi' id='id-i'></span><div><span class='dj'><span id='id-j'></span><span class='bd rel' id='id-r'></span><span class='bd opt' id='id-o'>"+esc(T.option)+"</span></span><h3 id='id-t'></h3></div><span id='id-lg'></span>"
+o.push("<dialog id='seance' aria-labelledby='id-t'><div class='dh'><span class='hi' id='id-i'></span><div><span class='dj'><span id='id-j'></span><span class='bd rel' id='id-r'></span></span><h3 id='id-t'></h3></div><span class='bd opt' id='id-o'>"+esc(T.option)+"</span><span id='id-lg'></span>"
  +"<button class='dx' onclick='document.getElementById(\"seance\").close()' aria-label='"+esc(T.fermer)+"'>"+ic('x',18)+"</button></div><div class='db'>"
  +"<div id='id-main'><div class='kv' id='id-k'></div>"
  +"<div id='id-sw'><p class='dl'>"+ic('list-ordered',14)+esc(T.deroule)+"</p><ol class='st' id='id-st'></ol></div>"
