@@ -12,6 +12,7 @@
    "home": "Accueil",
    "cal": "Calendrier",
    "tl": "Timeline",
+   "race": "Course",
    "help": "Aide"
   },
   "accueil": "Accueil",
@@ -53,6 +54,7 @@
   "navigation": "Navigation",
   "consignes": "Consignes",
   "deroule": "Déroulé",
+  "infos_pratiques": "Infos pratiques",
   "options": {
    "titre": "Séances en option",
    "texte": "Les séances marquées « (option) » peuvent sauter selon la fatigue ou l'agenda. Dans le doute, mieux vaut un repos de plus qu'une séance de trop."
@@ -3971,5 +3973,165 @@
     }
    ]
   }
+ },
+ "plan_course": {
+  "titre": "Plan de course",
+  "sous_titre": "Olne-Theux-Olne, objectif 4 h 00",
+  "infos": [
+   [
+    "Date",
+    "Dimanche 14 mars 2027, départ à 9 h 00"
+   ],
+   [
+    "Lieu",
+    "Hall omnisport d'Olne, Chemin des Écoliers 5, 4877 Olne (départ et arrivée)"
+   ],
+   [
+    "Parcours",
+    "35 km pour environ 1 200 m D+, en boucle par Theux"
+   ],
+   [
+    "Ravitaillements",
+    "Theux, vers la mi-course, et l'arrivée à Olne"
+   ],
+   [
+    "Inscription",
+    "Préinscription 15 € jusqu'au jeudi 11 mars 2027 à 23 h (Global Pacing), 20 € sur place"
+   ]
+  ],
+  "passages": {
+   "titre": "Temps de passage pour 4 h 00",
+   "colonnes": [
+    "Point",
+    "Km",
+    "Temps",
+    "Heure"
+   ],
+   "lignes": [
+    [
+     "Km 5",
+     "5",
+     "34 min",
+     "9 h 34"
+    ],
+    [
+     "Km 10",
+     "10",
+     "1 h 07",
+     "10 h 07"
+    ],
+    [
+     "Theux (ravito)",
+     "17,5",
+     "1 h 58",
+     "10 h 58"
+    ],
+    [
+     "Km 25",
+     "25",
+     "2 h 50",
+     "11 h 50"
+    ],
+    [
+     "Km 30",
+     "30",
+     "3 h 25",
+     "12 h 25"
+    ],
+    [
+     "Arrivée à Olne",
+     "35",
+     "4 h 00",
+     "13 h 00"
+    ]
+   ],
+   "note": "Aller à 6 min 45 s/km, retour à 6 min 58 s/km : un léger ralentissement au retour est normal en trail."
+  },
+  "nutrition": {
+   "titre": "Manger et boire",
+   "colonnes": [
+    "Heure",
+    "Temps",
+    "Quoi"
+   ],
+   "lignes": [
+    [
+     "9 h 40",
+     "40 min",
+     "Gel, barre ou pâte de fruit"
+    ],
+    [
+     "10 h 25",
+     "1 h 25",
+     "Gel, barre ou pâte de fruit"
+    ],
+    [
+     "10 h 58",
+     "1 h 58",
+     "Ravito de Theux : remplir la flasque, manger"
+    ],
+    [
+     "11 h 40",
+     "2 h 40",
+     "Gel, barre ou pâte de fruit"
+    ],
+    [
+     "12 h 20",
+     "3 h 20",
+     "Gel, barre ou pâte de fruit"
+    ]
+   ],
+   "note": "Boire 2 ou 3 gorgées toutes les 15 min, même sans soif. Tester exactement ces produits lors des sorties longues."
+  },
+  "phases": {
+   "titre": "Stratégie",
+   "liste": [
+    {
+     "titre": "Du départ à Theux",
+     "texte": "Première heure en retenue : au Trail de Noël, le départ était trop rapide. 6 à 7 min/km selon le relief, marche dans les côtes raides, effort 5/10. Vise Theux vers 1 h 58 sans t'être mise dans le rouge."
+    },
+    {
+     "titre": "Ravitaillement de Theux",
+     "texte": "2 à 3 min maximum : remplis la flasque, mange, puis repars en marchant le temps de finir."
+    },
+    {
+     "titre": "De Theux à l'arrivée",
+     "texte": "Garde le même effort, l'allure baisse un peu (environ 7 min/km). À partir du km 25, si les jambes répondent, relance sur le plat et dans les descentes."
+    },
+    {
+     "titre": "Si le plan déraille",
+     "texte": "Plus de 10 min de retard à Theux ou mauvaises sensations : oublie le chrono et cours à l'effort. Finir avec plaisir reste l'objectif."
+    }
+   ]
+  },
+  "materiel": {
+   "titre": "Matériel obligatoire",
+   "liste": [
+    "Téléphone portable",
+    "Couverture de survie",
+    "Gobelet ou flasque personnel : aucun gobelet aux ravitaillements"
+   ]
+  },
+  "veille": {
+   "titre": "La veille",
+   "liste": [
+    "Préparer le sac, le dossard et le matériel obligatoire",
+    "Repas du soir riche en glucides (pâtes, riz), sans excès",
+    "Se coucher tôt"
+   ]
+  },
+  "matin": {
+   "titre": "Le matin",
+   "liste": [
+    "Petit-déjeuner vers 6 h 00, 3 h avant le départ",
+    "Arriver vers 8 h 15 pour le retrait du dossard",
+    "10 min d'échauffement très facile vers 8 h 45"
+   ]
+  },
+  "profil": {
+   "titre": "Profil du parcours",
+   "texte": "La trace GPX du nouveau parcours en boucle n'est pas encore publiée. Les temps de passage sont calculés sans le relief : dès qu'elle sera disponible, ils seront ajustés aux côtes et aux descentes."
+  },
+  "source": "Infos de l'organisateur (courirpourleplaisir.be), à revérifier la semaine de la course."
  }
 }

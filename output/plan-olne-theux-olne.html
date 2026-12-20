@@ -193,6 +193,16 @@ ul.cs li::before{content:"";position:absolute;left:4px;top:8px;width:6px;height:
 .cell .logo{margin-left:auto;height:16px;padding:0;background:none;border-radius:0}.row .logo{position:absolute;top:50%;right:16px;transform:translateY(-50%)}.row.xrun .what{padding-right:96px}
 .jc .logo{position:absolute;top:51px;right:16px}.jc.xrun .jb{padding-right:84px}.hitem{position:relative}.hitem .logo{position:absolute;top:21px;right:12px}.hitem.xrun h3{padding-right:84px}
 #seance .lg{flex:none;align-self:center;height:28px}
+/* plan de course */
+.rs{color:var(--muted);font-size:13px;margin:-8px 0 16px}#view-race>.rs:last-child{margin:0}
+.rn{font-size:13px;color:var(--muted);margin:8px 0 0}
+dl.ri{display:grid;grid-template-columns:120px minmax(0,1fr);gap:6px 16px;margin:0}dl.ri dt{font-weight:600;color:var(--ink)}dl.ri dd{margin:0}
+ol.ph{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px;counter-reset:ph}
+#view-race .two{row-gap:0}#view-race table.t td:not(:last-child){white-space:nowrap}
+ol.ph li{counter-increment:ph;position:relative;padding:12px 12px 12px 48px;background:var(--surface-soft);border-radius:var(--radius)}
+ol.ph li::before{content:counter(ph);position:absolute;left:12px;top:12px;width:24px;height:24px;border-radius:9999px;background:var(--primary);color:var(--on-primary);font:700 13px/24px var(--display);text-align:center}
+ol.ph li b{display:block;font-family:var(--display);color:var(--ink);margin-bottom:2px}
+@media screen and (max-width:640px){dl.ri{grid-template-columns:1fr;gap:0 0}dl.ri dd{margin-bottom:8px}ol.ph{grid-template-columns:1fr}}
 /* aide */
 .help{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:24px}
 .hitem{background:var(--surface);border-radius:var(--radius);box-shadow:var(--shadow-card);padding:16px;display:grid;grid-template-columns:40px minmax(0,1fr);gap:4px 12px;align-items:start;align-content:start}
@@ -202,7 +212,7 @@ ul.cs li::before{content:"";position:absolute;left:4px;top:8px;width:6px;height:
 .cheer{background:var(--primary-soft);border:1px solid var(--primary-line);border-radius:var(--radius);padding:16px 24px;margin-top:24px;color:var(--ink)}.cheer b{display:block;font-family:var(--display);font-size:18px;font-weight:700}.cheer p{margin:6px 0 0;font-size:14px}
 /* responsive : tablette */
 /* un seul écran visible à la fois : accueil, calendrier ou timeline */
-@media screen{body:not([data-v=help]) #view-help,#view-cal .legend,#view-cal .calnote,body:not([data-v=home]) #view-home,body:not([data-v=home]) .cheer,body:not([data-v=cal]) #view-cal,body:not([data-v=tl]) #view-tl{display:none}}
+@media screen{body:not([data-v=help]) #view-help,#view-cal .legend,#view-cal .calnote,body:not([data-v=home]) #view-home,body:not([data-v=home]) .cheer,body:not([data-v=cal]) #view-cal,body:not([data-v=tl]) #view-tl,body:not([data-v=race]) #view-race{display:none}}
 .cell .dn{display:none}
 .cell .t{hyphens:auto;-webkit-hyphens:auto;overflow-wrap:break-word}
 @media screen and (max-width:1024px){
@@ -254,6 +264,7 @@ ul.cs li::before{content:"";position:absolute;left:4px;top:8px;width:6px;height:
  #view-cal,#view-tl{display:block!important}
  #view-help,#view-cal{break-before:page}.help{gap:6px;margin-bottom:8px}.hitem{box-shadow:none;border:1px solid var(--border);padding:6px 10px;grid-template-columns:28px minmax(0,1fr);break-inside:avoid}.hitem .hi{width:28px;height:28px}.hitem h3{font-size:13px}.hitem p{font-size:12px;line-height:1.35}#view-help .zones{display:none}#view-help h2.sec{font-size:18px;margin:0 0 8px}#view-help .card{padding:8px 16px;margin-bottom:8px}#view-help table.t td,#view-help table.t th{padding:3px 12px}
  #view-cal{break-before:page}#view-tl{break-before:page}
+ #view-race{display:block!important;break-before:page}#view-race .card{margin-bottom:10px;padding:10px 16px;break-inside:avoid}#view-race .two{gap:10px}ol.ph li{background:none;border:1px solid var(--border);break-inside:avoid}
  .cal{border-spacing:2px}.cal tr{break-inside:avoid}.cal th.wk{width:130px}
  .cal td.wk{padding:1px 4px;line-height:1.3}.cal td.wk .v{display:none}.cell{height:auto;padding:2px 6px;line-height:1.25}.cell .t{font-size:12px;line-height:1.25;margin:0}.cell .top{line-height:1.2}
  #view-cal h2.sec{font-size:18px;margin:0 0 4px}.calnote{display:none}#view-cal .legend{margin:0 0 4px}
@@ -296,6 +307,7 @@ o.push("<header class='bar'><div class='in'><h1>"+T.titre.map(esc).join('<br>')+
  +"<button id='b-home' class='btn on' onclick='show(\"home\")'>"+ic('house',16)+esc(T.nav.home)+"</button>"
  +"<button id='b-cal' class='btn' onclick='show(\"cal\")'>"+ic('calendar-days',16)+esc(T.nav.cal)+"</button>"
  +"<button id='b-tl' class='btn' onclick='show(\"tl\")'>"+ic('list',16)+esc(T.nav.tl)+"</button>"
+ +"<button id='b-race' class='btn' onclick='show(\"race\")'>"+ic('flag',16)+esc(T.nav.race)+"</button>"
  +"<button id='b-help' class='btn' onclick='show(\"help\")'>"+ic('circle-help',16)+esc(T.nav.help)+"</button>"
  +"</nav><div class='cd'><span class='l'>"+ic('flag',14)+esc(T.avant_course)+"</span><b class='cd-j'></b><span class='pg'><i class='cd-p'></i></span><span class='s cd-s'></span><span class='nx cd-nx'><span class='nh'><span>"+esc(T.prochaine_course)+"</span><span class='q cd-nq'></span></span><b class='cd-nxt'></b></span></div></div>"
  +"<main class='wrap'>");
@@ -344,6 +356,17 @@ D.semaines.forEach(function(w){
  o.push("</article>");
 });
 o.push("</div></section>");
+// plan de course
+var R=D.plan_course;
+function tableau(x){return "<div class='card'><h2>"+esc(x.titre)+"</h2><table class='t'><tr>"+x.colonnes.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+"</tr>"
+ +x.lignes.map(function(l){return '<tr>'+l.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+"</table><p class='rn'>"+esc(x.note)+"</p></div>";}
+function liste(x){return "<div class='card'><h2>"+esc(x.titre)+"</h2><ul>"+x.liste.map(function(l){return '<li>'+esc(l)+'</li>';}).join('')+"</ul></div>";}
+o.push("<section id='view-race'><h2 class='sec'>"+esc(R.titre)+"</h2><p class='rs'>"+esc(R.sous_titre)+"</p>"
+ +"<div class='two'><div class='card'><h2>"+esc(T.infos_pratiques)+"</h2><dl class='ri'>"+R.infos.map(function(i){return '<dt>'+esc(i[0])+'</dt><dd>'+esc(i[1])+'</dd>';}).join('')+"</dl></div>"+liste(R.materiel)+"</div>"
+ +"<div class='two'>"+tableau(R.passages)+tableau(R.nutrition)+"</div>"
+ +"<div class='card'><h2>"+esc(R.phases.titre)+"</h2><ol class='ph'>"+R.phases.liste.map(function(p){return '<li><b>'+esc(p.titre)+'</b>'+esc(p.texte)+'</li>';}).join('')+"</ol></div>"
+ +"<div class='two'>"+liste(R.veille)+liste(R.matin)+"</div>"
+ +"<div class='card'><h2>"+esc(R.profil.titre)+"</h2><p class='rn' style='margin:0'>"+esc(R.profil.texte)+"</p></div><p class='rs'>"+esc(R.source)+"</p></section>");
 o.push("<aside class='cheer'><b>"+esc(T.encouragement.titre)+"</b><p>"+esc(T.encouragement.texte)+"</p></aside></main></div>");
 // fenêtre de détail d'une séance
 var C=T.chasse;
@@ -397,7 +420,7 @@ function carte(lab,k){var s=S[k],c=el('div','jc '+s.type);
 function semaine(v){if(TODAY<FIRST||TODAY>LAST)return;var w=document.querySelector('#view-'+v+' [data-j="'+TODAY+'"]');if(!w)return;
  var a=w.closest('[data-w]');if(!a)return;var r=a.getBoundingClientRect();if(v==='tl'){window.scrollTo({top:Math.max(0,r.top+window.scrollY-16)});}else if(r.bottom>window.innerHeight-90||r.top<0){window.scrollTo({top:Math.max(0,r.top+window.scrollY-window.innerHeight/2+r.height/2)});}}
 // écrans
-var VUES=['home','help','cal','tl'];
+var VUES=['home','help','cal','tl','race'];
 function show(v,init){if(VUES.indexOf(v)<0)v='home';document.body.dataset.v=v;
  VUES.forEach(function(b){document.getElementById('b-'+b).classList.toggle('on',b===v);});
  try{localStorage.setItem(T.stockage,v);}catch(e){}if(!init)window.scrollTo({top:0});if(v==='cal'||v==='tl')semaine(v);}

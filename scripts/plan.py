@@ -236,6 +236,41 @@ SL_IDEES = {
 # Chasse en battue au bois : jusqu'au 31 janvier. Avant cette date, vérifier les fermetures.
 CHASSE_FIN = dt.date(2027, 1, 31)
 CHASSE_URL = "https://chasseonweb.be"
+
+# Plan de course Olne-Theux-Olne (écran « Course » du HTML et page du PDF).
+# Sources (20/12/2026) : courirpourleplaisir.be (Cercle Sportif Olnois, organisateur), gotrail.run, followmysport.com.
+# Trace GPX pas encore publiée (parcours modifié, en boucle) : temps de passage sans profil, à ajuster quand elle sortira.
+COURSE = {
+    "depart": (9, 0),                      # heure de départ
+    "objectif_min": 240,                   # 4 h 00
+    "theux_km": 17.5, "total_km": 35,      # ravito de Theux vers la mi-course
+    "aller_min": 118,                      # passage visé à Theux : 1 h 58
+    "points": [(5, "Km 5"), (10, "Km 10"), (17.5, "Theux (ravito)"), (25, "Km 25"), (30, "Km 30"), (35, "Arrivée à Olne")],
+    "repas_min": [40, 85, 118, 160, 200],  # prises alimentaires (minutes de course) ; 118 = ravito de Theux
+    "infos": [
+        ("Date", "Dimanche 14 mars 2027, départ à 9 h 00"),
+        ("Lieu", "Hall omnisport d'Olne, Chemin des Écoliers 5, 4877 Olne (départ et arrivée)"),
+        ("Parcours", "35 km pour environ 1 200 m D+, en boucle par Theux"),
+        ("Ravitaillements", "Theux, vers la mi-course, et l'arrivée à Olne"),
+        ("Inscription", "Préinscription 15 € jusqu'au jeudi 11 mars 2027 à 23 h (Global Pacing), 20 € sur place"),
+    ],
+    "materiel": ["Téléphone portable", "Couverture de survie",
+                 "Gobelet ou flasque personnel : aucun gobelet aux ravitaillements"],
+    "phases": [
+        ("Du départ à Theux", "Première heure en retenue : au Trail de Noël, le départ était trop rapide. 6 à 7 min/km selon le relief, marche dans les côtes raides, effort 5/10. Vise Theux vers 1 h 58 sans t'être mise dans le rouge."),
+        ("Ravitaillement de Theux", "2 à 3 min maximum : remplis la flasque, mange, puis repars en marchant le temps de finir."),
+        ("De Theux à l'arrivée", "Garde le même effort, l'allure baisse un peu (environ 7 min/km). À partir du km 25, si les jambes répondent, relance sur le plat et dans les descentes."),
+        ("Si le plan déraille", "Plus de 10 min de retard à Theux ou mauvaises sensations : oublie le chrono et cours à l'effort. Finir avec plaisir reste l'objectif."),
+    ],
+    "veille": ["Préparer le sac, le dossard et le matériel obligatoire",
+               "Repas du soir riche en glucides (pâtes, riz), sans excès",
+               "Se coucher tôt"],
+    "matin": ["Petit-déjeuner vers 6 h 00, 3 h avant le départ",
+              "Arriver vers 8 h 15 pour le retrait du dossard",
+              "10 min d'échauffement très facile vers 8 h 45"],
+    "profil": "La trace GPX du nouveau parcours en boucle n'est pas encore publiée. Les temps de passage sont calculés sans le relief : dès qu'elle sera disponible, ils seront ajustés aux côtes et aux descentes.",
+    "source": "Infos de l'organisateur (courirpourleplaisir.be), à revérifier la semaine de la course.",
+}
 TODAY = dt.date(2026, 12, 13)
 
 # ------------------------------------------------------------------ Markdown

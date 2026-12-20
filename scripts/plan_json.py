@@ -42,7 +42,7 @@ TEXTES = {
     "periode": "14 déc. 2026 au 14 mars 2027, 13 semaines",
     "pdf": NOM + ".pdf",
     "stockage": "olne-vue",
-    "nav": {"home": "Accueil", "cal": "Calendrier", "tl": "Timeline", "help": "Aide"},
+    "nav": {"home": "Accueil", "cal": "Calendrier", "tl": "Timeline", "race": "Course", "help": "Aide"},
     "accueil": "Accueil", "aide": "Aide", "calendrier": "Vue calendrier", "timeline": "Timeline verticale",
     "avant_course": "Avant la course", "prochaine_course": "Prochaine course",
     "telecharger": "Télécharger le PDF", "imprimer": "Imprimer",
@@ -55,7 +55,7 @@ TEXTES = {
     "calnote": "Repos : on ne fait rien. Récupération : séance légère de mobilité et d'étirements. Le détail de chaque séance est dans la timeline.",
     "idees": "Idées de parcours", "idees_pour": "Idées de parcours pour le {j}", "detail_du": "Détail de la séance du {j}",
     "seance_du": "Séance du {j}", "idees_titre": "Idées de parcours Extratrail, balisés en permanence :",
-    "option": "Option", "fermer": "Fermer", "navigation": "Navigation", "consignes": "Consignes", "deroule": "Déroulé",
+    "option": "Option", "fermer": "Fermer", "navigation": "Navigation", "consignes": "Consignes", "deroule": "Déroulé", "infos_pratiques": "Infos pratiques",
     "options": {"titre": "Séances en option", "texte": "Les séances marquées « (option) » peuvent sauter selon la fatigue ou l'agenda. Dans le doute, mieux vaut un repos de plus qu'une séance de trop."},
     "hypotheses": "Hypothèses de cette première version",
     "zones": {"titre": "Intensités (effort sur 10)", "colonnes": ["Zone", "Effort", "Repère"]},
@@ -139,6 +139,54 @@ def fiche(d, t, ti, de):
             "tuiles": [{"icone": ic, "libelle": l, "valeur": v} for ic, l, v in kv], "etapes": st, "consignes": phrases}
 
 
+# ------------------------------------------------------------------ plan de course
+def _duree(m):
+    """118 -> 1 h 58 ; 34 -> 34 min"""
+    m = int(round(m))
+    return f"{m // 60} h {m % 60:02d}" if m >= 60 else f"{m} min"
+
+
+def _heure(m):
+    """minutes depuis le départ -> heure de passage (10 h 58)"""
+    h0, m0 = P.COURSE["depart"]
+    t = h0 * 60 + m0 + int(round(m))
+    return f"{t // 60} h {t % 60:02d}"
+
+
+def _allure(minutes, km):
+    s = round(minutes * 60 / km)
+    return f"{s // 60} min {s % 60:02d} s/km"
+
+
+def plan_course():
+    C = P.COURSE
+    tk, tot, aller, obj = C["theux_km"], C["total_km"], C["aller_min"], C["objectif_min"]
+    retour = obj - aller
+
+    def temps(km):  # allure constante sur l'aller, puis sur le retour
+        return km * aller / tk if km <= tk else aller + (km - tk) * retour / (tot - tk)
+    passages = [[nom, str(km).replace(".", ","), _duree(temps(km)), _heure(temps(km))] for km, nom in C["points"]]
+    repas = []
+    for m in C["repas_min"]:
+        quoi = "Ravito de Theux : remplir la flasque, manger" if m == aller else "Gel, barre ou pâte de fruit"
+        repas.append([_heure(m), _duree(m), quoi])
+    return {
+        "titre": "Plan de course", "sous_titre": "Olne-Theux-Olne, objectif " + _duree(obj),
+        "infos": [list(x) for x in C["infos"]],
+        "passages": {"titre": "Temps de passage pour " + _duree(obj),
+                     "colonnes": ["Point", "Km", "Temps", "Heure"], "lignes": passages,
+                     "note": f"Aller à {_allure(aller, tk)}, retour à {_allure(retour, tot - tk)} : un léger ralentissement au retour est normal en trail."},
+        "nutrition": {"titre": "Manger et boire", "colonnes": ["Heure", "Temps", "Quoi"], "lignes": repas,
+                      "note": "Boire 2 ou 3 gorgées toutes les 15 min, même sans soif. Tester exactement ces produits lors des sorties longues."},
+        "phases": {"titre": "Stratégie", "liste": [{"titre": a, "texte": b} for a, b in C["phases"]]},
+        "materiel": {"titre": "Matériel obligatoire", "liste": C["materiel"]},
+        "veille": {"titre": "La veille", "liste": C["veille"]},
+        "matin": {"titre": "Le matin", "liste": C["matin"]},
+        "profil": {"titre": "Profil du parcours", "texte": C["profil"]},
+        "source": C["source"],
+    }
+
+
 # ------------------------------------------------------------------ données
 def donnees():
     semaines, courses = [], []
@@ -172,6 +220,7 @@ def donnees():
         "semaines": semaines,
         "courses": courses,
         "idees": idees,
+        "plan_course": plan_course(),
     }
 
 
