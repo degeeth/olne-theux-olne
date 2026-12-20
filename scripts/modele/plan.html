@@ -307,7 +307,7 @@ o.push("<header class='bar'><div class='in'><h1>"+T.titre.map(esc).join('<br>')+
  +"<button id='b-home' class='btn on' onclick='show(\"home\")'>"+ic('house',16)+esc(T.nav.home)+"</button>"
  +"<button id='b-cal' class='btn' onclick='show(\"cal\")'>"+ic('calendar-days',16)+esc(T.nav.cal)+"</button>"
  +"<button id='b-tl' class='btn' onclick='show(\"tl\")'>"+ic('list',16)+esc(T.nav.tl)+"</button>"
- +"<button id='b-race' class='btn' onclick='show(\"race\")'>"+ic('flag',16)+esc(T.nav.race)+"</button>"
+ +(D.plan_course?"<button id='b-race' class='btn' onclick='show(\"race\")'>"+ic('flag',16)+esc(T.nav.race)+"</button>":'')
  +"<button id='b-help' class='btn' onclick='show(\"help\")'>"+ic('circle-help',16)+esc(T.nav.help)+"</button>"
  +"</nav><div class='cd'><span class='l'>"+ic('flag',14)+esc(T.avant_course)+"</span><b class='cd-j'></b><span class='pg'><i class='cd-p'></i></span><span class='s cd-s'></span><span class='nx cd-nx'><span class='nh'><span>"+esc(T.prochaine_course)+"</span><span class='q cd-nq'></span></span><b class='cd-nxt'></b></span></div></div>"
  +"<main class='wrap'>");
@@ -357,7 +357,7 @@ D.semaines.forEach(function(w){
 });
 o.push("</div></section>");
 // plan de course
-var R=D.plan_course;
+var R=D.plan_course;if(R){
 function tableau(x){return "<div class='card'><h2>"+esc(x.titre)+"</h2><table class='t'><tr>"+x.colonnes.map(function(c){return '<th>'+esc(c)+'</th>';}).join('')+"</tr>"
  +x.lignes.map(function(l){return '<tr>'+l.map(function(c){return '<td>'+esc(c)+'</td>';}).join('')+'</tr>';}).join('')+"</table><p class='rn'>"+esc(x.note)+"</p></div>";}
 function liste(x){return "<div class='card'><h2>"+esc(x.titre)+"</h2><ul>"+x.liste.map(function(l){return '<li>'+esc(l)+'</li>';}).join('')+"</ul></div>";}
@@ -366,7 +366,7 @@ o.push("<section id='view-race'><h2 class='sec'>"+esc(R.titre)+"</h2><p class='r
  +"<div class='two'>"+tableau(R.passages)+tableau(R.nutrition)+"</div>"
  +"<div class='card'><h2>"+esc(R.phases.titre)+"</h2><ol class='ph'>"+R.phases.liste.map(function(p){return '<li><b>'+esc(p.titre)+'</b>'+esc(p.texte)+'</li>';}).join('')+"</ol></div>"
  +"<div class='two'>"+liste(R.veille)+liste(R.matin)+"</div>"
- +"<div class='card'><h2>"+esc(R.profil.titre)+"</h2><p class='rn' style='margin:0'>"+esc(R.profil.texte)+"</p></div><p class='rs'>"+esc(R.source)+"</p></section>");
+ +"<div class='card'><h2>"+esc(R.profil.titre)+"</h2><p class='rn' style='margin:0'>"+esc(R.profil.texte)+"</p></div><p class='rs'>"+esc(R.source)+"</p></section>");}
 o.push("<aside class='cheer'><b>"+esc(T.encouragement.titre)+"</b><p>"+esc(T.encouragement.texte)+"</p></aside></main></div>");
 // fenêtre de détail d'une séance
 var C=T.chasse;
@@ -420,7 +420,7 @@ function carte(lab,k){var s=S[k],c=el('div','jc '+s.type);
 function semaine(v){if(TODAY<FIRST||TODAY>LAST)return;var w=document.querySelector('#view-'+v+' [data-j="'+TODAY+'"]');if(!w)return;
  var a=w.closest('[data-w]');if(!a)return;var r=a.getBoundingClientRect();if(v==='tl'){window.scrollTo({top:Math.max(0,r.top+window.scrollY-16)});}else if(r.bottom>window.innerHeight-90||r.top<0){window.scrollTo({top:Math.max(0,r.top+window.scrollY-window.innerHeight/2+r.height/2)});}}
 // écrans
-var VUES=['home','help','cal','tl','race'];
+var VUES=['home','help','cal','tl'].concat(D.plan_course?['race']:[]);
 function show(v,init){if(VUES.indexOf(v)<0)v='home';document.body.dataset.v=v;
  VUES.forEach(function(b){document.getElementById('b-'+b).classList.toggle('on',b===v);});
  try{localStorage.setItem(T.stockage,v);}catch(e){}if(!init)window.scrollTo({top:0});if(v==='cal'||v==='tl')semaine(v);}

@@ -220,8 +220,7 @@ def donnees():
         "semaines": semaines,
         "courses": courses,
         "idees": idees,
-        "plan_course": plan_course(),
-    }
+    } | ({"plan_course": plan_course()} if P.COURSE["publie"] else {})
 
 
 def icones_utilisees(data):

@@ -58,6 +58,7 @@ Ce dossier contient le plan d'entraînement de Thomas pour le trail Olne-Theux-O
 
 ## Plan de course (écran « Course »)
 
+- **Masqué pour l'instant** (demande de Thomas, il le publiera au moment voulu) : `COURSE["publie"] = False` dans `plan.py`. Le plan de course n'est alors pas écrit dans le JSON publié, et l'entrée de menu, l'écran et la page du PDF disparaissent. Pour le publier : passer à `True`, `./build.sh`, commit et push.
 - Données dans `COURSE` de `plan.py` (heure de départ, objectif, km du ravito de Theux, passage visé à Theux, points de passage, minutes des prises alimentaires, infos pratiques, matériel obligatoire, stratégie, veille, matin) ; `plan_course()` de `plan_json.py` calcule les temps et heures de passage (allure constante sur l'aller puis sur le retour) et les heures des prises alimentaires.
 - Sources : courirpourleplaisir.be (organisateur), gotrail.run, followmysport.com, consultées le 20/12/2026. Date confirmée : 14/03/2027, départ 9 h (une FAQ de followmysport dit 7 mars : coquille).
 - La trace GPX du nouveau parcours en boucle n'est pas publiée : pas de profil, temps de passage sans relief. Quand elle sortira (ou si Thomas fournit un GPX), ajouter le profil et ajuster les passages aux côtes.

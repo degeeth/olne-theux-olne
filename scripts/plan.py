@@ -241,6 +241,7 @@ CHASSE_URL = "https://chasseonweb.be"
 # Sources (20/12/2026) : courirpourleplaisir.be (Cercle Sportif Olnois, organisateur), gotrail.run, followmysport.com.
 # Trace GPX pas encore publiée (parcours modifié, en boucle) : temps de passage sans profil, à ajuster quand elle sortira.
 COURSE = {
+    "publie": False,                       # False : écran « Course » masqué (absent du JSON, du menu et du PDF)
     "depart": (9, 0),                      # heure de départ
     "objectif_min": 240,                   # 4 h 00
     "theux_km": 17.5, "total_km": 35,      # ravito de Theux vers la mi-course
