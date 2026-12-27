@@ -97,7 +97,7 @@ output/
   plan-olne-theux-olne.pdf / .docx / .md
 data/
   base-seances.md    base de données des entraînements possibles (ID QUA-03, SL-05...), à enrichir pour les futurs plans
-  gpx/               traces GPX des sorties et courses de l'athlète (dont le Trail de Noël d'Hombourg du 19/12/2026)
+  AAAA-MM-JJ/        un dossier par sortie ou course : trace GPX et analyse .md (dont 2026-12-19, Trail de Noël d'Hombourg)
 ```
 
 ## Base de séances
@@ -106,7 +106,7 @@ data/
 
 ## Traces GPX de l'athlète
 
-`data/gpx/` contient les fichiers GPX des sorties et courses réellement courues par l'athlète. Pour l'instant : `Trail_de_Noël_de_Hombourg_.gpx`, la trace du Trail de Noël d'Hombourg couru le samedi 19/12/2026 (course test de départ, référence du plan), avec ses données par tour de 1 km (allure, VAP, dénivelé, FC) dans `Trail_de_Noël_de_Hombourg_.md`. Chaque GPX ajouté peut avoir son fichier `.md` du même nom avec ce tableau. Ils servent de référence pour ajuster le plan (allure réelle, D+, durée) et ne sont pas publiés sur GitHub.
+`data/` contient un dossier par sortie ou course réellement courue, nommé par sa date (`data/AAAA-MM-JJ/`), avec le GPX et un fichier `.md` du même nom : résumé, données par tour de 1 km (allure, VAP, dénivelé, FC) et analyse par rapport à la séance prévue. Pour l'instant : `2026-12-19` (Trail de Noël d'Hombourg, course test de départ, référence du plan) et `2026-12-27` (première sortie longue). Ils servent de référence pour ajuster le plan (allure réelle, D+, durée) et ne sont pas publiés sur GitHub.
 
 ## Modifier le plan
 
