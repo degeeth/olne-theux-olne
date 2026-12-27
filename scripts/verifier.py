@@ -5,8 +5,9 @@ Usage : python3 scripts/verifier.py output
 Code de sortie 1 si une vérification échoue. Les vérifications impossibles
 (outil absent) sont signalées comme ignorées, sans faire échouer le build.
 """
-import datetime as dt, json, os, re, shutil, subprocess, sys
+import datetime as dt, glob, json, os, re, shutil, subprocess, sys
 sys.path.insert(0, os.path.dirname(__file__))
+import donnees
 import plan as P
 
 ICI = os.path.dirname(os.path.abspath(__file__))
@@ -23,9 +24,7 @@ def verifier_typo(out):
     """Ni tiret cadratin ni point médian, ancien nom Xrun, formule interdite."""
     fichiers = [os.path.join(out, "plan-olne-theux-olne.html"), os.path.join(out, "plan-olne-theux-olne.json"),
                 os.path.join(out, "plan-olne-theux-olne.md"), os.path.join(ICI, "plan.py"), os.path.join(ICI, "plan_json.py")]
-    base = os.path.join(RACINE, "data", "base-seances.md")
-    if os.path.exists(base):
-        fichiers.append(base)
+    fichiers += glob.glob(os.path.join(RACINE, "data", "**", "*.md"), recursive=True)
     for f in fichiers:
         if not os.path.exists(f):
             erreurs.append(f"fichier absent : {os.path.relpath(f, RACINE)}")
@@ -127,6 +126,8 @@ def main():
     out = sys.argv[1] if len(sys.argv) > 1 else "output"
     verifier_typo(out)
     verifier_donnees()
+    if os.path.isdir(donnees.DATA):  # data/ n'est pas publié
+        erreurs.extend(donnees.main())
     verifier_icones(out)
     verifier_modele(out)
     verifier_pdf(out)

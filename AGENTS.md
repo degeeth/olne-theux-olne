@@ -84,7 +84,7 @@ scripts/
   plan_json.py       produit les données JSON de la page (séances, fiches de détail, idées de parcours, textes de l'interface) et icones.json, copie le modèle HTML
   modele/plan.html   page HTML GÉNÉRIQUE (CSS + rendu JS, aucune donnée) : charge le JSON de même nom et icones.json
   modele/xrunmove.webp  logo XrunMove allégé (2,9 Ko), affiché pour les séances XrunMove (`LOGO` dans plan_json.py) : cases du calendrier, timeline, fenêtre de détail, cartes du jour, aide ; aussi dans le PDF (calendrier, aide, timeline), en plus petit
-  base_seances.py    génère la base de séances à partir du plan (lancement manuel, pas dans build.sh)
+  donnees.py         contrôle les fiches de data/ (template) et régénère data/INDEX.md (lancé par verifier.py)
   docx_post.py       mise en forme du Word après pandoc (tableaux, centrage, titre, encadré)
   verifier.py        vérifications automatiques lancées par build.sh (code de sortie 1 en cas d'échec)
   pdf_texte.swift    extraction du texte du PDF par page (PDFKit), utilisée par verifier.py
@@ -96,17 +96,22 @@ output/
   icones.json, xrunmove.webp  icônes et logo
   plan-olne-theux-olne.pdf / .docx / .md
 data/
-  base-seances.md    base de données des entraînements possibles (ID QUA-03, SL-05...), à enrichir pour les futurs plans
-  AAAA-MM-JJ/        un dossier par sortie ou course : trace GPX et analyse .md (dont 2026-12-19, Trail de Noël d'Hombourg)
+  INDEX.md           résumé généré de toutes les fiches : à lire en premier
+  catalogue/         bibliothèque neutre, commune à tous les athlètes (un _template.md par dossier)
+    seances/  cotes/  parcours/     QUA-03.md, COTE-01.md, theux-18.md + theux-18.gpx...
+  athletes/
+    _template/       dossier à copier pour un nouvel athlète
+    <prénom>/        fiche.md (objectif, allures, FC), planning.md (date, séance), realise/AAAA-MM-JJ/ (fiche.md + trace.gpx)
 ```
 
-## Base de séances
+## Données (`data/`, jamais publié)
 
-`data/base-seances.md` n'est pas un livrable du plan : c'est la bibliothèque des entraînements qui peuvent entrer dans un plan (celui-ci ou un futur). Elle a été initialisée à partir des séances du plan et peut être enrichie à la main. `build.sh` n'y touche pas. `python3 scripts/base_seances.py data` la régénère depuis le plan, mais écrase les ajouts manuels. Elle n'est pas publiée sur GitHub.
-
-## Traces GPX de l'athlète
-
-`data/` contient un dossier par sortie ou course réellement courue, nommé par sa date (`data/AAAA-MM-JJ/`), avec le GPX et un fichier `.md` du même nom : résumé, données par tour de 1 km (allure, VAP, dénivelé, FC) et analyse par rapport à la séance prévue. Pour l'instant : `2026-12-19` (Trail de Noël d'Hombourg, course test de départ, référence du plan) et `2026-12-27` (première sortie longue). Ils servent de référence pour ajuster le plan (allure réelle, D+, durée) et ne sont pas publiés sur GitHub.
+- **Lire** : ouvrir d'abord `data/INDEX.md` (une ligne par fiche), puis seulement la fiche utile. Ne pas ouvrir les GPX en entier : les traiter par script.
+- **Catalogue** (`catalogue/`) : séances, côtes et parcours valables pour tout athlète. Jamais de date, de nom, d'allure chiffrée ni de FC.
+- **Athlète** (`athletes/<prénom>/`) : tout ce qui lui est propre. `fiche.md` (objectif, allures, FC, points d'attention, repères en côte), `planning.md` (quelle séance du catalogue à quelle date), `realise/AAAA-MM-JJ/` (ce qui a été couru, avec l'ID de la séance prévue). Le prénom de l'athlète reste dans `data/` : ne pas l'écrire dans les fichiers publiés.
+- **Ajouter** : copier le template, remplir l'en-tête (tous les champs, dans l'ordre, vides si inconnus) et les sections, puis lancer `python3 scripts/donnees.py`. Il refuse une fiche qui ne suit pas son template ou cite une séance inconnue, et met l'index à jour.
+- **Faire évoluer un genre de fiche** : modifier le template, puis toutes les fiches du genre.
+- `scripts/plan.py` reste la source du plan publié. Si une séance ou une allure y change, reporter dans `planning.md` et `fiche.md` de l'athlète.
 
 ## Modifier le plan
 

@@ -19,7 +19,7 @@ TYPES = {
 }
 
 # Allures et FC de référence, tirées du Trail de Noël d'Hombourg (19/12/2026) : 13,9 km en 1 h 23,
-# 5 min 58 s/km (5 min 19 s/km en allure ajustée à la pente), FC moyenne ≈ 169. Voir data/2026-12-19/.
+# 5 min 58 s/km (5 min 19 s/km en allure ajustée à la pente), FC moyenne ≈ 169. Voir la sortie du 2026-12-19 dans data/athletes/.
 # Les FC ne figurent que dans le tableau des intensités (ZONES), pas dans le texte des séances.
 A_EF = "6 min 40 à 7 min 10 s/km sur le plat"
 A_OBJ = "5 min 50 à 6 min 10 s/km sur le plat"
