@@ -11,12 +11,12 @@
 <section class="card retenir" id="bretenir"><h2>À retenir</h2><ul id="retenir"></ul></section>
 
 <section class="card"><h2>Déroulé de la séance</h2>
-<p class="aide">Survole les courbes pour lire toutes les mesures au même instant (pente : sur 30 m autour du point, selon l'altimètre de la montre). <b>Pour choisir une zone de travail</b> : glisse sur une courbe (un moment), ou dessine un cadre sur la carte (un lieu : tous les passages sont mesurés). Double-clique pour revenir à la séance entière.</p>
+<p class="aide">Survole les courbes pour lire toutes les mesures au même instant (pente : sur 30 m autour du point, selon l'altimètre de la montre). <b>Pour choisir une zone de travail</b> : glisse sur une courbe (un moment), ou «&nbsp;Dessiner une zone&nbsp;» sur la carte (un lieu : tous les passages sont mesurés). Double-clique sur une courbe pour revenir à la séance entière.</p>
 <div class="outils"><div class="seg" id="axe"><button data-x="s">Temps</button><button data-x="d">Distance</button></div><div class="seg" id="zooms"></div></div>
 <div id="zone" hidden><div class="zt"><h3 id="ztitre"></h3><span id="zbornes">de <input id="zdeb" size="6" aria-label="Début de la zone"> à <input id="zfin" size="6" aria-label="Fin de la zone"></span><div class="seg" id="zsens"></div><button class="b" id="zzoom">Zoomer</button><button class="b" id="zcomp">Superposer</button><button class="b" id="zcopie">Copier</button><button class="b" id="zeff">Effacer</button></div><div class="defile"><table id="tzone"></table></div></div>
 <div class="lecture" id="lecture" aria-live="off"></div>
 <div class="duo"><div><div id="courbes"></div><div class="leg" id="legc"></div></div>
-<div id="bcarte"><h3>Tracé GPS <button class="b" id="tactile" aria-pressed="false">Dessiner une zone</button></h3><div id="carte"></div><p class="aide"><span id="osm" hidden>Fond : © les contributeurs d'<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. </span>Nord en haut. Le point suit la lecture des courbes, et le cadrage suit le zoom. Glisse pour dessiner une zone de travail.</p></div></div></section>
+<div id="bcarte"><h3>Tracé GPS</h3><div id="ccarte"><div id="carte"></div><div id="zcarte"><button id="zplus" aria-label="Agrandir la carte" title="Agrandir">+</button><button id="zmoins" aria-label="Réduire la carte" title="Réduire">−</button><button id="zcadre" title="Revenir au cadrage de départ">Recadrer</button></div><button id="tactile" aria-pressed="false">Dessiner une zone</button></div><p class="aide"><span id="osm" hidden>Fond : © les contributeurs d'<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. </span>Nord en haut. Le point suit la lecture des courbes. Glisse pour déplacer la carte ; pour l'agrandir : boutons, double-clic, pincement, ou molette avec Ctrl ou Cmd. Zone de travail : bouton « Dessiner une zone », ou glisse avec la touche Maj.</p></div></div></section>
 
 <section class="card" id="bcomp"><h2>Montées superposées</h2>
 <p class="aide" id="acomp"></p>
@@ -51,7 +51,7 @@ const V={};for(const k in S)V[k]=['vit','puis','cad'].includes(k)?lisse(S[k].map
 if(V.vit)V.kmh=V.vit.map(v=>v==null?null:v*3.6);
 const COURBES=[['alt','Altitude','m',110,0],['fc','Fréquence cardiaque','bpm',130,0],['kmh','Vitesse','km/h',90,1],['puis','Puissance','W',90,0],['cad','Cadence','pas/min',80,0]].filter(c=>V[c[0]]);
 const coul=k=>k=='fc'?'var(--fc)':'var(--night)';
-const etat={x:'s',dom:null,cur:null,rep:null,mes:null,zone:null,cadre:null,sens:0};
+const etat={x:'s',dom:null,cur:null,rep:null,mes:null,vue:null,zone:null,cadre:null,sens:0};
 const X=()=>D[etat.x],plein=()=>[X()[0],X()[N-1]],dom=()=>etat.dom||plein();
 const lx=v=>etat.x=='s'?ms(v):nb(v/1000,2)+' km';
 const idx=v=>{const a=X();let l=0,r=N-1;while(l<r){const m=l+r>>1;a[m]<v?l=m+1:r=m}return l&&Math.abs(a[l-1]-v)<Math.abs(a[l]-v)?l-1:l};
@@ -100,22 +100,23 @@ function curseur(i){etat.cur=i;const x=X()[i];for(const c of curseurs){const X1=
  const o=$('lecture');o.replaceChildren();const q=(t,v)=>{if(v==='')return;const s=h('span',t+' ',o);h('b',v,s)};q('Temps',ms(D.s[i]));q('Distance',nb(D.d[i]/1000,2)+' km');
  for(const[k,nom,u,,dec]of COURBES)if(V[k][i]!=null)q({fc:'FC'}[k]||nom,nb(V[k][i],dec)+' '+u);const pl=penteLocale(i);if(pl!=null)q('Pente',(pl>=.05?'+':'')+nb(pl,1)+' %');if(V.vit)q('Allure',V.vit[i]?allure(V.vit[i])+(V.vit[i]>.5?' /km':''):'');
  const j=R.findIndex(r=>D.s[i]>=r.s0&&D.s[i]<=r.s1);if(j>=0)q('Répétition',String(j+1));if(ptc)ptc(i)}
-function zoom(d,rep){etat.dom=d;etat.rep=rep;zoomsB();courbes();carte();tableReps()}
+function zoom(d,rep){etat.vue=null;etat.dom=d;etat.rep=rep;zoomsB();courbes();carte();tableReps()}
 function zoomRep(j){const r=R[j],m=20;zoom([X()[is(Math.max(0,r.s0-m))],X()[is(Math.min(D.s[N-1],r.s1+75))]],j)}
 function zoomsB(){const l=[['tout','Séance entière']];if(R.length){l.push(['reps','Toutes les répétitions']);R.forEach((r,j)=>l.push([j,String(j+1)]))}
  boutons($('zooms'),l,k=>k==='tout'?!etat.dom:etat.rep!=null&&k===etat.rep,k=>k==='tout'?zoom(null,null):k==='reps'?zoom([X()[is(Math.max(0,R[0].s0-60))],X()[is(Math.min(D.s[N-1],R[R.length-1].s1+90))]],'reps'):zoomRep(k));
  boutons($('axe'),[['s','Temps'],['d','Distance']],k=>k==etat.x,k=>{const q=etat.dom&&etat.dom.map(idx);etat.x=k;etat.dom=q&&[X()[q[0]],X()[q[1]]];zoomsB();courbes()})}
 
 // ---------- carte (tuiles OpenStreetMap intégrées à la page : rien n'est demandé à l'ouverture)
-let ptc=null;
-function carte(){const c=$('carte');c.replaceChildren();if(!S.lat){$('bcarte').style.display='none';return}
+// etat.vue : centre et échelle (px par m) choisis à la main ; null : cadrage automatique sur la période affichée
+let ptc=null,K=null;const images=new Map();
+function carte(){const c=$('carte');c.replaceChildren();K=null;if(!S.lat){$('bcarte').style.display='none';return}
  const W=Math.max(240,c.clientWidth),H=Math.round(Math.min(W*1.05,600)),[a,b]=dom(),i0=idx(a),i1=idx(b),ok=i=>S.lat[i]!=null&&S.lon[i]!=null;let la=[],lo=[];for(let i=i0;i<=i1;i++)if(ok(i)){la.push(S.lat[i]);lo.push(S.lon[i])}if(!la.length)return;
- const mm=q=>[q.reduce((x,y)=>Math.min(x,y)),q.reduce((x,y)=>Math.max(x,y))],[a0,a1]=mm(la),[o0,o1]=mm(lo),k=Math.cos((a0+a1)/2*Math.PI/180),M=111195,e=Math.min((W-40)/Math.max(20,(o1-o0)*k*M),(H-60)/Math.max(20,(a1-a0)*M));
- const px=i=>W/2+(S.lon[i]-(o0+o1)/2)*k*M*e,py=i=>(H-20)/2-(S.lat[i]-(a0+a1)/2)*M*e,s=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':'Tracé GPS de la séance',style:'background:var(--soft);border-radius:6px;overflow:hidden'},c);
+ const mm=q=>[q.reduce((x,y)=>Math.min(x,y)),q.reduce((x,y)=>Math.max(x,y))],[a0,a1]=mm(la),[o0,o1]=mm(lo),k=Math.cos(S.lat.find(x=>x!=null)*Math.PI/180),M=111195,u=etat.vue,A0=u?u.la:(a0+a1)/2,O0=u?u.lo:(o0+o1)/2,e=u?u.e:Math.min((W-40)/Math.max(20,(o1-o0)*k*M),(H-60)/Math.max(20,(a1-a0)*M));
+ const px=i=>W/2+(S.lon[i]-O0)*k*M*e,py=i=>(H-20)/2-(S.lat[i]-A0)*M*e,s=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':'Tracé GPS de la séance',style:'background:var(--soft);border-radius:6px;overflow:hidden'},c);
  const tr=(u,v)=>{let d='',on=false;for(let i=u;i<=v;i++){if(!ok(i)){on=false;continue}d+=(on?'L':'M')+px(i).toFixed(1)+' '+py(i).toFixed(1);on=true}return d};
  // fond : le niveau fin s'ajoute par-dessus quand on est assez près
- const xl=q=>W/2+(q-(o0+o1)/2)*k*M*e,yl=q=>(H-20)/2-(q-(a0+a1)/2)*M*e,z0=Math.min(...D.tuiles.map(t=>t.z)),fg=el('g',{opacity:.8},s);
- for(const t of [...D.tuiles].sort((a,b)=>a.z-b.z)){const x=xl(t.o),y=yl(t.n),w=xl(t.e)-x,g=yl(t.s)-y;if(x>W||y>H||x+w<0||y+g<0||t.z>z0&&w<110)continue;el('image',{href:t.img,x,y,width:w+.4,height:g+.4,preserveAspectRatio:'none'},fg)}
+ const xl=q=>W/2+(q-O0)*k*M*e,yl=q=>(H-20)/2-(q-A0)*M*e,z0=Math.min(...D.tuiles.map(t=>t.z)),fg=el('g',{opacity:.8},s);
+ for(const t of [...D.tuiles].sort((a,b)=>a.z-b.z)){const x=xl(t.o),y=yl(t.n),w=xl(t.e)-x,g=yl(t.s)-y;if(x>W||y>H||x+w<0||y+g<0||t.z>z0&&w<110)continue;let im=images.get(t);if(!im)images.set(t,im=el('image',{href:t.img,preserveAspectRatio:'none'}));for(const[n,v]of[['x',x],['y',y],['width',w+.4],['height',g+.4]])im.setAttribute(n,v);fg.append(im)}
  $('osm').hidden=!D.tuiles.length;const trace=tr(0,N-1);el('path',{d:trace,fill:'none',stroke:'#fff','stroke-width':6,'stroke-linejoin':'round',opacity:.8},s);
  el('path',{d:trace,fill:'none',stroke:D.tuiles.length?'#334155':'#94A3B8','stroke-width':2.5,'stroke-linejoin':'round'},s);
  R.forEach((r,j)=>el('path',{d:tr(is(r.s0),is(r.s1)),fill:'none',stroke:etat.rep===j?'var(--on-primary)':'var(--primary-line)','stroke-width':etat.rep===j?5:3,'stroke-linecap':'round'},s));
@@ -126,10 +127,26 @@ function carte(){const c=$('carte');c.replaceChildren();if(!S.lat){$('bcarte').s
  const p0=D.s.findIndex((_,i)=>ok(i));let p1=N-1;while(p1>0&&!ok(p1))p1--;rep(p0,'Départ',-10);rep(p1,'Arrivée',20);
  const m=pas(W/e,5),L=m*e;el('rect',{x:6,y:H-26,width:L+56,height:22,rx:4,fill:'#fff',opacity:.85},s);el('path',{d:`M12 ${H-18}v5h${L}v-5`,fill:'none',stroke:'var(--muted)','stroke-width':1.5},s);el('text',{x:18+L,y:H-10},s,m>=1000?nb(m/1000)+' km':m+' m');
  const pt=el('circle',{r:6,fill:'var(--fc)',stroke:'#fff','stroke-width':2,visibility:'hidden'},s);ptc=i=>{if(!ok(i))return;pt.setAttribute('cx',px(i));pt.setAttribute('cy',py(i));pt.setAttribute('visibility','visible')};if(etat.cur!=null)ptc(etat.cur);
- const pos=ev=>{const r=s.getBoundingClientRect();return[(ev.clientX-r.left)*W/r.width,(ev.clientY-r.top)*H/r.height]},la_=y=>(a0+a1)/2-(y-(H-20)/2)/(M*e),lo_=x=>(o0+o1)/2+(x-W/2)/(k*M*e);let dep=null;const actif=$('tactile').getAttribute('aria-pressed')=='true';s.style.touchAction=actif?'none':'auto';
- s.onpointerdown=ev=>{if(ev.button||ev.pointerType!='mouse'&&!actif)return;ev.preventDefault();dep=pos(ev);s.setPointerCapture(ev.pointerId)};
- s.onpointermove=ev=>{if(dep)poser(...dep,...pos(ev))};s.onpointercancel=()=>{dep=null;carte()};
- s.onpointerup=ev=>{if(!dep)return;const q=pos(ev),p=dep;dep=null;if(Math.abs(q[0]-p[0])<6||Math.abs(q[1]-p[1])<6){carte();return}cadrer([Math.max(la_(p[1]),la_(q[1])),Math.min(lo_(p[0]),lo_(q[0])),Math.min(la_(p[1]),la_(q[1])),Math.max(lo_(p[0]),lo_(q[0]))])}}
+ K={W,H,e,A0,O0,k,M,svg:s,poser,la:y=>A0-(y-(H-20)/2)/(M*e),lo:x=>O0+(x-W/2)/(k*M*e)};
+ $('zcadre').hidden=!etat.vue;c.style.touchAction=etat.vue||dessine()?'none':'pan-y';s.style.touchAction='inherit';c.style.cursor=dessine()?'crosshair':'grab'}
+const dessine=()=>$('tactile').getAttribute('aria-pressed')=='true',dessiner=v=>{$('tactile').setAttribute('aria-pressed',v);carte()};
+// place le lieu (la, lo) sous le point (x, y) de l'écran, à l'échelle e
+function viser(la,lo,x,y,e){if(!K)return;const ok=S.lat.map((v,i)=>[v,S.lon[i]]).filter(q=>q[0]!=null),et=ok.reduce((m,[a,o])=>[Math.min(m[0],a),Math.max(m[1],a),Math.min(m[2],o),Math.max(m[3],o)],[90,-90,180,-180]),
+ mini=.5*Math.min(K.W/Math.max(20,(et[3]-et[2])*K.k*K.M),K.H/Math.max(20,(et[1]-et[0])*K.M));e=Math.max(mini,Math.min(10,e));const mg=200/K.M;
+ etat.vue={e,la:Math.max(et[0]-mg,Math.min(et[1]+mg,la+(y-(K.H-20)/2)/(K.M*e))),lo:Math.max(et[2]-mg/K.k,Math.min(et[3]+mg/K.k,lo-(x-K.W/2)/(K.k*K.M*e)))};if(!viser.att){viser.att=true;requestAnimationFrame(()=>{viser.att=false;carte()})}}
+function agrandir(f,x=K&&K.W/2,y=K&&(K.H-20)/2){if(K){const v=etat.vue||{e:K.e,la:K.A0,lo:K.O0};viser(v.la-(y-(K.H-20)/2)/(K.M*v.e),v.lo+(x-K.W/2)/(K.k*K.M*v.e),x,y,v.e*f)}}
+{const c=$('carte'),P=new Map();let geste=null;const pos=ev=>{const r=K.svg.getBoundingClientRect();return[(ev.clientX-r.left)*K.W/r.width,(ev.clientY-r.top)*K.H/r.height]};
+ const debut=()=>{const l=[...P.values()];if(l.length==1)geste={t:'pan',la:K.la(l[0][1]),lo:K.lo(l[0][0]),p:l[0]};else if(l.length==2){const[a,b]=l,x=(a[0]+b[0])/2,y=(a[1]+b[1])/2;geste={t:'pince',la:K.la(y),lo:K.lo(x),d:Math.max(10,Math.hypot(a[0]-b[0],a[1]-b[1])),e:K.e}}else geste=null};
+ c.onpointerdown=ev=>{if(ev.button||!K)return;const p=pos(ev);if(ev.pointerType=='mouse')ev.preventDefault();P.set(ev.pointerId,p);c.setPointerCapture(ev.pointerId);if(P.size==1&&(dessine()||ev.shiftKey))geste={t:'cadre',p};else{if(geste&&geste.t=='cadre')carte();debut()}};
+ c.onpointermove=ev=>{if(!P.has(ev.pointerId)||!geste||!K)return;const p=pos(ev);P.set(ev.pointerId,p);if(geste.t=='cadre'){K.poser(...geste.p,...p);return}
+  if(geste.t=='pan'){if(!geste.va&&Math.hypot(p[0]-geste.p[0],p[1]-geste.p[1])<4||ev.pointerType=='touch'&&!etat.vue)return;geste.va=true;c.style.cursor='grabbing';viser(geste.la,geste.lo,...p,K.e);return}
+  const[a,b]=[...P.values()];viser(geste.la,geste.lo,(a[0]+b[0])/2,(a[1]+b[1])/2,geste.e*Math.hypot(a[0]-b[0],a[1]-b[1])/geste.d)};
+ c.onpointerup=ev=>{if(!P.has(ev.pointerId))return;const q=pos(ev),g=geste;P.delete(ev.pointerId);geste=null;if(g&&g.t=='cadre'){const p=g.p;if(Math.abs(q[0]-p[0])<6||Math.abs(q[1]-p[1])<6){carte();return}
+   const l=[Math.max(K.la(p[1]),K.la(q[1])),Math.min(K.lo(p[0]),K.lo(q[0])),Math.min(K.la(p[1]),K.la(q[1])),Math.max(K.lo(p[0]),K.lo(q[0]))];$('tactile').setAttribute('aria-pressed',false);cadrer(l);return}
+  c.style.cursor=dessine()?'crosshair':'grab';if(P.size)debut()};
+ c.onpointercancel=ev=>{P.delete(ev.pointerId);geste=null;carte()};
+ c.addEventListener('wheel',ev=>{if(!ev.ctrlKey&&!ev.metaKey||!K)return;ev.preventDefault();agrandir(Math.exp(-Math.max(-60,Math.min(60,ev.deltaY*(ev.deltaMode?20:1)))*.01),...pos(ev))},{passive:false});
+ c.ondblclick=ev=>{if(K)agrandir(ev.shiftKey?.5:2,...pos(ev))};$('zplus').onclick=()=>agrandir(1.6);$('zmoins').onclick=()=>agrandir(1/1.6);$('zcadre').onclick=()=>{etat.vue=null;carte()}}
 
 // ---------- zone de travail : un moment (courbes) ou un lieu (cadre sur la carte)
 const actifs=[0];for(let i=1;i<N;i++){const p=D.s[i-1],q=D.s[i],arret=D.pauses.reduce((t,[x,y])=>t+Math.max(0,Math.min(y,q)-Math.max(x,p)),0);actifs.push(actifs[i-1]+(q-p>30?0:Math.max(0,q-p-arret)))}
@@ -154,7 +171,7 @@ $('zeff').onclick=()=>{etat.zone=etat.cadre=null;etat.sens=0;courbes();carte();z
 $('zzoom').onclick=()=>{const l=passages();if(l.length)zoom([X()[l[0][0]],X()[l[l.length-1][1]]],null)};
 $('zcomp').onclick=()=>$('bcomp').scrollIntoView({behavior:'smooth'});
 $('zcopie').onclick=async()=>{const t=lignesZ.map(l=>l.join('\t')).join('\n'),b=$('zcopie');try{await navigator.clipboard.writeText(t)}catch{const a=h('textarea',null,document.body);a.value=t;a.select();document.execCommand('copy');a.remove()}b.textContent='Copié';setTimeout(()=>b.textContent='Copier',1500)};
-$('tactile').onclick=()=>{const b=$('tactile');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true');carte()};
+$('tactile').onclick=()=>dessiner(!dessine());
 
 // ---------- répétitions
 const C=D.cote,MES=[['vam','Vitesse de montée','m D+/h',0],['duree','Durée','',0],['dist','Distance','m',0],['dplus','D+','m',0],['pente','Pente','%',1],['kmh','Vitesse','km/h',1],['fc_debut','FC au départ','bpm',0],['fc_max','FC max','bpm',0],['fc_1min','FC après 1 min','bpm',0],['repos','Repos qui suit','',0],['puis','Puissance','W',0],['cad','Cadence','pas/min',0],['pas','Longueur de foulée','m',2],['contact','Contact au sol','ms',0]];

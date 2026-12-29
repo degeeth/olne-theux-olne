@@ -24,6 +24,7 @@ SERIES = {"alt": 1, "fc": 0, "vit": 2, "puis": 0, "cad": 0, "lat": 6, "lon": 6}
 
 OSM = "https://tile.openstreetmap.org/{z}/{x}/{y}.png"
 CACHE = os.path.join(donnees.DATA, ".cache", "osm")
+MAX_COULOIR = 60
 MAX_TUILES = 30  # par niveau : usage léger, comme le demande OpenStreetMap
 
 
@@ -49,25 +50,44 @@ def fond(pts, zmax):
     la, lo = [p["lat"] for p in pts], [p["lon"] for p in pts]
     fx = lambda lon, z: (lon + 180) / 360 * 2 ** z
     fy = lambda lat, z: (1 - math.asinh(math.tan(math.radians(lat))) / math.pi) / 2 * 2 ** z
-    lat = lambda y, z: math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / 2 ** z))))
     for z in range(zmax, 9, -1):
         cx, cy = (fx(min(lo), z) + fx(max(lo), z)) / 2, (fy(min(la), z) + fy(max(la), z)) / 2
         c = max(fx(max(lo), z) - fx(min(lo), z), fy(min(la), z) - fy(max(la), z)) * .65  # demi-côté, avec une marge
         xs, ys = range(int(cx - c), int(cx + c) + 1), range(int(cy - c), int(cy + c) + 1)
         if len(xs) * len(ys) <= MAX_TUILES:
-            return [{"z": z, "o": x / 2 ** z * 360 - 180, "e": (x + 1) / 2 ** z * 360 - 180, "n": lat(y, z), "s": lat(y + 1, z),
-                     "img": "data:image/png;base64," + base64.b64encode(_tuile(z, x, y)).decode()} for x in xs for y in ys]
+            return [_case(z, x, y) for x in xs for y in ys]
+    return []
+
+
+def _case(z, x, y):
+    lat = lambda y: math.degrees(math.atan(math.sinh(math.pi * (1 - 2 * y / 2 ** z))))
+    return {"z": z, "o": x / 2 ** z * 360 - 180, "e": (x + 1) / 2 ** z * 360 - 180, "n": lat(y), "s": lat(y + 1),
+            "img": "data:image/png;base64," + base64.b64encode(_tuile(z, x, y)).decode()}
+
+
+def couloir(pts, zmin, zmax=17):
+    """Tuiles plus fines le long du tracé (40 m de part et d'autre), pour agrandir la carte sans flou."""
+    for z in range(zmax, zmin, -1):
+        cases = set()
+        for p in pts:
+            m = 40 / (40075017 * math.cos(math.radians(p["lat"])) / 2 ** z)  # 40 m en fraction de tuile
+            x, y = (p["lon"] + 180) / 360 * 2 ** z, (1 - math.asinh(math.tan(math.radians(p["lat"]))) / math.pi) / 2 * 2 ** z
+            cases |= {(int(x + i), int(y + j)) for i in (-m, m) for j in (-m, m)}
+        if len(cases) <= MAX_COULOIR:
+            return [_case(z, x, y) for x, y in sorted(cases)]
     return []
 
 
 def cartes(pts, reps):
-    """Un fond pour toute la sortie, un plus fin pour la zone des répétitions."""
+    """Un fond pour toute la sortie, un plus fin le long du tracé, un plus fin encore pour la zone des répétitions."""
     ok = [p for p in pts if p["lat"] is not None and p["lon"] is not None]
     zone = [p for p in ok if any(r["s0"] <= p["s"] <= r["s1"] for r in reps)]
     if not ok:
         return []
     try:
         t = fond(ok, 16)
+        if t:
+            t += couloir(ok, t[0]["z"])
         return t + [x for x in (fond(zone, 18) if zone else []) if x["z"] > t[0]["z"]]
     except OSError as e:
         print("Attention : page sans fond de carte,", e, file=sys.stderr)

@@ -6,7 +6,8 @@
 <link rel="stylesheet" href="style.css"></head><body>
 <header><div><h1 id="titre"></h1><p id="sous"></p></div></header>
 <main>
-<section class="card"><div class="barre"><button id="av" aria-label="Mois précédent">‹</button><h2 id="nom" aria-live="polite"></h2><button id="ap" aria-label="Mois suivant">›</button><p id="bilan"></p></div>
+<section class="card"><div class="barre"><button id="av" aria-label="Mois précédent">‹</button><h2 id="nom" aria-live="polite"></h2><button id="ap" aria-label="Mois suivant">›</button></div>
+<div class="kpis" id="bilan"></div>
 <div class="jours" id="jours" aria-hidden="true"></div><div class="mois" id="mois"></div>
 <p class="aide">Clique sur une sortie pour ouvrir son analyse.<span id="sans"> Barre en pointillé : pas de page d'analyse, le résumé s'affiche ici.</span></p></section>
 <section class="card" id="fiche" hidden tabindex="-1"></section>
@@ -26,13 +27,16 @@ function fiche(x){const f=$('fiche');f.replaceChildren();f.hidden=!x;if(!x)retur
  const m=h('div',null,f,{className:'mes'});for(const[t,v]of[['Distance',x.distance&&x.distance+' km'],['Durée',x.duree],['Allure',x.allure&&x.allure+' /km'],['D+',x.dplus&&x.dplus+' m'],['FC moyenne',x.fc&&x.fc+' bpm']])if(v){const q=h('span',t+' : ',m);h('b',v,q)}
  if(x.retenir.length){const u=h('ul',null,f);x.retenir.forEach(t=>h('li',t.replace(/`/g,''),u))}
  h('p',x.possible?'La page d\'analyse n\'est pas encore créée : python3 scripts/page_seance.py '+x.date:'Pas de page d\'analyse : il faut la trace FIT ou TCX de la montre.',f,{className:'aide'});f.focus({preventScroll:true});f.scrollIntoView({block:'nearest',behavior:'smooth'})}
+const somme=(l,k)=>l.reduce((t,x)=>t+x[k],0);
+function tuiles(l){const b=$('bilan');b.replaceChildren();if(!l.length){h('p','Aucune sortie ce mois-ci.',b,{className:'aide'});return}
+ for(const[t,v,u]of[[l.length>1?'Sorties':'Sortie',l.length,''],['Distance',nb(somme(l,'km'),1),'km'],['Temps de course',duree(somme(l,'s')),''],['Dénivelé positif',nb(somme(l,'m')),'m']]){const k=h('div',null,b,{className:'kpi'});h('span',t,k);const q=h('b',v,k);if(u)h('small',' '+u,q)}}
 function mois(){const a=Math.floor(cur/12),m=cur%12,c=$('mois');c.replaceChildren();fiche(null);const l=S.filter(x=>rang(x)==cur);
- $('nom').textContent=MOIS[m][0].toUpperCase()+MOIS[m].slice(1)+' '+a;$('bilan').textContent=l.length?bilan(l):'Aucune sortie';$('av').disabled=cur<=min;$('ap').disabled=cur>=max;$('sans').hidden=l.every(x=>x.page);
+ $('nom').textContent=MOIS[m][0].toUpperCase()+MOIS[m].slice(1)+' '+a;tuiles(l);$('av').disabled=cur<=min;$('ap').disabled=cur>=max;$('sans').hidden=l.every(x=>x.page);
  const deb=(new Date(a,m,1).getDay()+6)%7,nj=new Date(a,m+1,0).getDate();for(let i=0;i<Math.ceil((deb+nj)/7)*7;i++){const j=i-deb+1;if(j<1||j>nj){h('div',null,c,{className:'jour vide'});continue}
   const d=iso(a,m,j),q=h('div',null,c,{className:'jour'+(d==auj?' auj':'')});h('time',j,q).dateTime=d;
   for(const x of l.filter(x=>x.date==d)){const e=h(x.page?'a':'button',null,q,{className:'sortie'+(x.type=='course'?' course':'')+(x.page?'':' sans')});if(x.page)e.href=x.page;else e.onclick=()=>fiche(x);
    e.title=x.nom;e.setAttribute('aria-label',`${x.nom}, ${complet(x)}, ${x.distance} km${x.page?', ouvrir l\'analyse':', voir le résumé'}`);
    if(D.icones[x.type])e.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true">'+D.icones[x.type]+'</svg>');h('b',x.nom,e);h('span',nb(x.km,1)+' km',e);h('span',', '+duree(x.s)+(x.m?', '+nb(x.m)+' m D+':''),e,{className:'d2'})}}}
 const aller=v=>{cur+=v;history.replaceState(null,'','#'+iso(Math.floor(cur/12),cur%12,1).slice(0,7));mois()};$('av').onclick=()=>aller(-1);$('ap').onclick=()=>aller(1);
-$('titre').textContent=document.title='Sorties de '+D.nom;$('sous').textContent=S.length?'Au total : '+bilan(S):'Aucune sortie enregistrée';mois();
+$('titre').textContent=document.title='Sorties de '+D.nom;$('sous').textContent=!S.length?'Aucune sortie enregistrée':min==max?'':'Au total : '+bilan(S);$('sous').hidden=!$('sous').textContent;mois();
 </script></body></html>
