@@ -31,6 +31,7 @@ def lire(f):
 
 def controler():
     """Renvoie (erreurs, contenu de l'index)."""
+    from intervalles import structure  # ici : intervalles importe activite, qui importe donnees
     err, seances, liens = [], set(), []
     o = ["# Index des données", "", "Généré par `python3 scripts/donnees.py`, ne pas modifier. À lire en premier, puis ouvrir seulement la fiche utile."]
     for titre, modele, motif, cols in GENRES:
@@ -50,11 +51,16 @@ def controler():
             cle = os.path.basename(f)[:-3] if nom.startswith(CAT) else os.path.basename(os.path.dirname(f))
             if next(iter(c.values()), None) != cle:
                 err.append(f"{nom} : identifiant différent du nom de fichier ou de dossier")
-            trace = f[:-3] + ".gpx" if "/parcours/" in nom else os.path.join(os.path.dirname(f), "trace.gpx") if "/realise/" in nom else None
-            if trace and not os.path.exists(trace):
-                err.append(f"{nom} : trace absente ({os.path.basename(trace)})")
+            if "/parcours/" in nom and not os.path.exists(f[:-3] + ".gpx"):
+                err.append(f"{nom} : trace absente ({cle}.gpx)")
+            if "/realise/" in nom and not any(os.path.exists(os.path.join(os.path.dirname(f), "trace" + x)) for x in (".fit", ".tcx", ".gpx")):
+                err.append(f"{nom} : trace absente (trace.fit, trace.tcx ou trace.gpx)")
             if "/seances/" in nom:
                 seances.add(cle)
+                try:
+                    structure(c.get("intervalles"))
+                except ValueError as e:
+                    err.append(f"{nom} : {e}")
             cites = (c.get("seances") or c.get("seance") or "").split(",") + re.findall(r"^\| \d{4}-\d\d-\d\d \| (\S+) \|$", corps, re.M)
             liens += [(nom, x.strip()) for x in cites if x.strip()]
             o.append("| " + " | ".join(([nom.split(os.sep)[1]] if titre == "Réalisé" else []) + [c.get(k, "") for k in cols]) + " |")

@@ -85,6 +85,13 @@ scripts/
   modele/plan.html   page HTML GÉNÉRIQUE (CSS + rendu JS, aucune donnée) : charge le JSON de même nom et icones.json
   modele/xrunmove.webp  logo XrunMove allégé (2,9 Ko), affiché pour les séances XrunMove (`LOGO` dans plan_json.py) : cases du calendrier, timeline, fenêtre de détail, cartes du jour, aide ; aussi dans le PDF (calendrier, aide, timeline), en plus petit
   donnees.py         contrôle les fiches de data/ (template) et régénère data/INDEX.md (lancé par verifier.py)
+  lire_fit.py        lit un FIT et classe la sortie dans data/athletes/ (lancement manuel)
+  lire_tcx.py        idem pour un TCX
+  intervalles.py     répétitions, repos et phases d'une sortie, d'après la structure de la séance prévue
+  page_seance.py     page HTML d'analyse d'une sortie (analyse.html, dans le dossier de la sortie, jamais publiée)
+  modele/seance.html modèle GÉNÉRIQUE de cette page (CSS + graphiques SVG en JS, aucune donnée ni bibliothèque)
+  prevu.py           tableau « Prévu et réalisé » de cette page (consigne du catalogue contre sortie)
+  activite.py        partie commune aux deux : calculs, fiche préremplie, classement
   docx_post.py       mise en forme du Word après pandoc (tableaux, centrage, titre, encadré)
   verifier.py        vérifications automatiques lancées par build.sh (code de sortie 1 en cas d'échec)
   pdf_texte.swift    extraction du texte du PDF par page (PDFKit), utilisée par verifier.py
@@ -101,7 +108,7 @@ data/
     seances/  cotes/  parcours/     QUA-03.md, COTE-01.md, theux-18.md + theux-18.gpx...
   athletes/
     _template/       dossier à copier pour un nouvel athlète
-    <prénom>/        fiche.md (objectif, allures, FC), planning.md (date, séance), realise/AAAA-MM-JJ/ (fiche.md + trace.gpx)
+    <prénom>/        fiche.md (objectif, allures, FC), planning.md (date, séance), realise/AAAA-MM-JJ/ (fiche.md + trace.fit, .tcx ou .gpx)
 ```
 
 ## Données (`data/`, jamais publié)
@@ -110,6 +117,8 @@ data/
 - **Catalogue** (`catalogue/`) : séances, côtes et parcours valables pour tout athlète. Jamais de date, de nom, d'allure chiffrée ni de FC.
 - **Athlète** (`athletes/<prénom>/`) : tout ce qui lui est propre. `fiche.md` (objectif, allures, FC, points d'attention, repères en côte), `planning.md` (quelle séance du catalogue à quelle date), `realise/AAAA-MM-JJ/` (ce qui a été couru, avec l'ID de la séance prévue). Le prénom de l'athlète reste dans `data/` : ne pas l'écrire dans les fichiers publiés.
 - **Ajouter** : copier le template, remplir l'en-tête (tous les champs, dans l'ordre, vides si inconnus) et les sections, puis lancer `python3 scripts/donnees.py`. Il refuse une fiche qui ne suit pas son template ou cite une séance inconnue, et met l'index à jour.
+- **Importer une sortie** : `python3 scripts/lire_fit.py fichier.fit` ou `python3 scripts/lire_tcx.py fichier.tcx` (`.gz` et `.zip` acceptés, `--lecture-seule` pour ne rien écrire, `--athlete`, `--seance`, `--nom`, `--type` si besoin). Le script range la trace à sa date, retrouve la séance dans `planning.md`, crée `fiche.md` avec l'en-tête, les tours, le temps par tranche de FC et, selon la séance, les intervalles (répétitions, repos, arrêts, régularité, échauffement et retour au calme) ou toutes les montées, puis met l'index à jour. Restent à remplir : terrain, « À retenir » et « Analyse ». Une fiche existante n'est jamais modifiée. Une seule sortie par jour et par athlète. Les intervalles suivent le champ `intervalles` de la séance du catalogue (« 10 x 45 s côte », « 3 x 8 min plat »), ou l'option `--intervalles`. Ils viennent des tours marqués à la montre, sinon du relief en côte (à quelques secondes près). Sur le plat sans tours marqués, ils ne sont pas devinés : demander de marquer les tours ou de programmer la séance dans la montre. La VAP estimée est un peu plus lente que celle de Strava (8 à 10 s/km en moyenne) : ne pas mélanger les deux dans une comparaison.
+- **Page d'analyse** : `python3 scripts/page_seance.py AAAA-MM-JJ` (FIT ou TCX requis) remplit `scripts/modele/seance.html` avec la trace et la fiche, et écrit `analyse.html` dans le dossier de la sortie. À relancer après toute modification de `fiche.md`. Contrairement au plan, les données sont dans le HTML : il s'ouvre d'un double-clic. Il contient la position et la FC de l'athlète : ne jamais le publier. Fond de carte OpenStreetMap : tuiles téléchargées à la création (cache `data/.cache/osm`), intégrées à la page, mention des contributeurs obligatoire ; `--sans-carte` pour s'en passer. Le tableau « Prévu et réalisé » lit la consigne dans la section « Contenu » de la séance : garder ses tournures (« 20 min EF + ... (6 à 8 %), récup 2 min + 10 min calme »). Zone de travail : glisser sur une courbe (un moment, bornes modifiables) ou dessiner un cadre sur la carte (un lieu : chaque passage est mesuré, montées et descentes à part). Montées superposées : montées au choix (répétitions repérées, ou passages de la zone dessinée sur la carte), alignées sur leur position GPS ou sur le temps, avec l'écart de temps à une montée de référence. Le style et les graphiques se modifient dans le modèle, jamais dans `analyse.html`.
 - **Faire évoluer un genre de fiche** : modifier le template, puis toutes les fiches du genre.
 - `scripts/plan.py` reste la source du plan publié. Si une séance ou une allure y change, reporter dans `planning.md` et `fiche.md` de l'athlète.
 

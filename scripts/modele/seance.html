@@ -1,0 +1,287 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Modèle générique : aucune donnée ici. scripts/page_seance.py remplace l'emplacement DONNEES par le JSON de la sortie. -->
+<title>Analyse de séance</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--primary:#80B568;--on-primary:#183A12;--primary-line:#5A7F49;--primary-soft:#C6DEBB;--primary-wash:#EDF5EA;--ink:#0F172A;--night:#1E293B;
+--text:#1F2937;--muted:#5B6B7F;--surface:#FFF;--soft:#F1F5F9;--alt:#CBD5E1;--border:#E2E8F0;--fc:#C62034;
+--display:Montserrat,system-ui,Arial,sans-serif;--body:Inter,system-ui,Arial,sans-serif;--r:6px;--ombre:0 1px 11px 0 rgba(172,172,172,.5);color-scheme:light}
+*{box-sizing:border-box}
+body{margin:0;font:14px/1.5 var(--body);color:var(--text);background:var(--soft);font-variant-numeric:tabular-nums}
+h1,h2,h3{font-family:var(--display);color:var(--ink);margin:0;font-weight:700}
+header{background:var(--surface);border-bottom:4px solid var(--primary);padding:16px 24px}
+header>div,main{max-width:1280px;margin:0 auto}h1{font-size:24px;line-height:1.25}header p{margin:4px 0 0;color:var(--muted)}
+main{padding:24px}
+.card{background:var(--surface);border-radius:var(--r);box-shadow:var(--ombre);padding:16px 24px 20px;margin-bottom:24px;min-width:0}
+.card h2{font-size:18px}.card h3{font-size:14px;margin:0 0 4px}.aide{color:var(--muted);font-size:13px;margin:4px 0 12px;max-width:80ch}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:16px;margin-bottom:24px}
+.kpi{background:var(--surface);border-radius:var(--r);box-shadow:var(--ombre);padding:12px 16px}
+.kpi span{display:block;font-size:12px;color:var(--muted)}.kpi b{display:block;font:700 20px/1.4 var(--display);color:var(--ink)}
+.retenir{background:var(--night);color:#fff;border-bottom:4px solid var(--primary)}.retenir h2{color:#fff}
+ul{margin:8px 0 0;padding-left:18px}li{margin:6px 0;max-width:95ch}
+.outils{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 0 12px}
+.seg{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--soft);border-radius:var(--r);padding:3px}
+button{font:500 13px/1.3 var(--body);color:var(--text);border:0;background:transparent;border-radius:var(--r);padding:6px 10px;cursor:pointer}
+button:hover{background:var(--primary-wash)}button[aria-pressed=true]{background:var(--primary);color:var(--on-primary);font-weight:600}
+button:focus-visible,svg:focus-visible,tr:focus-visible{outline:2px solid var(--primary-line);outline-offset:1px}
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
+.moitie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
+.g{margin-bottom:10px}.g .t{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}.g .t b{color:var(--ink);font-weight:600}
+svg{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}svg text{font:12px var(--body);fill:var(--muted)}
+.lecture{position:sticky;top:0;z-index:3;background:var(--surface);border-bottom:1px solid var(--border);padding:8px 0;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:2px 16px;min-height:38px;font-size:13px}
+.lecture b{color:var(--ink)}
+.defile{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
+th{background:var(--night);color:#fff;font-weight:600;padding:6px 10px;text-align:right;white-space:nowrap}
+td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}th:first-child,td:first-child{text-align:left}
+#treps tbody tr{cursor:pointer}#treps tbody tr:hover{background:var(--primary-wash)}#treps tr.on{background:var(--primary-soft)}
+.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--muted);margin-top:4px}.leg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
+#prevu{margin-top:12px}#prevu th,#prevu td{text-align:left;white-space:normal}#prevu td:first-child{font-weight:600}#prevu .ok td:last-child::before{content:"✓ ";color:var(--primary-line);font-weight:700}#prevu .ecart td:last-child{font-weight:600}#prevu .ecart td:last-child::before{content:"≠ ";color:#C62034;font-weight:700}
+#zone{border:2px solid #1D5FB8;border-radius:var(--r);padding:12px;margin-bottom:12px}.zt{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}.zt h3{margin:0}
+.b{border:1px solid var(--alt)}input{font:inherit;padding:4px 6px;border:1px solid var(--alt);border-radius:var(--r);text-align:center}input:focus{outline:2px solid var(--primary-line)}#zone .defile{max-height:300px;overflow:auto}#tzone th{position:sticky;top:0}#tzone tbody tr:last-child.somme td{font-weight:600;background:var(--soft)}
+#tactile{display:none}@media(pointer:coarse){#tactile{display:inline-block}}#carte svg{cursor:crosshair}
+#cpuces{gap:6px}#cpuces button{border:1px solid var(--alt);display:inline-flex;align-items:center;gap:6px}#cpuces button[aria-pressed=true]{background:var(--surface);color:var(--ink);border-color:var(--ink)}#cpuces i{width:14px;height:4px;border-radius:2px;background:var(--alt)}
+#cgraph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin-bottom:12px}#cgraph .large{grid-column:1/-1}select{font:inherit;padding:4px 6px;border:1px solid var(--alt);border-radius:var(--r);background:#fff}@media(max-width:900px){#cgraph{grid-template-columns:minmax(0,1fr)}}
+#bulle{position:fixed;z-index:9;pointer-events:none;background:var(--night);color:#fff;border-radius:var(--r);padding:6px 10px;font-size:12px;display:none;max-width:260px}
+@media(max-width:900px){.duo,.moitie{grid-template-columns:minmax(0,1fr)}main{padding:16px 12px}.card{padding:14px}}
+@media print{.outils,.lecture{display:none}body{background:#fff}.card,.kpi{box-shadow:none;border:1px solid var(--border);break-inside:avoid}}
+</style></head><body>
+<header><div><h1 id="titre"></h1><p id="sous"></p></div></header>
+<main>
+<div class="kpis" id="kpis"></div>
+<section class="card" id="bprevu"><h2>Prévu et réalisé</h2><div class="defile"><table id="prevu"></table></div></section>
+<section class="card retenir" id="bretenir"><h2>À retenir</h2><ul id="retenir"></ul></section>
+
+<section class="card"><h2>Déroulé de la séance</h2>
+<p class="aide">Survole les courbes pour lire toutes les mesures au même instant. <b>Pour choisir une zone de travail</b> : glisse sur une courbe (un moment), ou dessine un cadre sur la carte (un lieu : tous les passages sont mesurés). Double-clique pour revenir à la séance entière.</p>
+<div class="outils"><div class="seg" id="axe"><button data-x="s">Temps</button><button data-x="d">Distance</button></div><div class="seg" id="zooms"></div></div>
+<div id="zone" hidden><div class="zt"><h3 id="ztitre"></h3><span id="zbornes">de <input id="zdeb" size="6" aria-label="Début de la zone"> à <input id="zfin" size="6" aria-label="Fin de la zone"></span><div class="seg" id="zsens"></div><button class="b" id="zzoom">Zoomer</button><button class="b" id="zcomp">Superposer</button><button class="b" id="zcopie">Copier</button><button class="b" id="zeff">Effacer</button></div><div class="defile"><table id="tzone"></table></div></div>
+<div class="lecture" id="lecture" aria-live="off"></div>
+<div class="duo"><div><div id="courbes"></div><div class="leg" id="legc"></div></div>
+<div id="bcarte"><h3>Tracé GPS <button class="b" id="tactile" aria-pressed="false">Dessiner une zone</button></h3><div id="carte"></div><p class="aide"><span id="osm" hidden>Fond : © les contributeurs d'<a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>. </span>Nord en haut. Le point suit la lecture des courbes, et le cadrage suit le zoom. Glisse pour dessiner une zone de travail.</p></div></div></section>
+
+<section class="card" id="bcomp"><h2>Montées superposées</h2>
+<p class="aide" id="acomp"></p>
+<div class="outils"><div class="seg" id="csrc"></div><div class="seg" id="caxe"></div><div class="seg" id="cpre"></div><label id="lref">Référence <select id="cref"></select></label></div>
+<div class="outils" id="cpuces"></div><div id="cgraph"></div><div class="defile"><table id="tcomp"></table></div></section>
+<div id="breps">
+<section class="card"><h2>Répétitions comparées</h2><p class="aide" id="areps"></p>
+<div class="outils"><div class="seg" id="mesures"></div></div><div id="barres"></div></section>
+<section class="card"><h2>Détail des répétitions</h2><p class="aide">Clique sur une ligne pour zoomer dessus dans le déroulé.</p><div class="defile"><table id="treps"></table></div></section>
+</div>
+
+<div class="moitie">
+<section class="card"><h2>Temps par tranche de FC</h2><p class="aide" id="afc"></p><div id="zones"></div></section>
+<section class="card" id="bphases"><h2>Phases de la séance</h2><p class="aide">Moyennes hors arrêts.</p><div class="defile"><table id="phases"></table></div></section>
+</div>
+<section class="card"><h2>Foulée et effort selon la phase</h2><p class="aide">Puissance et foulée sont estimées par la montre ou ses accessoires : à comparer entre elles, pas à prendre en valeur absolue.</p><div class="defile"><table id="blocs"></table></div></section>
+<section class="card" id="banalyse"><h2>Analyse</h2><ul id="analyse"></ul></section>
+<section class="card"><h2>Tours de la montre</h2><p class="aide">VAP : allure ajustée à la pente, estimée. Alt. : dénivelé net du tour.</p><div class="defile"><table id="tours"></table></div></section>
+</main><div id="bulle" role="status"></div>
+<script>
+const D=/*DONNEES*/null;
+const $=i=>document.getElementById(i),NS='http://www.w3.org/2000/svg';
+const el=(t,a={},p,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;if(p)p.append(e);return e};
+const h=(t,txt,p,a={})=>{const e=document.createElement(t);if(txt!=null)e.textContent=txt;Object.assign(e,a);if(p)p.append(e);return e};
+const nb=(v,n=0)=>v==null||!isFinite(v)?'':v.toFixed(n).replace('.',',').replace(/^-(0(,0+)?)$/,'$1');
+const ms=s=>{if(s==null)return'';s=Math.round(s);const H=Math.floor(s/3600),m=Math.floor(s%3600/60),x=String(s%60).padStart(2,'0');return H?H+':'+String(m).padStart(2,'0')+':'+x:m+':'+x};
+const allure=v=>v>.5?ms(1000/v):'';
+const N=D.s.length,S=D.series,R=D.reps;
+// lissage léger pour l'affichage (5 points), sans combler les trous
+const lisse=a=>a.map((v,i)=>{if(v==null)return null;let n=0,t=0;for(let j=Math.max(0,i-2);j<=Math.min(N-1,i+2);j++)if(a[j]!=null&&Math.abs(D.s[j]-D.s[i])<=3){t+=a[j];n++}return t/n});
+const V={};for(const k in S)V[k]=['vit','puis','cad'].includes(k)?lisse(S[k].map(v=>k=='vit'||v?v:null)):S[k];
+if(V.vit)V.kmh=V.vit.map(v=>v==null?null:v*3.6);
+const COURBES=[['alt','Altitude','m',110,0],['fc','Fréquence cardiaque','bpm',130,0],['kmh','Vitesse','km/h',90,1],['puis','Puissance','W',90,0],['cad','Cadence','pas/min',80,0]].filter(c=>V[c[0]]);
+const coul=k=>k=='fc'?'var(--fc)':'var(--night)';
+const etat={x:'s',dom:null,cur:null,rep:null,mes:null,zone:null,cadre:null,sens:0};
+const X=()=>D[etat.x],plein=()=>[X()[0],X()[N-1]],dom=()=>etat.dom||plein();
+const lx=v=>etat.x=='s'?ms(v):nb(v/1000,2)+' km';
+const idx=v=>{const a=X();let l=0,r=N-1;while(l<r){const m=l+r>>1;a[m]<v?l=m+1:r=m}return l&&Math.abs(a[l-1]-v)<Math.abs(a[l]-v)?l-1:l};
+const is=s=>{let l=0,r=N-1;while(l<r){const m=l+r>>1;D.s[m]<s?l=m+1:r=m}return l};
+const pas=(e,n)=>{const b=e/n,p=10**Math.floor(Math.log10(b)),f=b/p;return p*(f<=1?1:f<=2?2:f<=5?5:10)};
+const pasT=(e,n)=>[5,10,15,30,60,120,300,600,900,1800,3600].find(p=>e/p<=n)||7200;
+const grad=(a,b,p)=>{const o=[];for(let v=Math.ceil(a/p)*p;v<=b+1e-9;v+=p)o.push(v);return o};
+const boutons=(c,l,on,f)=>{c.replaceChildren();for(const[k,t]of l){const b=h('button',t,c);b.setAttribute('aria-pressed',on(k));b.onclick=()=>f(k)}};
+const bulle=(e,t)=>{const b=$('bulle');if(!t){b.style.display='none';return}b.textContent=t;b.style.display='block';const r=b.getBoundingClientRect();b.style.left=Math.max(4,Math.min(innerWidth-r.width-8,e.clientX+14))+'px';b.style.top=Math.max(4,e.clientY-r.height-10)+'px'};
+// chemin SVG : coupé aux arrêts et aux valeurs absentes
+function chemin(xs,ys,fx,fy,a,b){let d='',on=false;for(let i=a;i<=b;i++){if(ys[i]==null){on=false;continue}if(on&&D.s[i]-D.s[i-1]>30)on=false;d+=(on?'L':'M')+fx(xs[i]).toFixed(1)+' '+fy(ys[i]).toFixed(1);on=true}return d}
+
+// ---------- déroulé
+const G=44;let curseurs=[];
+function courbes(){const c=$('courbes');c.replaceChildren();curseurs=[];const W=Math.max(280,c.clientWidth),[a,b]=dom(),fx=v=>G+(v-a)/(b-a||1)*(W-G-8);
+ const i0=Math.max(0,idx(a)-1),i1=Math.min(N-1,idx(b)+1);
+ COURBES.forEach(([k,nom,u,H,dec],ci)=>{const der=ci==COURBES.length-1,bas=der?20:6,g=h('div',null,c,{className:'g'}),t=h('div',null,g,{className:'t'});h('b',nom+' ('+u+')',t);
+  const y=V[k];let mi=1/0,ma=-1/0;for(let i=i0;i<=i1;i++)if(y[i]!=null){mi=Math.min(mi,y[i]);ma=Math.max(ma,y[i])}
+  if(k=='kmh')mi=0;if(k=='fc'&&D.ef)ma=Math.max(ma,D.ef+2);const m=(ma-mi||1)*.08;if(k!='kmh')mi-=m;ma+=m;
+  const fy=v=>4+(ma-v)/(ma-mi)*(H-4-bas),s=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,tabindex:0,role:'img','aria-label':nom+' au fil de la séance'},g);
+  const cp='cp'+ci,df=el('defs',{},s);el('rect',{x:G,y:0,width:W-G-8,height:H},el('clipPath',{id:cp},df));const z=el('g',{'clip-path':`url(#${cp})`},s);
+  R.forEach((r,j)=>{const x0=fx(X()[is(r.s0)]),x1=fx(X()[is(r.s1)]);el('rect',{x:x0,y:4,width:Math.max(1,x1-x0),height:H-4-bas,fill:etat.rep===j?'var(--primary)':'var(--primary-soft)',opacity:.7},z);if(!ci&&x1-x0>7)el('text',{x:(x0+x1)/2,y:15,'text-anchor':'middle',style:'fill:var(--on-primary)'},z,j+1)});
+  if(etat.x=='s')D.pauses.forEach(([p,q])=>el('rect',{x:fx(p),y:4,width:Math.max(1,fx(q)-fx(p)),height:H-4-bas,fill:'var(--alt)',opacity:.6},z));
+  passages().forEach(([p,q])=>{const x0=fx(X()[p]),x1=fx(X()[q]);el('rect',{x:x0,y:4,width:Math.max(1,x1-x0),height:H-4-bas,fill:'#1D5FB8',opacity:.16},z);for(const x of[x0,x1])el('line',{x1:x,x2:x,y1:4,y2:H-bas,stroke:'#1D5FB8','stroke-width':1.5},z)});
+  for(const v of grad(mi,ma,pas(ma-mi,H>100?4:3))){if(fy(v)<10)continue;el('line',{x1:G,x2:W-8,y1:fy(v),y2:fy(v),stroke:'var(--border)'},s);el('text',{x:G-6,y:fy(v)+4,'text-anchor':'end'},s,nb(v))}
+  el('path',{d:chemin(X(),y,fx,fy,i0,i1),fill:'none',stroke:coul(k),'stroke-width':k=='fc'||k=='alt'?2:1.5,'stroke-linejoin':'round'},z);
+  if(k=='fc'&&D.ef&&D.ef>mi){el('line',{x1:G,x2:W-8,y1:fy(D.ef),y2:fy(D.ef),stroke:'var(--muted)','stroke-dasharray':'4 4'},s);t.append(h('span','pointillé : plafond d\'endurance, '+D.ef))}
+  if(der)for(const v of grad(a,b,etat.x=='s'?pasT(b-a,W/80):pas(b-a,W/90)))if(fx(v)<W-16)el('text',{x:fx(v),y:H-4,'text-anchor':'middle'},s,lx(v));
+  const l=el('line',{y1:4,y2:H-bas,stroke:'var(--ink)',visibility:'hidden'},s),p=el('circle',{r:4,fill:coul(k),stroke:'#fff','stroke-width':2,visibility:'hidden'},s);curseurs.push({l,p,k,fx,fy});
+  const sel=el('rect',{y:4,height:H-4-bas,fill:'#1D5FB8',opacity:.25,visibility:'hidden'},s);let dep=null;
+  const vx=e=>{const r=s.getBoundingClientRect();return Math.max(a,Math.min(b,a+((e.clientX-r.left)*W/r.width-G)/(W-G-8)*(b-a)))};
+  const bord=v=>{if(!etat.zone||etat.cadre||etat.zone.length!=1)return null;const[p,q]=etat.zone[0].map(i=>X()[i]),d=u=>Math.abs(fx(u)-fx(v));return d(p)<8&&d(p)<=d(q)?q:d(q)<8?p:null}; // près d'un bord : on le déplace
+  s.onpointerdown=e=>{if(e.button)return;const v=vx(e);dep=bord(v)??v;s.setPointerCapture(e.pointerId);curseur(idx(v))};
+  s.onpointercancel=()=>{dep=null;sel.setAttribute('visibility','hidden')};
+  s.onpointermove=e=>{const v=vx(e);curseur(idx(v));s.style.cursor=dep==null&&bord(v)!=null?'ew-resize':'crosshair';if(dep!=null){const p0=fx(Math.min(dep,v)),p1=fx(Math.max(dep,v));sel.setAttribute('x',p0);sel.setAttribute('width',p1-p0);sel.setAttribute('visibility','visible')}};
+  s.onpointerup=e=>{if(dep==null)return;const v=vx(e),q=[Math.min(dep,v),Math.max(dep,v)];dep=null;sel.setAttribute('visibility','hidden');if(fx(q[1])-fx(q[0])>6)choisir([q.map(idx)],null)};
+  s.ondblclick=()=>zoom(null,null);
+  s.onkeydown=e=>{const q={ArrowLeft:-1,ArrowRight:1}[e.key];if(!q)return;e.preventDefault();curseur(Math.max(i0,Math.min(i1,(etat.cur??i0)+q*(e.shiftKey?30:5))))}});
+ if(etat.cur!=null)curseur(etat.cur)}
+function curseur(i){etat.cur=i;const x=X()[i];for(const c of curseurs){const X1=c.fx(x),v=V[c.k][i],ok=X1>=G-1&&x<=dom()[1];c.l.setAttribute('x1',X1);c.l.setAttribute('x2',X1);c.l.setAttribute('visibility',ok?'visible':'hidden');if(v!=null){c.p.setAttribute('cx',X1);c.p.setAttribute('cy',c.fy(v))}c.p.setAttribute('visibility',ok&&v!=null?'visible':'hidden')}
+ const o=$('lecture');o.replaceChildren();const q=(t,v)=>{if(v==='')return;const s=h('span',t+' ',o);h('b',v,s)};q('Temps',ms(D.s[i]));q('Distance',nb(D.d[i]/1000,2)+' km');
+ for(const[k,nom,u,,dec]of COURBES)if(V[k][i]!=null)q({fc:'FC'}[k]||nom,nb(V[k][i],dec)+' '+u);if(V.vit)q('Allure',V.vit[i]?allure(V.vit[i])+(V.vit[i]>.5?' /km':''):'');
+ const j=R.findIndex(r=>D.s[i]>=r.s0&&D.s[i]<=r.s1);if(j>=0)q('Répétition',String(j+1));if(ptc)ptc(i)}
+function zoom(d,rep){etat.dom=d;etat.rep=rep;zoomsB();courbes();carte();tableReps()}
+function zoomRep(j){const r=R[j],m=20;zoom([X()[is(Math.max(0,r.s0-m))],X()[is(Math.min(D.s[N-1],r.s1+75))]],j)}
+function zoomsB(){const l=[['tout','Séance entière']];if(R.length){l.push(['reps','Toutes les répétitions']);R.forEach((r,j)=>l.push([j,String(j+1)]))}
+ boutons($('zooms'),l,k=>k==='tout'?!etat.dom:etat.rep!=null&&k===etat.rep,k=>k==='tout'?zoom(null,null):k==='reps'?zoom([X()[is(Math.max(0,R[0].s0-60))],X()[is(Math.min(D.s[N-1],R[R.length-1].s1+90))]],'reps'):zoomRep(k));
+ boutons($('axe'),[['s','Temps'],['d','Distance']],k=>k==etat.x,k=>{const q=etat.dom&&etat.dom.map(idx);etat.x=k;etat.dom=q&&[X()[q[0]],X()[q[1]]];zoomsB();courbes()})}
+
+// ---------- carte (tuiles OpenStreetMap intégrées à la page : rien n'est demandé à l'ouverture)
+let ptc=null;
+function carte(){const c=$('carte');c.replaceChildren();if(!S.lat){$('bcarte').style.display='none';return}
+ const W=Math.max(240,c.clientWidth),H=Math.round(Math.min(W*1.05,600)),[a,b]=dom(),i0=idx(a),i1=idx(b),ok=i=>S.lat[i]!=null&&S.lon[i]!=null;let la=[],lo=[];for(let i=i0;i<=i1;i++)if(ok(i)){la.push(S.lat[i]);lo.push(S.lon[i])}if(!la.length)return;
+ const mm=q=>[q.reduce((x,y)=>Math.min(x,y)),q.reduce((x,y)=>Math.max(x,y))],[a0,a1]=mm(la),[o0,o1]=mm(lo),k=Math.cos((a0+a1)/2*Math.PI/180),M=111195,e=Math.min((W-40)/Math.max(20,(o1-o0)*k*M),(H-60)/Math.max(20,(a1-a0)*M));
+ const px=i=>W/2+(S.lon[i]-(o0+o1)/2)*k*M*e,py=i=>(H-20)/2-(S.lat[i]-(a0+a1)/2)*M*e,s=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':'Tracé GPS de la séance',style:'background:var(--soft);border-radius:6px;overflow:hidden'},c);
+ const tr=(u,v)=>{let d='',on=false;for(let i=u;i<=v;i++){if(!ok(i)){on=false;continue}d+=(on?'L':'M')+px(i).toFixed(1)+' '+py(i).toFixed(1);on=true}return d};
+ // fond : le niveau fin s'ajoute par-dessus quand on est assez près
+ const xl=q=>W/2+(q-(o0+o1)/2)*k*M*e,yl=q=>(H-20)/2-(q-(a0+a1)/2)*M*e,z0=Math.min(...D.tuiles.map(t=>t.z)),fg=el('g',{opacity:.8},s);
+ for(const t of [...D.tuiles].sort((a,b)=>a.z-b.z)){const x=xl(t.o),y=yl(t.n),w=xl(t.e)-x,g=yl(t.s)-y;if(x>W||y>H||x+w<0||y+g<0||t.z>z0&&w<110)continue;el('image',{href:t.img,x,y,width:w+.4,height:g+.4,preserveAspectRatio:'none'},fg)}
+ $('osm').hidden=!D.tuiles.length;const trace=tr(0,N-1);el('path',{d:trace,fill:'none',stroke:'#fff','stroke-width':6,'stroke-linejoin':'round',opacity:.8},s);
+ el('path',{d:trace,fill:'none',stroke:D.tuiles.length?'#334155':'#94A3B8','stroke-width':2.5,'stroke-linejoin':'round'},s);
+ R.forEach((r,j)=>el('path',{d:tr(is(r.s0),is(r.s1)),fill:'none',stroke:etat.rep===j?'var(--on-primary)':'var(--primary-line)','stroke-width':etat.rep===j?5:3,'stroke-linecap':'round'},s));
+ passages().forEach(([p,q])=>el('path',{d:tr(p,q),fill:'none',stroke:'#1D5FB8','stroke-width':5,opacity:.85,'stroke-linecap':'round','stroke-linejoin':'round'},s));
+ const cadre=el('rect',{fill:'#1D5FB8','fill-opacity':.1,stroke:'#1D5FB8','stroke-width':2,'stroke-dasharray':'5 4',visibility:'hidden'},s),poser=(x0,y0,x1,y1)=>{for(const[n,v]of[['x',Math.min(x0,x1)],['y',Math.min(y0,y1)],['width',Math.abs(x1-x0)],['height',Math.abs(y1-y0)],['visibility','visible']])cadre.setAttribute(n,v)};
+ if(etat.cadre){const[u,v,w,g]=etat.cadre;poser(xl(v),yl(u),xl(g),yl(w))}
+ const rep=(i,t,dy)=>{if(!ok(i))return;el('circle',{cx:px(i),cy:py(i),r:5,fill:'var(--night)',stroke:'#fff','stroke-width':2},s);el('text',{x:px(i),y:py(i)+dy,'text-anchor':'middle',style:'fill:var(--ink);paint-order:stroke;stroke:#F1F5F9;stroke-width:4px'},s,t)};
+ const p0=D.s.findIndex((_,i)=>ok(i));let p1=N-1;while(p1>0&&!ok(p1))p1--;rep(p0,'Départ',-10);rep(p1,'Arrivée',20);
+ const m=pas(W/e,5),L=m*e;el('rect',{x:6,y:H-26,width:L+56,height:22,rx:4,fill:'#fff',opacity:.85},s);el('path',{d:`M12 ${H-18}v5h${L}v-5`,fill:'none',stroke:'var(--muted)','stroke-width':1.5},s);el('text',{x:18+L,y:H-10},s,m>=1000?nb(m/1000)+' km':m+' m');
+ const pt=el('circle',{r:6,fill:'var(--fc)',stroke:'#fff','stroke-width':2,visibility:'hidden'},s);ptc=i=>{if(!ok(i))return;pt.setAttribute('cx',px(i));pt.setAttribute('cy',py(i));pt.setAttribute('visibility','visible')};if(etat.cur!=null)ptc(etat.cur);
+ const pos=ev=>{const r=s.getBoundingClientRect();return[(ev.clientX-r.left)*W/r.width,(ev.clientY-r.top)*H/r.height]},la_=y=>(a0+a1)/2-(y-(H-20)/2)/(M*e),lo_=x=>(o0+o1)/2+(x-W/2)/(k*M*e);let dep=null;const actif=$('tactile').getAttribute('aria-pressed')=='true';s.style.touchAction=actif?'none':'auto';
+ s.onpointerdown=ev=>{if(ev.button||ev.pointerType!='mouse'&&!actif)return;ev.preventDefault();dep=pos(ev);s.setPointerCapture(ev.pointerId)};
+ s.onpointermove=ev=>{if(dep)poser(...dep,...pos(ev))};s.onpointercancel=()=>{dep=null;carte()};
+ s.onpointerup=ev=>{if(!dep)return;const q=pos(ev),p=dep;dep=null;if(Math.abs(q[0]-p[0])<6||Math.abs(q[1]-p[1])<6){carte();return}cadrer([Math.max(la_(p[1]),la_(q[1])),Math.min(lo_(p[0]),lo_(q[0])),Math.min(la_(p[1]),la_(q[1])),Math.max(lo_(p[0]),lo_(q[0]))])}}
+
+// ---------- zone de travail : un moment (courbes) ou un lieu (cadre sur la carte)
+const actifs=[0];for(let i=1;i<N;i++){const p=D.s[i-1],q=D.s[i],arret=D.pauses.reduce((t,[x,y])=>t+Math.max(0,Math.min(y,q)-Math.max(x,p)),0);actifs.push(actifs[i-1]+(q-p>30?0:Math.max(0,q-p-arret)))}
+// sommets et creux d'un passage, en ignorant les variations de moins de 5 m : la montée et la descente sont mesurées à part
+function decouper(p,q){if(!V.alt)return[[p,q]];const A=V.alt,o=[p];let b=p,m=p,sens=0;for(let i=p;i<=q;i++){if(A[i]<A[b])b=i;if(A[i]>A[m])m=i;if(sens>=0&&A[m]-A[i]>=5){if(m>o[o.length-1])o.push(m);sens=-1;b=i}else if(sens<=0&&A[i]-A[b]>=5){if(b>o[o.length-1])o.push(b);sens=1;m=i}}o.push(q);return o.slice(1).map((x,i)=>[o[i],x]).filter(([x,y])=>y>x)}
+function cadrer(c){const[n,o,su,e]=c,l=[];let d=null,f=null;for(let i=0;i<N;i++){const dans=S.lat[i]!=null&&S.lat[i]<=n&&S.lat[i]>=su&&S.lon[i]>=o&&S.lon[i]<=e;if(!dans)continue;if(d!=null&&D.s[i]-D.s[f]>5&&actifs[i]-actifs[f]>5){l.push([d,f]);d=null}if(d==null)d=i;f=i}if(d!=null)l.push([d,f]);
+ choisir(l.flatMap(([p,q])=>decouper(p,q)).filter(([p,q])=>D.d[q]-D.d[p]>=10&&actifs[q]-actifs[p]>=3),c)}
+function choisir(l,c){etat.zone=l;etat.cadre=c;etat.sens=0;courbes();carte();zone()}
+const pente=(p,q)=>V.alt?V.alt[q]-V.alt[p]:0,passages=()=>(etat.zone||[]).filter(([p,q])=>!etat.sens||Math.sign(Math.round(pente(p,q)/3))==etat.sens);
+function mesure(l){const r={t:0,d:0,net:0,max:null},so={fc:[0,0],puis:[0,0],cad:[0,0]};for(const[p,q]of l){r.t+=actifs[q]-actifs[p];r.d+=D.d[q]-D.d[p];r.net+=pente(p,q);for(let i=p;i<=q;i++){if(S.fc&&S.fc[i])r.max=Math.max(r.max||0,S.fc[i]);if(i>p){const w=actifs[i]-actifs[i-1];for(const k in so)if(S[k]&&S[k][i]){so[k][0]+=S[k][i]*w;so[k][1]+=w}}}}for(const k in so)r[k]=so[k][1]?so[k][0]/so[k][1]:null;return r}
+let lignesZ=[];
+function zone(){const z=$('zone');z.hidden=!etat.zone;if(!etat.zone){superpose();return}const l=passages(),lieu=!!etat.cadre;if(!lieu)superpose();$('zbornes').hidden=lieu;
+ $('ztitre').textContent=lieu?`Zone de travail : ${l.length} passage${l.length>1?'s':''}`:'Zone de travail';$('zcomp').hidden=!lieu||l.length<2;if(!lieu){$('zdeb').value=ms(D.s[l[0][0]]);$('zfin').value=ms(D.s[l[0][1]])}
+ $('zsens').hidden=!lieu||!V.alt;boutons($('zsens'),[[0,'Tous'],[1,'Montées'],[-1,'Descentes']],k=>k==etat.sens,k=>{etat.sens=k;courbes();carte();zone()});
+ const T=['','Début','Temps','Distance (m)',...(V.alt?['Dénivelé net (m)','Pente (%)','m D+/h']:[]),'/km','FC moy.','FC max',...(S.puis?['W']:[]),...(S.cad?['Cadence']:[])],
+ li=(nom,deb,r)=>[nom,deb,ms(r.t),nb(r.d),...(V.alt?[nb(r.net),nb(100*r.net/r.d,1),r.net>=3?nb(3600*r.net/r.t):'']:[]),allure(r.d/r.t),nb(r.fc),nb(r.max),...(S.puis?[nb(r.puis)]:[]),...(S.cad?[nb(r.cad)]:[])];
+ const L=l.map((x,i)=>li(lieu?String(i+1):'Zone',ms(D.s[x[0]]),mesure([x])));if(l.length>1){const r=mesure(l),n=l.length;L.push(li('Moyenne','',{...r,t:r.t/n,d:r.d/n,net:r.net/n}))}
+ table($('tzone'),T,L,(tr,i)=>{if(i>=l.length)tr.className='somme';else if(lieu){tr.style.cursor='pointer';tr.onclick=()=>{const[p,q]=l[i];zoom([X()[is(D.s[p]-15)],X()[is(D.s[q]+15)]],null)}}});if(!l.length)h('p','Aucun passage ici.',$('tzone'));lignesZ=[T,...L];if(lieu){if(l.length>1&&comp.src!='zone'){comp.src='zone';comp.ref=null}comp.sel=null;superpose()}}
+const lire=t=>{const p=t.trim().split(':').map(Number);return p.length>3||p.some(x=>!isFinite(x)||x<0)?null:p.reduce((a,x)=>a*60+x,0)};
+for(const i of['zdeb','zfin'])$(i).onchange=()=>{const a=lire($('zdeb').value),b=lire($('zfin').value);if(a!=null&&b!=null&&is(b)>is(a))choisir([[is(a),is(b)]],null);else zone()};
+$('zeff').onclick=()=>{etat.zone=etat.cadre=null;etat.sens=0;courbes();carte();zone()};
+$('zzoom').onclick=()=>{const l=passages();if(l.length)zoom([X()[l[0][0]],X()[l[l.length-1][1]]],null)};
+$('zcomp').onclick=()=>$('bcomp').scrollIntoView({behavior:'smooth'});
+$('zcopie').onclick=async()=>{const t=lignesZ.map(l=>l.join('\t')).join('\n'),b=$('zcopie');try{await navigator.clipboard.writeText(t)}catch{const a=h('textarea',null,document.body);a.value=t;a.select();document.execCommand('copy');a.remove()}b.textContent='Copié';setTimeout(()=>b.textContent='Copier',1500)};
+$('tactile').onclick=()=>{const b=$('tactile');b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!='true');carte()};
+
+// ---------- répétitions
+const C=D.cote,MES=[['vam','Vitesse de montée','m D+/h',0],['duree','Durée','',0],['dist','Distance','m',0],['dplus','D+','m',0],['pente','Pente','%',1],['kmh','Vitesse','km/h',1],['fc_debut','FC au départ','bpm',0],['fc_max','FC max','bpm',0],['fc_1min','FC après 1 min','bpm',0],['repos','Repos qui suit','',0],['puis','Puissance','W',0],['cad','Cadence','pas/min',0],['pas','Longueur de foulée','m',2],['contact','Contact au sol','ms',0]];
+R.forEach(r=>r.kmh=r.vitesse);
+const MD=MES.filter(([k])=>(C||!['vam','dplus','pente'].includes(k))&&R.some(r=>r[k]!=null)),tps=k=>k=='duree'||k=='repos',fm=(k,v,d)=>v==null?'':tps(k)?ms(v):nb(v,d);
+function barres(){const c=$('barres');c.replaceChildren();const[k,nom,u,dec]=MD.find(m=>m[0]==etat.mes)||MD[0];boutons($('mesures'),MD.map(m=>[m[0],m[1]]),q=>q==k,q=>{etat.mes=q;barres()});
+ const v=R.map(r=>r[k]),w=v.filter(x=>x!=null),moy=w.reduce((a,b)=>a+b,0)/w.length,ma=Math.max(...w)*1.12,W=Math.max(280,c.clientWidth),H=230,y0=H-24,fy=q=>y0-q/ma*(y0-10),lg=(W-20)/R.length,bw=Math.min(56,lg-6);
+ h('h3',nom+(u?' ('+u+')':'')+', moyenne '+fm(k,moy,dec),c);const s=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':nom+' par répétition'},c);
+ const vals=el('g');v.forEach((q,j)=>{const x=10+lg*j+(lg-bw)/2;el('text',{x:x+bw/2,y:H-6,'text-anchor':'middle'},s,j+1);if(q==null){el('text',{x:x+bw/2,y:y0-6,'text-anchor':'middle'},s,'n. d.');return}
+  const y=fy(q),r=Math.min(4,y0-y),b=el('path',{d:`M${x} ${y0}V${y+r}q0 ${-r} ${r} ${-r}h${bw-2*r}q${r} 0 ${r} ${r}V${y0}z`,fill:k.startsWith('fc')?'var(--fc)':'var(--primary-line)'},s);if(lg>34)el('text',{x:x+bw/2,y:y-5,'text-anchor':'middle',style:'fill:var(--ink);paint-order:stroke;stroke:#fff;stroke-width:4px'},vals,fm(k,q,dec));
+  const z=el('rect',{x:10+lg*j,y:0,width:lg,height:H,fill:'transparent',style:'cursor:pointer'},s);z.onpointermove=e=>{b.setAttribute('opacity',.8);bulle(e,`Répétition ${j+1} : ${fm(k,q,dec)} ${u}, soit ${q>=moy?'+':''}${nb((q/moy-1)*100)} % par rapport à la moyenne`)};z.onpointerleave=()=>{b.setAttribute('opacity',1);bulle()};z.onclick=()=>{bulle();zoomRep(j);$('axe').scrollIntoView({behavior:'smooth',block:'center'})}});
+ el('line',{x1:10,x2:W-10,y1:y0,y2:y0,stroke:'var(--alt)'},s);el('line',{x1:10,x2:W-10,y1:fy(moy),y2:fy(moy),stroke:'var(--ink)','stroke-dasharray':'4 4',opacity:.6,'pointer-events':'none'},s);vals.setAttribute('pointer-events','none');s.append(vals)}
+
+// ---------- montées superposées
+const CAT=['#2563EB','#D97706','#BE185D','#0891B2']; // jusqu'à 4 montées : une couleur franche chacune ; au-delà : du clair au foncé dans l'ordre
+const comp={src:null,axe:S.lat||V.alt?'pos':'t',sel:null,ref:null,coul:{}};
+const melange=t=>{const a=[169,203,152],b=[24,58,18];return`rgb(${a.map((v,i)=>Math.round(v+(b[i]-v)*t))})`};
+function sources(){const o=[];if(R.length>1)o.push(['reps','Répétitions repérées',R.map((x,j)=>({n:j+1,p:is(x.s0),q:is(x.s1)}))]);
+ if(etat.cadre&&passages().length>1)o.push(['zone','Zone de travail',passages().map(([p,q],j)=>({n:j+1,p,q}))]);return o}
+// position de chaque point sur le tracé de la plus longue montée : même endroit = même abscisse, malgré l'écart des GPS
+function positions(L){const long=L.reduce((a,b)=>D.d[b.q]-D.d[b.p]>D.d[a.q]-D.d[a.p]?b:a),gps=S.lat&&L.every(m=>{for(let i=m.p;i<=m.q;i++)if(S.lat[i]==null)return false;return true});
+ if(!gps){L.forEach(m=>{m.pos=[];for(let i=m.p;i<=m.q;i++)m.pos.push(D.d[i]-D.d[m.p])});return false}
+ const k=Math.cos(S.lat[long.p]*Math.PI/180)*111195,xy=i=>[S.lon[i]*k,S.lat[i]*111195],T=[];for(let i=long.p;i<=long.q;i++){const c=xy(i),a=T[T.length-1];if(!a||Math.hypot(c[0]-a[0],c[1]-a[1])>=4)T.push([...c,a?a[2]+Math.hypot(c[0]-a[0],c[1]-a[1]):0])}
+ if(T.length<2)return false;
+ // une descente parcourt le tracé à l'envers : même sens que la montée de référence, sinon on inverse
+ L.forEach(m=>{const inv=Math.sign(pente(m.p,m.q))*Math.sign(pente(long.p,long.q))<0;m.pos=[];let av=null;for(let i=m.p;i<=m.q;i++){const[x,y]=xy(i);let best=[1e9,0];for(let g=0;g<T.length-1;g++){const[a,b,s0]=T[g],[c,d,s1]=T[g+1],l=(c-a)**2+(d-b)**2,deb=g==0,fin=g==T.length-2;let t=l?((x-a)*(c-a)+(y-b)*(d-b))/l:0;t=Math.max(deb?-9:0,Math.min(fin?9:1,t));const z=s0+t*(s1-s0);if(av!=null&&!inv&&(z<av-15||z>av+40))continue;const e=Math.hypot(x-a-t*(c-a),y-b-t*(d-b));if(e<best[0])best=[e,z]}
+  let z=best[0]<1e9?best[1]:av??0;if(inv)z=-z;av=av==null?z:Math.max(av,z);m.pos.push(av)}});return true}
+// valeur d'une série à une abscisse donnée
+const interp=(xs,ys,x)=>{let l=0,h_=xs.length-1;if(x<xs[0]||x>xs[h_])return null;while(l<h_){const m=l+h_>>1;xs[m]<x?l=m+1:h_=m}if(!l)return ys[0];const a=xs[l-1],b=xs[l],u=ys[l-1],v=ys[l];return u==null||v==null?null:b==a?v:u+(v-u)*(x-a)/(b-a)};
+function superpose(){const src=sources();$('bcomp').style.display=src.length?'':'none';if(!src.length)return;
+ if(!src.some(x=>x[0]==comp.src)){comp.src=src[0][0];comp.sel=null}const L=src.find(x=>x[0]==comp.src)[2];
+ if(!comp.sel||[...comp.sel].some(n=>n>L.length)){comp.sel=new Set(L.map(m=>m.n));comp.coul={}}
+ const refaire=l=>{comp.sel=new Set(l);superpose()},n=L.length,egal=l=>comp.sel.size==l.length&&l.every(x=>comp.sel.has(x));
+ boutons($('csrc'),src.map(x=>[x[0],x[1]+' ('+x[2].length+')']),k=>k==comp.src,k=>{comp.src=k;comp.sel=null;comp.ref=null;superpose()});
+ boutons($('caxe'),[['pos','Même endroit'],['t','Même temps']],k=>k==comp.axe,k=>{comp.axe=k;superpose()});
+ const pre=[['Toutes',L.map(m=>m.n)],['Première et dernière',[1,n]]];if(n>=6)pre.push(['3 premières',[1,2,3]],['3 dernières',[n-2,n-1,n]]);
+ boutons($('cpre'),pre.map((x,i)=>[i,x[0]]),i=>egal(pre[i][1]),i=>refaire(pre[i][1]));
+ const A=L.filter(m=>comp.sel.has(m.n));if(!comp.sel.has(comp.ref))comp.ref=A[0].n;
+ // couleur attachée à la montée tant qu'elle reste choisie
+ for(const k in comp.coul)if(!comp.sel.has(+k)||A.length>4)delete comp.coul[k];
+ if(A.length<=4)A.forEach(m=>{if(comp.coul[m.n]==null)comp.coul[m.n]=CAT.findIndex((_,i)=>!Object.values(comp.coul).includes(i))});
+ const teinte=m=>A.length<=4?CAT[comp.coul[m.n]]:melange(n>1?(m.n-1)/(n-1):1);
+ const curs=[],traits=[],surligne=q=>traits.forEach(([e,z])=>{e.setAttribute('opacity',q==null||z==q?1:.15);e.setAttribute('stroke-width',z==q?3.5:2)});
+ const pu=$('cpuces');pu.replaceChildren();L.forEach(m=>{const on=comp.sel.has(m.n),b=h('button',null,pu,{title:'Ajouter ou retirer'}),i=h('i',null,b);if(on)i.style.background=teinte(m);b.append('Montée '+m.n);b.setAttribute('aria-pressed',on);b.onclick=()=>{const q=new Set(comp.sel);on?q.delete(m.n):q.add(m.n);if(q.size)refaire(q)};b.onpointerenter=()=>surligne(m.n);b.onpointerleave=()=>surligne(null)});
+ const cr=$('cref');cr.replaceChildren(...A.map(m=>{const o=h('option','montée '+m.n);o.value=m.n;return o}));cr.value=comp.ref;cr.onchange=()=>{comp.ref=+cr.value;superpose()};
+ const gps=positions(A),pos=comp.axe=='pos';A.forEach(m=>{m.t=[];for(let i=m.p;i<=m.q;i++)m.t.push(actifs[i]-actifs[m.p]);m.x=pos?m.pos:m.t});
+ const x0=pos?Math.max(...A.map(m=>m.pos[0])):0,x1=pos?Math.min(...A.map(m=>m.pos[m.pos.length-1])):Math.max(...A.map(m=>m.t[m.t.length-1]));
+ $('acomp').textContent=(pos?(gps?'Alignées sur leur position GPS dans la côte (à quelques mètres près), sur la portion commune à toutes les montées choisies.':'Alignées sur la distance depuis le départ de chaque montée.'):'Toutes partent du même zéro, arrêts exclus.')+' Clique sur une montée pour l\'ajouter ou la retirer, survole-la pour la mettre en avant.';
+ const C2=$('cgraph');C2.replaceChildren();const tc=$('tcomp');if(!(x1-x0>(pos?10:3))){h('p','Ces montées n\'ont pas de portion commune assez longue : retire-en une, ou passe à « Même temps ».',C2);tc.replaceChildren();return}
+ const ref=A.find(m=>m.n==comp.ref),pas_=(x1-x0)/120,X_=Array.from({length:121},(_,i)=>Math.min(x1,x0+i*pas_)),val=(m,k,x)=>interp(m.x,k,x);
+ const tr=(m,k)=>{const a=[];for(let i=m.p;i<=m.q;i++)a.push(V[k][i]);return a};
+ const G2=[];if(pos)G2.push(['Écart de temps avec la montée '+ref.n,'s',1,A.map(m=>X_.map(x=>(val(m,m.t,x)-val(m,m.t,x0))-(val(ref,ref.t,x)-val(ref,ref.t,x0)))),'large']);
+ for(const[k,nom,u,d]of[['kmh','Vitesse','km/h',1],['fc','Fréquence cardiaque','bpm',0],['puis','Puissance','W',0],['cad','Cadence','pas/min',0]])if(V[k])G2.push([nom,u,d,A.map(m=>{const y=tr(m,k);return X_.map(x=>val(m,y,x))})]);
+ if(V.alt)G2.push(['Dénivelé gagné','m',1,A.map(m=>{const y=tr(m,'alt'),b=val(m,y,x0);return X_.map(x=>{const v=val(m,y,x);return v==null||b==null?null:v-b})})]);
+ 
+ const fmx=x=>pos?nb(x-x0)+' m':ms(x);
+ G2.forEach(([nom,u,d,Y,cl])=>{const g=h('div',null,C2,{className:'g '+(cl||'')}),t=h('div',null,g,{className:'t'});h('b',nom+' ('+u+')',t);if(cl)h('span','au-dessus de zéro : en retard, au-dessous : en avance',t);
+  const W=Math.max(260,g.clientWidth),H=cl?170:180,al=Y.flat().filter(v=>v!=null);if(!al.length){g.remove();return}let mi=Math.min(...al),ma=Math.max(...al);if(cl){mi=Math.min(mi,-1);ma=Math.max(ma,1)}const mg=(ma-mi||1)*.08;mi-=mg;ma+=mg;
+  const D_=A.length<=4?30:10,fx=x=>G+(x-x0)/(x1-x0)*(W-G-D_),fy=v=>6+(ma-v)/(ma-mi)*(H-28),s=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':nom+', montées superposées'},g);
+  for(const v of grad(mi,ma,pas(ma-mi,4))){el('line',{x1:G,x2:W-D_,y1:fy(v),y2:fy(v),stroke:cl&&Math.abs(v)<1e-9?'var(--muted)':'var(--border)'},s);el('text',{x:G-6,y:fy(v)+4,'text-anchor':'end'},s,nb(v,pas(ma-mi,4)<1?1:0))}
+  for(const v of grad(0,x1-x0,pos?pas(x1-x0,W/80):pasT(x1-x0,W/70)))if(fx(v+x0)<W-14)el('text',{x:fx(v+x0),y:H-5,'text-anchor':'middle'},s,pos?nb(v)+' m':ms(v));
+  const fins=[];Y.forEach((y,j)=>{let e='',on=false,der=null;y.forEach((v,i)=>{if(v==null||!isFinite(v)){on=false;return}e+=(on?'L':'M')+fx(X_[i]).toFixed(1)+' '+fy(v).toFixed(1);on=true;der=[fx(X_[i]),fy(v)]});if(!e)return;traits.push([el('path',{d:e,fill:'none',stroke:teinte(A[j]),'stroke-width':2,'stroke-linejoin':'round'},s),A[j].n]);if(der)fins.push([...der,A[j].n])});
+  if(A.length<=4){fins.sort((a,b)=>a[1]-b[1]);let av=-99;for(const f of fins){const y=Math.max(f[1]+4,av+13);av=y;el('text',{x:f[0]+5,y,style:'fill:var(--ink);font-weight:600'},s,f[2])}}
+  const l=el('line',{y1:6,y2:H-22,stroke:'var(--ink)',visibility:'hidden'},s);curs.push([l,fx]);
+  s.onpointermove=e=>{const b=s.getBoundingClientRect(),x=x0+((e.clientX-b.left)*W/b.width-G)/(W-G-D_)*(x1-x0);if(x<x0||x>x1){s.onpointerleave();return}for(const[c,f]of curs){c.setAttribute('x1',f(x));c.setAttribute('x2',f(x));c.setAttribute('visibility','visible')}
+   const i=Math.round((x-x0)/pas_);bulle(e,`${fmx(x)} (${u})   `+Y.map((y,j)=>y[i]==null?null:`n° ${A[j].n} : ${nb(y[i],d)}`).filter(Boolean).join('   '))};
+  s.onpointerleave=()=>{curs.forEach(([c])=>c.setAttribute('visibility','hidden'));bulle()}});
+ // tableau : mesures sur la portion affichée, écart avec la référence
+ const Q=A.map(m=>{const der=m.x.length-1,b=pos?x1:m.x[der],i0=m.x.findIndex(x=>x>=x0),i1=m.x.findLastIndex(x=>x<=b);return{m,t:val(m,m.t,b)-val(m,m.t,x0),r:mesure([[m.p+i0,m.p+Math.max(i0,i1)]])}}),r0=Q.find(q=>q.m==ref),dl=(a,b,f=0)=>a==null||b==null?'':(a-b>=0?'+':'-')+nb(Math.abs(a-b),f);
+ table(tc,['Montée','Temps (s)','Écart (s)',...(S.puis?['Puissance (W)','Écart']:[]),...(S.fc?['FC moy.','FC max','Écart FC moy.']:[]),...(S.cad?['Cadence']:[])],Q.map(q=>[q.m.n+(q==r0?' (référence)':''),nb(q.t,1),q==r0?'':dl(q.t,r0.t,1),...(S.puis?[nb(q.r.puis),q==r0||!r0.r.puis||!q.r.puis?'':dl(100*q.r.puis/r0.r.puis,100)+' %']:[]),...(S.fc?[nb(q.r.fc),nb(q.r.max),q==r0?'':dl(q.r.fc,r0.r.fc)]:[]),...(S.cad?[nb(q.r.cad)]:[])]))}
+function table(t,tete,lignes,clic){t.replaceChildren();const r=h('tr',null,h('thead',null,t));tete.forEach(x=>h('th',x,r).scope='col');const b=h('tbody',null,t);lignes.forEach((l,j)=>{const q=h('tr',null,b);l.forEach(x=>h('td',x,q));if(clic)clic(q,j)})}
+function tableReps(){const col=[['duree','Temps'],['dist','Distance (m)'],...(C?[['dplus','D+ (m)'],['pente','Pente (%)'],['vam','m D+/h']]:[]),['kmh','km/h'],['fc_debut','FC départ'],['fc_max','FC max'],['fc_1min','FC 1 min'],['repos','Repos'],['repos_arret','dont arrêt'],['puis','W'],['cad','Cadence'],['pas','Foulée (m)'],['contact','Contact (ms)']].filter(([k])=>R.some(r=>r[k]));
+ table($('treps'),['N°',...col.map(x=>x[1])],R.map((r,j)=>[String(j+1),...col.map(([k])=>k=='duree'||k.startsWith('repos')?(r[k]?ms(r[k]):''):nb(r[k],{pente:1,kmh:1,pas:2}[k]||0))]),(q,j)=>{q.tabIndex=0;q.className=etat.rep===j?'on':'';const f=()=>{zoomRep(j);$('axe').scrollIntoView({behavior:'smooth',block:'center'})};q.onclick=f;q.onkeydown=e=>{if(e.key=='Enter')f()}})}
+
+// ---------- FC
+function zones(){const c=$('zones');c.replaceChildren();if(!D.fc.length){$('afc').textContent='Pas de fréquence cardiaque dans la trace.';return}const T=D.fc.reduce((a,x)=>a+x[1],0),ma=Math.max(...D.fc.map(x=>x[1])),W=Math.max(260,c.clientWidth),p=28,H=D.fc.length*p+4,s=el('svg',{viewBox:`0 0 ${W} ${H}`,height:H,role:'img','aria-label':'Temps par tranche de fréquence cardiaque'},c);
+ if(D.ef)$('afc').textContent=`En bpm. En foncé : ${D.ef} et plus, au-dessus du plafond d'endurance.`;
+ D.fc.forEach(([k,v],j)=>{const y=j*p+4,w=Math.max(2,v/ma*(W-190)),r=Math.min(4,w/2);el('text',{x:76,y:y+15,'text-anchor':'end'},s,`${k} à ${k+9}`);el('path',{d:`M84 ${y}h${w-r}q${r} 0 ${r} ${r}v${20-2*r}q0 ${r} ${-r} ${r}H84z`,fill:D.ef&&k>=D.ef?'var(--fc)':'#E59AA4'},s);el('text',{x:92+w,y:y+15,style:'fill:var(--ink)'},s,`${ms(v)}, ${nb(100*v/T)} %`)})}
+
+function tout(){courbes();carte();if(R.length&&MD.length)barres();superpose();zones()}
+$('titre').textContent=D.titre;document.title=D.titre+', '+D.date;$('sous').textContent=[D.date+' à '+D.heure,D.type,D.terrain,D.consigne&&'Prévu : '+D.consigne].filter(Boolean).join(' | ');
+D.kpis.forEach(([l,v,s])=>{const k=h('div',null,$('kpis'),{className:'kpi'});h('span',l,k);h('b',v,k);h('span',s,k)});
+if(D.prevu.length)table($('prevu'),['Élément','Prévu','Réalisé','Lecture'],D.prevu.map(l=>[l.nom,l.prevu,l.fait,l.lecture]),(q,i)=>{q.className=D.prevu[i].etat});else $('bprevu').style.display='none';
+for(const k of['retenir','analyse']){D[k].forEach(t=>h('li',t,$(k)));if(!D[k].length)$('b'+k).style.display='none'}
+if(!R.length)$('breps').style.display='none';else{$('areps').textContent=`Répétitions repérées d'après : ${D.source}${D.source=='relief'?', à quelques secondes près':''}. Trait pointillé : moyenne. Clique sur une barre pour voir la répétition dans le déroulé.`;tableReps()}
+const lc=$('legc');if(R.length){const q=h('span',null,lc);h('i',null,q).style.background='var(--primary-soft)';q.append('répétition')}if(D.pauses.length){const q=h('span',null,lc);h('i',null,q).style.background='var(--alt)';q.append('chronomètre arrêté')}
+if(D.phases.length)table($('phases'),['Phase','Temps','km','D+ (m)','/km','FC',...(D.ef?['≥ '+D.ef]:[])],D.phases.map(p=>[p.nom,ms(p.duree),nb(p.dist/1000,2),nb(p.dplus),allure(p.dist/p.duree),nb(p.fc),...(D.ef?[p.haut==null?'':nb(p.haut)+' %']:[])]));else $('bphases').style.display='none';
+const cb=[['duree','Temps'],['vit','/km'],['fc','FC'],['puis','W'],['cad','Cadence'],['pas','Foulée (m)'],['contact','Contact (ms)'],['osc','Oscillation (cm)']].filter(([k])=>D.blocs.some(b=>b[k]));
+table($('blocs'),['Phase',...cb.map(x=>x[1])],D.blocs.map(b=>[b.nom,...cb.map(([k])=>k=='duree'?ms(b[k]):k=='vit'?allure(b[k]):nb(b[k],{pas:2,osc:1}[k]||0))]));
+table($('tours'),['Tour','km','Temps','/km','VAP','Alt. (m)','FC'],D.tours.map(t=>[String(t.n),t.dist==null?'':nb(t.dist/1000,2),ms(t.duree),t.dist?allure(t.dist/t.duree):'',t.vap,nb(t.alt),nb(t.fc)]));
+zoomsB();tout();$('lecture').textContent='Survole une courbe pour lire les mesures.';
+let larg=innerWidth,tm;addEventListener('resize',()=>{if(innerWidth==larg)return;larg=innerWidth;clearTimeout(tm);tm=setTimeout(tout,120)});
+</script></body></html>
