@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!-- Modèle générique : aucune donnée ici. scripts/page_calendrier.py remplace l'emplacement DONNEES par le JSON des sorties. -->
+<title>Calendrier des sorties</title>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><div><h1 id="titre"></h1><p id="sous"></p></div></header>
+<main>
+<section class="card"><div class="barre"><button id="av" aria-label="Mois précédent">‹</button><h2 id="nom" aria-live="polite"></h2><button id="ap" aria-label="Mois suivant">›</button><p id="bilan"></p></div>
+<div class="jours" id="jours" aria-hidden="true"></div><div class="mois" id="mois"></div>
+<p class="aide">Clique sur une sortie pour ouvrir son analyse.<span id="sans"> Barre en pointillé : pas de page d'analyse, le résumé s'affiche ici.</span></p></section>
+<section class="card" id="fiche" hidden tabindex="-1"></section>
+</main>
+<script>
+const D=/*DONNEES*/null,$=i=>document.getElementById(i),MOIS=['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'],J=['lundi','mardi','mercredi','jeudi','vendredi','samedi','dimanche'];
+const h=(t,x,p,a={})=>{const e=document.createElement(t);if(x!=null)e.textContent=x;Object.assign(e,a);if(p)p.append(e);return e};
+const nb=(v,d=0)=>v.toLocaleString('fr-FR',{minimumFractionDigits:d,maximumFractionDigits:d}),iso=(a,m,j)=>`${a}-${String(m+1).padStart(2,'0')}-${String(j).padStart(2,'0')}`;
+const S=D.sorties,rang=x=>+x.date.slice(0,4)*12+ +x.date.slice(5,7)-1,n=new Date(),auj=iso(n.getFullYear(),n.getMonth(),n.getDate());
+const duree=s=>{const m=Math.round(s/60);return m>=60?`${Math.floor(m/60)} h ${String(m%60).padStart(2,'0')}`:m+' min'};
+const bilan=l=>`${l.length} sortie${l.length>1?'s':''}, ${nb(l.reduce((t,x)=>t+x.km,0),1)} km, ${duree(l.reduce((t,x)=>t+x.s,0))}, ${nb(l.reduce((t,x)=>t+x.m,0))} m D+`;
+const complet=x=>{const[a,m,j]=x.date.split('-').map(Number);return`${J[(new Date(a,m-1,j).getDay()+6)%7]} ${j} ${MOIS[m-1]} ${a}`};
+const R=S.map(rang),r0=n.getFullYear()*12+n.getMonth(),min=S.length?Math.min(...R):r0,max=S.length?Math.max(...R):r0;
+let cur=max;const memo=/^#(\d{4})-(\d\d)$/.exec(location.hash);if(memo)cur=Math.min(max,Math.max(min,+memo[1]*12+ +memo[2]-1));
+J.forEach(j=>h('span',innerWidth>700?j[0].toUpperCase()+j.slice(1):j[0].toUpperCase(),$('jours')));
+function fiche(x){const f=$('fiche');f.replaceChildren();f.hidden=!x;if(!x)return;h('h2',x.nom,f);const s=complet(x);h('p',s[0].toUpperCase()+s.slice(1)+(x.terrain?', '+x.terrain:''),f,{className:'aide'}).style.margin='4px 0';
+ const m=h('div',null,f,{className:'mes'});for(const[t,v]of[['Distance',x.distance&&x.distance+' km'],['Durée',x.duree],['Allure',x.allure&&x.allure+' /km'],['D+',x.dplus&&x.dplus+' m'],['FC moyenne',x.fc&&x.fc+' bpm']])if(v){const q=h('span',t+' : ',m);h('b',v,q)}
+ if(x.retenir.length){const u=h('ul',null,f);x.retenir.forEach(t=>h('li',t.replace(/`/g,''),u))}
+ h('p',x.possible?'La page d\'analyse n\'est pas encore créée : python3 scripts/page_seance.py '+x.date:'Pas de page d\'analyse : il faut la trace FIT ou TCX de la montre.',f,{className:'aide'});f.focus({preventScroll:true});f.scrollIntoView({block:'nearest',behavior:'smooth'})}
+function mois(){const a=Math.floor(cur/12),m=cur%12,c=$('mois');c.replaceChildren();fiche(null);const l=S.filter(x=>rang(x)==cur);
+ $('nom').textContent=MOIS[m][0].toUpperCase()+MOIS[m].slice(1)+' '+a;$('bilan').textContent=l.length?bilan(l):'Aucune sortie';$('av').disabled=cur<=min;$('ap').disabled=cur>=max;$('sans').hidden=l.every(x=>x.page);
+ const deb=(new Date(a,m,1).getDay()+6)%7,nj=new Date(a,m+1,0).getDate();for(let i=0;i<Math.ceil((deb+nj)/7)*7;i++){const j=i-deb+1;if(j<1||j>nj){h('div',null,c,{className:'jour vide'});continue}
+  const d=iso(a,m,j),q=h('div',null,c,{className:'jour'+(d==auj?' auj':'')});h('time',j,q).dateTime=d;
+  for(const x of l.filter(x=>x.date==d)){const e=h(x.page?'a':'button',null,q,{className:'sortie'+(x.type=='course'?' course':'')+(x.page?'':' sans')});if(x.page)e.href=x.page;else e.onclick=()=>fiche(x);
+   e.title=x.nom;e.setAttribute('aria-label',`${x.nom}, ${complet(x)}, ${x.distance} km${x.page?', ouvrir l\'analyse':', voir le résumé'}`);
+   if(D.icones[x.type])e.insertAdjacentHTML('beforeend','<svg viewBox="0 0 24 24" aria-hidden="true">'+D.icones[x.type]+'</svg>');h('b',x.nom,e);h('span',nb(x.km,1)+' km',e);h('span',', '+duree(x.s)+(x.m?', '+nb(x.m)+' m D+':''),e,{className:'d2'})}}}
+const aller=v=>{cur+=v;history.replaceState(null,'','#'+iso(Math.floor(cur/12),cur%12,1).slice(0,7));mois()};$('av').onclick=()=>aller(-1);$('ap').onclick=()=>aller(1);
+$('titre').textContent=document.title='Sorties de '+D.nom;$('sous').textContent=S.length?'Au total : '+bilan(S):'Aucune sortie enregistrée';mois();
+</script></body></html>

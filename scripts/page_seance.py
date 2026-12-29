@@ -12,7 +12,7 @@ Fond de carte : tuiles OpenStreetMap téléchargées à la création de la page,
 HTML. Le serveur ne voit que les tuiles demandées (la zone), jamais le tracé. Sans réseau, la page se fait sans fond.
 """
 import argparse, base64, json, math, os, re, statistics, sys, time, urllib.request
-import activite as A, donnees, intervalles, lire_fit, lire_tcx, prevu
+import activite as A, donnees, intervalles, lire_fit, lire_tcx, page_calendrier, prevu
 
 MODELE = os.path.join(os.path.dirname(os.path.abspath(__file__)), "modele", "seance.html")
 LECTEURS = {".fit": lire_fit.lire, ".tcx": lire_tcx.lire}
@@ -181,10 +181,12 @@ def main():
         cible = os.path.join(dossier, "analyse.html")
         with open(cible, "w", encoding="utf-8") as f:
             f.write(modele.replace("/*DONNEES*/null", texte))
+        calendrier = page_calendrier.creer(athlete)
     except (ValueError, OSError) as e:
         print("Erreur :", e, file=sys.stderr)
         return 1
     print("Page créée :", cible)
+    print("Calendrier à jour :", calendrier)
     return 0
 
 

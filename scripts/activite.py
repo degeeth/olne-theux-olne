@@ -387,6 +387,8 @@ def main(lire, ext, doc):
             with open(fiche, "w", encoding="utf-8") as f:
                 f.write(texte)
             print("Fiche créée :", os.path.relpath(fiche, donnees.DATA))
+        import page_calendrier
+        print("Calendrier à jour :", page_calendrier.creer(athlete))
         print(f"Page d'analyse, une fois la fiche complétée : python3 scripts/page_seance.py {date} --athlete {athlete}")
     except (ValueError, OSError, EOFError, zipfile.BadZipFile, zlib.error, IndexError) as e:
         print("Erreur :", e or type(e).__name__, file=sys.stderr)

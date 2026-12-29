@@ -24,7 +24,7 @@ def verifier_typo(out):
     """Ni tiret cadratin ni point médian, ancien nom Xrun, formule interdite."""
     fichiers = [os.path.join(out, "plan-olne-theux-olne.html"), os.path.join(out, "plan-olne-theux-olne.json"),
                 os.path.join(out, "plan-olne-theux-olne.md"), os.path.join(ICI, "plan.py"), os.path.join(ICI, "plan_json.py"),
-                os.path.join(ICI, "page_seance.py"), os.path.join(ICI, "prevu.py"), os.path.join(ICI, "modele", "seance.html")]
+                os.path.join(ICI, "page_seance.py"), os.path.join(ICI, "prevu.py"), os.path.join(ICI, "page_calendrier.py"), os.path.join(ICI, "modele", "calendrier.html"), os.path.join(ICI, "modele", "style.css"), os.path.join(ICI, "modele", "seance.html")]
     fichiers += glob.glob(os.path.join(RACINE, "data", "**", "*.md"), recursive=True)
     for f in fichiers:
         if not os.path.exists(f):

@@ -3,57 +3,15 @@
 <!-- Modèle générique : aucune donnée ici. scripts/page_seance.py remplace l'emplacement DONNEES par le JSON de la sortie. -->
 <title>Analyse de séance</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Montserrat:wght@700&display=swap" rel="stylesheet">
-<style>
-:root{--primary:#80B568;--on-primary:#183A12;--primary-line:#5A7F49;--primary-soft:#C6DEBB;--primary-wash:#EDF5EA;--ink:#0F172A;--night:#1E293B;
---text:#1F2937;--muted:#5B6B7F;--surface:#FFF;--soft:#F1F5F9;--alt:#CBD5E1;--border:#E2E8F0;--fc:#C62034;
---display:Montserrat,system-ui,Arial,sans-serif;--body:Inter,system-ui,Arial,sans-serif;--r:6px;--ombre:0 1px 11px 0 rgba(172,172,172,.5);color-scheme:light}
-*{box-sizing:border-box}
-body{margin:0;font:14px/1.5 var(--body);color:var(--text);background:var(--soft);font-variant-numeric:tabular-nums}
-h1,h2,h3{font-family:var(--display);color:var(--ink);margin:0;font-weight:700}
-header{background:var(--surface);border-bottom:4px solid var(--primary);padding:16px 24px}
-header>div,main{max-width:1280px;margin:0 auto}h1{font-size:24px;line-height:1.25}header p{margin:4px 0 0;color:var(--muted)}
-main{padding:24px}
-.card{background:var(--surface);border-radius:var(--r);box-shadow:var(--ombre);padding:16px 24px 20px;margin-bottom:24px;min-width:0}
-.card h2{font-size:18px}.card h3{font-size:14px;margin:0 0 4px}.aide{color:var(--muted);font-size:13px;margin:4px 0 12px;max-width:80ch}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:16px;margin-bottom:24px}
-.kpi{background:var(--surface);border-radius:var(--r);box-shadow:var(--ombre);padding:12px 16px}
-.kpi span{display:block;font-size:12px;color:var(--muted)}.kpi b{display:block;font:700 20px/1.4 var(--display);color:var(--ink)}
-.retenir{background:var(--night);color:#fff;border-bottom:4px solid var(--primary)}.retenir h2{color:#fff}
-ul{margin:8px 0 0;padding-left:18px}li{margin:6px 0;max-width:95ch}
-.outils{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin:8px 0 12px}
-.seg{display:inline-flex;flex-wrap:wrap;gap:2px;background:var(--soft);border-radius:var(--r);padding:3px}
-button{font:500 13px/1.3 var(--body);color:var(--text);border:0;background:transparent;border-radius:var(--r);padding:6px 10px;cursor:pointer}
-button:hover{background:var(--primary-wash)}button[aria-pressed=true]{background:var(--primary);color:var(--on-primary);font-weight:600}
-button:focus-visible,svg:focus-visible,tr:focus-visible{outline:2px solid var(--primary-line);outline-offset:1px}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
-.moitie{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;align-items:start}
-.g{margin-bottom:10px}.g .t{display:flex;justify-content:space-between;gap:12px;font-size:12px;color:var(--muted)}.g .t b{color:var(--ink);font-weight:600}
-svg{display:block;width:100%;touch-action:pan-y;user-select:none;-webkit-user-select:none}svg text{font:12px var(--body);fill:var(--muted)}
-.lecture{position:sticky;top:0;z-index:3;background:var(--surface);border-bottom:1px solid var(--border);padding:8px 0;margin-bottom:8px;display:flex;flex-wrap:wrap;gap:2px 16px;min-height:38px;font-size:13px}
-.lecture b{color:var(--ink)}
-.defile{overflow-x:auto}table{border-collapse:collapse;width:100%;font-size:13px}
-th{background:var(--night);color:#fff;font-weight:600;padding:6px 10px;text-align:right;white-space:nowrap}
-td{padding:6px 10px;text-align:right;border-bottom:1px solid var(--border);white-space:nowrap}th:first-child,td:first-child{text-align:left}
-#treps tbody tr{cursor:pointer}#treps tbody tr:hover{background:var(--primary-wash)}#treps tr.on{background:var(--primary-soft)}
-.leg{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:12px;color:var(--muted);margin-top:4px}.leg i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:6px;vertical-align:-1px}
-#prevu{margin-top:12px}#prevu th,#prevu td{text-align:left;white-space:normal}#prevu td:first-child{font-weight:600}#prevu .ok td:last-child::before{content:"✓ ";color:var(--primary-line);font-weight:700}#prevu .ecart td:last-child{font-weight:600}#prevu .ecart td:last-child::before{content:"≠ ";color:#C62034;font-weight:700}
-#zone{border:2px solid #1D5FB8;border-radius:var(--r);padding:12px;margin-bottom:12px}.zt{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;margin-bottom:8px}.zt h3{margin:0}
-.b{border:1px solid var(--alt)}input{font:inherit;padding:4px 6px;border:1px solid var(--alt);border-radius:var(--r);text-align:center}input:focus{outline:2px solid var(--primary-line)}#zone .defile{max-height:300px;overflow:auto}#tzone th{position:sticky;top:0}#tzone tbody tr:last-child.somme td{font-weight:600;background:var(--soft)}
-#tactile{display:none}@media(pointer:coarse){#tactile{display:inline-block}}#carte svg{cursor:crosshair}
-#cpuces{gap:6px}#cpuces button{border:1px solid var(--alt);display:inline-flex;align-items:center;gap:6px}#cpuces button[aria-pressed=true]{background:var(--surface);color:var(--ink);border-color:var(--ink)}#cpuces i{width:14px;height:4px;border-radius:2px;background:var(--alt)}
-#cgraph{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px;margin-bottom:12px}#cgraph .large{grid-column:1/-1}select{font:inherit;padding:4px 6px;border:1px solid var(--alt);border-radius:var(--r);background:#fff}@media(max-width:900px){#cgraph{grid-template-columns:minmax(0,1fr)}}
-#bulle{position:fixed;z-index:9;pointer-events:none;background:var(--night);color:#fff;border-radius:var(--r);padding:6px 10px;font-size:12px;display:none;max-width:260px}
-@media(max-width:900px){.duo,.moitie{grid-template-columns:minmax(0,1fr)}main{padding:16px 12px}.card{padding:14px}}
-@media print{.outils,.lecture{display:none}body{background:#fff}.card,.kpi{box-shadow:none;border:1px solid var(--border);break-inside:avoid}}
-</style></head><body>
-<header><div><h1 id="titre"></h1><p id="sous"></p></div></header>
+<link rel="stylesheet" href="../style.css"></head><body>
+<header><div><a class="retour" href="../index.html">‹ Toutes les sorties</a><h1 id="titre"></h1><p id="sous"></p></div></header>
 <main>
 <div class="kpis" id="kpis"></div>
 <section class="card" id="bprevu"><h2>Prévu et réalisé</h2><div class="defile"><table id="prevu"></table></div></section>
 <section class="card retenir" id="bretenir"><h2>À retenir</h2><ul id="retenir"></ul></section>
 
 <section class="card"><h2>Déroulé de la séance</h2>
-<p class="aide">Survole les courbes pour lire toutes les mesures au même instant. <b>Pour choisir une zone de travail</b> : glisse sur une courbe (un moment), ou dessine un cadre sur la carte (un lieu : tous les passages sont mesurés). Double-clique pour revenir à la séance entière.</p>
+<p class="aide">Survole les courbes pour lire toutes les mesures au même instant (pente : sur 30 m autour du point, selon l'altimètre de la montre). <b>Pour choisir une zone de travail</b> : glisse sur une courbe (un moment), ou dessine un cadre sur la carte (un lieu : tous les passages sont mesurés). Double-clique pour revenir à la séance entière.</p>
 <div class="outils"><div class="seg" id="axe"><button data-x="s">Temps</button><button data-x="d">Distance</button></div><div class="seg" id="zooms"></div></div>
 <div id="zone" hidden><div class="zt"><h3 id="ztitre"></h3><span id="zbornes">de <input id="zdeb" size="6" aria-label="Début de la zone"> à <input id="zfin" size="6" aria-label="Fin de la zone"></span><div class="seg" id="zsens"></div><button class="b" id="zzoom">Zoomer</button><button class="b" id="zcomp">Superposer</button><button class="b" id="zcopie">Copier</button><button class="b" id="zeff">Effacer</button></div><div class="defile"><table id="tzone"></table></div></div>
 <div class="lecture" id="lecture" aria-live="off"></div>
@@ -133,9 +91,14 @@ function courbes(){const c=$('courbes');c.replaceChildren();curseurs=[];const W=
   s.ondblclick=()=>zoom(null,null);
   s.onkeydown=e=>{const q={ArrowLeft:-1,ArrowRight:1}[e.key];if(!q)return;e.preventDefault();curseur(Math.max(i0,Math.min(i1,(etat.cur??i0)+q*(e.shiftKey?30:5))))}});
  if(etat.cur!=null)curseur(etat.cur)}
+// pente au point i : droite ajustée sur les 30 m autour (15 avant, 15 après), l'altimètre étant trop imprécis de plus près ;
+// jamais par-dessus un arrêt du chronomètre, pendant lequel l'altitude peut sauter
+const coupe=D.s.map((t,i)=>i>0&&(t-D.s[i-1]>30||D.pauses.some(([x,y])=>x<t&&y>D.s[i-1])));
+function penteLocale(i){if(!V.alt)return null;let p=i,q=i;while(p>0&&!coupe[p]&&D.d[i]-D.d[p]<15)p--;while(q<N-1&&!coupe[q+1]&&D.d[q]-D.d[i]<15)q++;if(D.d[q]-D.d[p]<15)return null;
+ let n=0,x=0,y=0,xx=0,xy=0;for(let j=p;j<=q;j++){const a=V.alt[j],b=D.d[j]-D.d[i];if(a==null)continue;n++;x+=b;y+=a;xx+=b*b;xy+=a*b}const den=n*xx-x*x;return n>2&&den>0?100*(n*xy-x*y)/den:null}
 function curseur(i){etat.cur=i;const x=X()[i];for(const c of curseurs){const X1=c.fx(x),v=V[c.k][i],ok=X1>=G-1&&x<=dom()[1];c.l.setAttribute('x1',X1);c.l.setAttribute('x2',X1);c.l.setAttribute('visibility',ok?'visible':'hidden');if(v!=null){c.p.setAttribute('cx',X1);c.p.setAttribute('cy',c.fy(v))}c.p.setAttribute('visibility',ok&&v!=null?'visible':'hidden')}
  const o=$('lecture');o.replaceChildren();const q=(t,v)=>{if(v==='')return;const s=h('span',t+' ',o);h('b',v,s)};q('Temps',ms(D.s[i]));q('Distance',nb(D.d[i]/1000,2)+' km');
- for(const[k,nom,u,,dec]of COURBES)if(V[k][i]!=null)q({fc:'FC'}[k]||nom,nb(V[k][i],dec)+' '+u);if(V.vit)q('Allure',V.vit[i]?allure(V.vit[i])+(V.vit[i]>.5?' /km':''):'');
+ for(const[k,nom,u,,dec]of COURBES)if(V[k][i]!=null)q({fc:'FC'}[k]||nom,nb(V[k][i],dec)+' '+u);const pl=penteLocale(i);if(pl!=null)q('Pente',(pl>=.05?'+':'')+nb(pl,1)+' %');if(V.vit)q('Allure',V.vit[i]?allure(V.vit[i])+(V.vit[i]>.5?' /km':''):'');
  const j=R.findIndex(r=>D.s[i]>=r.s0&&D.s[i]<=r.s1);if(j>=0)q('Répétition',String(j+1));if(ptc)ptc(i)}
 function zoom(d,rep){etat.dom=d;etat.rep=rep;zoomsB();courbes();carte();tableReps()}
 function zoomRep(j){const r=R[j],m=20;zoom([X()[is(Math.max(0,r.s0-m))],X()[is(Math.min(D.s[N-1],r.s1+75))]],j)}
